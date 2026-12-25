@@ -1,0 +1,92 @@
+[
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "ins.adsbygoogle"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "iframe[id^='google_ads_iframe_']"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "[data-ad-slot][data-ad-client^='ca-pub-']"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "div[id^='div-gpt-ad-']"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "youtube.com",
+    "selector": "ytd-display-ad-renderer, ytd-promoted-sparkles-web-renderer"
+  },
+  {
+    "category": "annoyances",
+    "domain": "*",
+    "selector": "#google_vignette, .adsbygoogle.adsbygoogle-noablate"
+  },
+  {
+    "category": "annoyances",
+    "domain": "youtube.com",
+    "selector": "ytd-mealbar-promo-renderer, ytd-banner-promo-renderer, tp-yt-paper-dialog:has(ytd-mealbar-promo-renderer)"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": ".textads, .adsbox, .banner_ads, .ad-banner, .ad-placement"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "[id^=\"yandex_rtb_\"], [data-ad-client][data-ad-slot]"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "img[src*=\"_ads_banner.\" i], object[data*=\"_ads_banner.\" i], embed[src*=\"_ads_banner.\" i]"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "img[src*=\"/advertising_banner.\" i], img[src*=\"-ads-banner.\" i]"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "*",
+    "selector": "[id^=\"taboola-\"], .mgbox, .amzn-native-ad-container"
+  },
+  {
+    "category": "annoyances",
+    "domain": "*",
+    "selector": "#interads:has(#interads-bar):has(#interads-cnt)"
+  },
+  {
+    "category": "annoyances",
+    "domain": "*",
+    "selector": "body:has(script#an_scripts-js) > div:has(> a.close-modal):has(> div[class$=\"-default\"]), body:has(script#an_scripts-js) > div:has(> a.close-modal):has(> div[class$=\"-default\"]) + div[class$=\"-bg\"]"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "youtube.com",
+    "selector": "ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-video-renderer, ytd-action-companion-ad-renderer, ytd-companion-slot-renderer, ytd-player-legacy-desktop-watch-ads-renderer, ytm-promoted-sparkles-web-renderer, ytm-ad-slot-renderer, ytd-merch-shelf-renderer, ytd-engagement-panel-section-list-renderer[target-id=\"engagement-panel-ads\"]"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "youtube.com",
+    "selector": "ytd-rich-item-renderer:has(ytd-ad-slot-renderer), ytd-rich-item-renderer:has(ytd-in-feed-ad-layout-renderer), #masthead-ad, .ytp-ad-overlay-container .ytp-ad-overlay-slot"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "chatgpt.com",
+    "selector": "[data-testid*=\"sponsored\" i], [data-testid*=\"ad-card\" i], [data-testid*=\"ad-container\" i], [data-testid*=\"ad-slot\" i], [aria-label=\"Sponsored\"], [aria-label=\"Advertisement\"], aside[aria-label*=\"Sponsored\" i], section[aria-label*=\"Sponsored\" i], div[class*=\"sponsored-ad\" i], [data-ad-slot]"
+  },
+  {
+    "category": "cosmetic",
+    "domain": "chat.openai.com",
+    "selector": "[data-testid*=\"sponsored\" i], [data-testid*=\"ad-card\" i], [data-testid*=\"ad-container\" i], [data-testid*=\"ad-slot\" i], [aria-label=\"Sponsored\"], [aria-label=\"Advertisement\"], aside[aria-label*=\"Sponsored\" i], section[aria-label*=\"Sponsored\" i], div[class*=\"sponsored-ad\" i], [data-ad-slot]"
+  }
+]

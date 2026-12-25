@@ -1,0 +1,172 @@
+:root {
+  color-scheme: dark;
+  --navy: #101f32;
+  --deep: #0c1420;
+  --blue: #2869b4;
+  --ice: #a5d9ff;
+  --amber: #f59e0b;
+  --text: #f5f7fa;
+  --muted: #a6bbd3;
+  --border: rgba(165, 217, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 0%, rgba(40, 105, 180, 0.22), transparent 55%), var(--deep);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.vpnWarnCard {
+  width: 100%;
+  max-width: 560px;
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+
+.vpnWarnBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.vpnWarnTag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(165, 217, 255, 0.12);
+  color: var(--ice);
+}
+
+.vpnWarnHero {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.vpnWarnIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.vpnWarnBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.vpnWarnReason {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.vpnWarnDetail {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.vpnWarnActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.vpnWarnActions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.vpnWarnActions a.primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.vpnWarnActions a.primary:hover {
+  background: #3278ca;
+}
+
+.vpnWarnActions a.secondary {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.vpnWarnActions a.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vpnWarnFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.vpnWarnFooter a {
+  color: var(--ice);
+  text-decoration: none;
+}
+
+.vpnWarnFooter a:hover {
+  text-decoration: underline;
+}

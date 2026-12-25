@@ -1,0 +1,398 @@
+/* The glass look. A sky with a planet edge lies behind everything. Panels are clear glass over it,
+   text that needs more contrast sits on the dense glass, and only outer panels blur what is behind them. */
+
+/* ---------- Sky ---------- */
+html { background: var(--bg); }
+body { background: none; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  --far: 1500px;
+  --rise: 170px;
+  background:
+    radial-gradient(1px 1px at 12% 18%, var(--star), transparent 100%),
+    radial-gradient(1.4px 1.4px at 31% 9%, var(--star), transparent 100%),
+    radial-gradient(1px 1px at 47% 27%, var(--star), transparent 100%),
+    radial-gradient(1.2px 1.2px at 68% 13%, var(--star), transparent 100%),
+    radial-gradient(1px 1px at 83% 31%, var(--star), transparent 100%),
+    radial-gradient(1.5px 1.5px at 93% 8%, var(--star), transparent 100%),
+    radial-gradient(70vmax 30vmax at 0% 100%, color-mix(in srgb, var(--aurora) 55%, transparent), transparent 70%),
+    radial-gradient(50vmax 26vmax at 100% 86%, color-mix(in srgb, var(--dusk) 60%, transparent), transparent 72%),
+    radial-gradient(circle var(--far) at 62% calc(100% + var(--far) - var(--rise)),
+      var(--planet) 0,
+      color-mix(in srgb, var(--planet) 84%, var(--accent)) 97.2%,
+      var(--limb) 99.5%,
+      var(--halo) 99.7%,
+      transparent 100%),
+    radial-gradient(circle calc(var(--far) + 260px) at 62% calc(100% + var(--far) - var(--rise)),
+      transparent 84%,
+      color-mix(in srgb, var(--accent) 42%, transparent) 86%,
+      color-mix(in srgb, var(--aurora) 34%, transparent) 91%,
+      transparent 100%),
+    radial-gradient(60vmax 44vmax at 4% 0%, color-mix(in srgb, var(--aurora) 42%, transparent), transparent 70%),
+    radial-gradient(64vmax 46vmax at 100% 12%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--sky-top), var(--bg) 48%, var(--sky-low));
+}
+body.popup::before { --far: 620px; --rise: 330px; }
+body.popup.simple::before { --far: 420px; --rise: 452px; }
+:root[data-opaque="true"] body::before { background: var(--bg); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  body::before { background: var(--bg); }
+}
+
+/* ---------- Glass material ---------- */
+body :is(.settingsCard, .dashSidebar, .protectionPanel, .vpnSurface, .powerCard, .kpiCard, .quickNavCard, .setupCard, .blockedCard, .popupBottomNav, .controlTile, .vpnRow) {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 0 0 1px var(--rim-line),
+    inset 0 1.5px 1px -0.5px var(--rim-top),
+    inset 1.5px 0 1px -1px var(--rim-low),
+    inset -1.5px -1.5px 1px -1px var(--rim-low),
+    var(--shadow-md);
+}
+/* These open above other content, so what is behind them must not show through the text */
+body :is(.toolSheet, .pauseModal, .verificationPrompt, .shuttleNotice, .routePicker[open]) {
+  background: var(--glass-dense);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1.5px 1px -0.5px var(--rim-top), var(--shadow-lg);
+}
+:is(.pauseModal, .verificationPrompt, .routePicker)::backdrop,
+.sheetBackdrop { background: light-dark(#17315a47, #02061399); }
+@supports not (backdrop-filter: blur(1px)) {
+  :root { --glass: var(--glass-dense); }
+}
+
+/* ---------- Controls ---------- */
+.switch {
+  width: 46px;
+  height: 26px;
+  background: light-dark(#1f4a8433, #b9d4ff33);
+  box-shadow: inset 0 1px 3px light-dark(#0b1a3029, #00000059);
+}
+.switch i {
+  top: 3px;
+  left: 3px;
+  width: 25px;
+  height: 20px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, light-dark(#f1f6ff, #dbe8fb));
+  box-shadow: 0 1px 4px #0b1a304d, inset 0 0 0 0.5px #fff;
+  transition: transform 0.28s var(--ease), width 0.2s var(--ease);
+}
+.switch:active:not(:disabled) i { width: 29px; }
+.switch[aria-checked="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent)); }
+.switch[aria-checked="true"] i { transform: translateX(15px); }
+.switch[aria-checked="true"]:active:not(:disabled) i { transform: translateX(11px); }
+
+.btnPrimary, .btnSecondary, .btnDanger, .btnGhost, .vibhavSignInBtn, .vpnPrimaryBtn, .vpnGhostBtn, .vpnMiniBtn, .pauseAction, .reopenVpnBtn, .sitePauseBtn, .reloadAction, .applyTime, .updateWarning { border-radius: var(--radius-pill); }
+.btnPrimary, .applyTime, .reloadAction, .vpnPrimaryBtn.connect, .flightDeck ~ .vpnActions .connect {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 95%, #fff), var(--accent) 45%);
+  box-shadow: inset 0 1px 0 #ffffff66, inset 0 -1px 0 #0000001f, 0 5px 16px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.btnPrimary { padding: 9px 18px; }
+.btnSecondary, .vpnGhostBtn, .vpnMiniBtn, .pauseAction, .sitePauseBtn, .iconBtn, .vpnDismissBtn, .vibhavSignInBtn, .reopenVpnBtn, .vpnManageIconBtn {
+  border: 0;
+  background: light-dark(#ffffffa8, #cfe1ff1c);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1px 0 var(--rim-top), var(--shadow-xs);
+}
+.vibhavSignInBtn.onDark, .vibhavSignInBtn.onDark:hover:not(:disabled) { background: light-dark(#fff, #f4f8ff); color: #0b1a30; }
+:is(.btnSecondary, .vpnGhostBtn, .vpnMiniBtn, .pauseAction, .sitePauseBtn, .iconBtn, .vpnDismissBtn, .reopenVpnBtn, .vpnManageIconBtn):hover:not(:disabled) { background: light-dark(#fff, #cfe1ff33); color: var(--ink); }
+.iconBtn { border-radius: 50%; width: 34px; height: 34px; }
+.pauseAction.paused { background: var(--warning-bg); color: var(--warning); }
+.sitePauseBtn.active { background: var(--accent-soft); color: var(--accent-text); }
+.btnGhost { color: var(--ink-secondary); }
+
+.segmentedRow, .adModes {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: light-dark(#1f4a841a, #00000040);
+  box-shadow: inset 0 1px 3px light-dark(#0b1a301f, #0006);
+}
+:is(.segmentedRow, .adModes) button { border: 0; border-radius: var(--radius-pill); padding: 5px 14px; background: none; color: var(--ink-secondary); font-size: 12.5px; font-weight: 600; }
+:is(.segmentedRow, .adModes) button[aria-pressed="true"] {
+  background: light-dark(#fff, #cfe1ff38);
+  color: light-dark(var(--accent-text), #fff);
+  box-shadow: inset 0 1px 0 var(--rim-top), 0 1px 5px light-dark(#0b1a3033, #00000066);
+}
+
+:is(input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"]), textarea, .inlineFormCard select, .row select, .sheetRow select, .chartControls select, .debugControls select) {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: light-dark(#ffffffb8, #0000003d);
+  color: var(--ink);
+}
+select option { background: var(--surface); color: var(--ink); }
+.swatches { gap: 9px; flex-wrap: wrap; }
+.swatch { width: 28px; height: 28px; border: 0; box-shadow: inset 0 2px 3px #ffffff73, inset 0 -3px 5px #0000002e, 0 2px 6px #0b1a302e; }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; transform: none; }
+
+/* ---------- Power orb ---------- */
+.orbWrap { position: relative; display: grid; place-items: center; width: 148px; height: 148px; flex-shrink: 0; }
+.orbWrap::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 62%, transparent) 38%, transparent 70%);
+  --glow: light-dark(#9fb2cd, #4a5d7d);
+  transition: opacity 0.4s;
+  opacity: 0.55;
+}
+.orbWrap.on::before { --glow: light-dark(color-mix(in srgb, var(--accent) 62%, #34e0b4), color-mix(in srgb, var(--accent) 45%, #35f0c0)); opacity: 1; }
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink-secondary);
+  background:
+    radial-gradient(70% 42% at 50% 10%, #ffffffbf, transparent 72%),
+    radial-gradient(90% 60% at 50% 108%, light-dark(#ffffffb3, #9fd0ff40), transparent 70%),
+    light-dark(#ffffff52, #a9cbff1a);
+  -webkit-backdrop-filter: blur(3px) saturate(160%);
+  backdrop-filter: blur(3px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px light-dark(#ffffffd9, #ffffff3d),
+    inset 0 2px 3px light-dark(#fff, #ffffff8c),
+    inset 0 -8px 18px -6px light-dark(#3d78c94d, #6db7ff66),
+    inset 0 0 26px light-dark(#ffffffb3, #9fd0ff24),
+    0 16px 34px light-dark(#1b3a6638, #0009);
+  transition: transform 0.3s var(--ease);
+}
+:root:not([data-opaque="true"]) .orb { backdrop-filter: var(--lens, blur(3px)) saturate(160%); }
+:root[data-theme="dark"] .orb { background: radial-gradient(70% 40% at 50% 9%, #ffffff61, transparent 70%), radial-gradient(90% 60% at 50% 108%, #9fd0ff40, transparent 70%), #a9cbff1a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orb { background: radial-gradient(70% 40% at 50% 9%, #ffffff61, transparent 70%), radial-gradient(90% 60% at 50% 108%, #9fd0ff40, transparent 70%), #a9cbff1a; } }
+.orb:hover:not(:disabled) { transform: scale(1.03); }
+.orb:active:not(:disabled) { transform: scale(0.96); }
+.orb svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+.orbWrap.on .orb { color: light-dark(color-mix(in srgb, var(--accent) 80%, #003a5c), #d9fff2); }
+.orbWrap.on .orb svg { filter: drop-shadow(0 0 7px light-dark(#ffffff, #46f0c2b3)); }
+
+/* ---------- Popup ---------- */
+body.popup, body.popup .popupShell { border-radius: 0; box-shadow: none; background: none; }
+body.popup.simple { width: 372px; max-height: 600px; overflow: hidden; }
+.popupHeader { padding: 12px 14px 8px; background: none; border: 0; }
+.popupGrid { gap: 10px; padding: 0 10px; }
+.popupShell .popupGrid > * { min-height: 0; }
+/* Outer shadows would be cut off at the edge of the scroll area */
+.popupShell :is(.protectionPanel, .vpnSurface, .popupBottomNav, .controlTile, .vpnRow) { --shadow-md: 0 0 #0000; --shadow-sm: 0 0 #0000; }
+.popupShell .protectionPanel { padding: 10px 12px; gap: 6px; }
+.popupShell .vpnSurface.popupVpn { padding: 14px; border-radius: var(--radius-lg); }
+.popupBottomNav { margin: 10px; padding: 5px; border-radius: var(--radius-pill); }
+:root:not([data-opaque="true"]) .popupBottomNav { backdrop-filter: var(--lens, blur(8px)) blur(6px) saturate(170%); }
+.popupBottomNav button { border-radius: var(--radius-pill); color: var(--ink-secondary); padding: 6px 2px; font-size: 11px; }
+.popupBottomNav button:hover:not(:disabled) { background: light-dark(#ffffffa8, #cfe1ff24); color: var(--ink); }
+.popupShell.simple .popupBottomNav { grid-template-columns: repeat(3, 1fr); }
+.popupShell.singlePanel .popupBottomNav { margin: 6px 10px; }
+.popupShell.singlePanel .popupBottomNav button { white-space: nowrap; font-size: 10.5px; letter-spacing: -0.02em; }
+.popupShell.singlePanel .protectionPanel { padding: 8px 12px; gap: 4px; }
+.siteCard, .popupShell .featureRow, .vpnMeterCard, .vpnSubCard {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: light-dark(#ffffff80, #cfe1ff12);
+  box-shadow: inset 0 0 0 1px var(--rim-line);
+}
+.popupShell .siteCard { padding: 8px 12px; }
+.featureIconBox { border-radius: 10px; background: var(--surface-subtle); }
+.featureIconBox.on { background: var(--accent-soft); color: var(--accent-text); }
+.featureRow .adModes { display: flex; margin: 0 10px 8px; }
+.featureRow .adModes button { flex: 1; min-height: 26px; padding: 3px 9px; }
+.featureRow .switch { width: 40px; height: 23px; }
+.featureRow .switch i { width: 22px; height: 17px; }
+.featureRow .switch[aria-checked="true"] i { transform: translateX(12px); }
+.featureRow .switch[aria-checked="true"]:active:not(:disabled) i { transform: translateX(8px); }
+.panelEyebrow { letter-spacing: 0; font-size: 13px; color: var(--ink); text-transform: none; }
+
+.simplePanel { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 14px; }
+.simpleHero { display: grid; justify-items: center; text-align: center; padding: 4px 0 8px; }
+.simpleHero h1 { margin: 6px 0 0; font-size: 25px; font-weight: 680; letter-spacing: -0.03em; line-height: 1.2; }
+.simpleHero p { margin: 2px 0 10px; max-width: 100%; color: var(--ink-secondary); font-size: 13.5px; display: flex; gap: 0.35em; white-space: nowrap; }
+.simpleHero p b { overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 600; }
+.simpleHero .sitePauseBtn { padding: 7px 16px; font-size: 13px; }
+.tileGridSimple { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+body .controlTile, body .vpnRow { display: flex; align-items: center; gap: 11px; padding: 11px 13px; text-align: left; color: var(--ink); border-radius: 21px; box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1.5px 1px -0.5px var(--rim-top), var(--shadow-sm); }
+.controlTile .shuttleIcon, .vpnRow .shuttleIcon:first-child { box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--surface-subtle); color: var(--ink-muted); transition: background 0.25s, color 0.25s; }
+.controlTile[aria-checked="true"] .shuttleIcon, .vpnRow.live .shuttleIcon:first-child { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 84%, #fff), var(--accent)); color: #fff; box-shadow: inset 0 1px 0 #ffffff66; }
+:is(.controlTile, .vpnRow) span { flex: 1; min-width: 0; }
+:is(.controlTile, .vpnRow) strong { display: block; font-size: 13.5px; font-weight: 640; line-height: 1.25; }
+:is(.controlTile, .vpnRow) small { display: block; font-size: 12px; color: var(--ink-secondary); }
+.controlTile:hover:not(:disabled), .vpnRow:hover { background: light-dark(#ffffffc4, #cfe1ff26); }
+.backBtn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px 6px 4px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--accent-text); font-weight: 600; }
+
+/* ---------- VPN ---------- */
+.vpnEyebrow { letter-spacing: 0; font-size: 13px; color: var(--ink); }
+.vpnSignedOutCopy h3 { color: var(--ink); }
+.vpnProgressFill { background: linear-gradient(90deg, var(--accent), light-dark(#12a07c, #6ee7c2)); }
+.vpnPrimaryBtn.disconnect, .flightDeck ~ .vpnActions > .disconnect { background: var(--danger-bg); color: var(--danger); border: 0; box-shadow: inset 0 0 0 1px var(--danger-border); }
+.vpnStatusPill.danger { color: var(--danger); }
+.vpnInlineLink { color: var(--accent-text); }
+.vpnPlace button { border-radius: var(--radius-md); color: var(--ink); }
+.placeChange { color: var(--accent-text); }
+.vpnOrbit { --orbit-craft: #a5d9ff; }
+.vpnOrbit .orbitMark { width: 27%; height: 27%; color: #fff; filter: drop-shadow(0 2px 3px #061526); }
+.vpnOrbitSvg { filter: drop-shadow(0 10px 18px light-dark(#1b3a6652, #0009)); }
+.flightDeck .vpnOrbit, .flightDeck .dialButton { width: 100px; height: 100px; }
+.dialButton { padding: 0; border: 0; border-radius: 50%; background: none; }
+.dialButton:hover:enabled { transform: scale(1.04); }
+.dialButton:active:enabled { transform: scale(0.96); }
+.flightSummary strong { display: block; font-size: 19px; line-height: 1.15; text-wrap: balance; letter-spacing: -0.025em; }
+.flightDeck ~ .vpnActions { display: flex; gap: 8px; align-items: stretch; }
+.flightDeck ~ .vpnActions > button { flex: 1 1 0; width: 0; min-width: 0; height: 40px; min-height: 40px; padding: 0 5px; margin: 0; font: 600 13px/1 var(--font-sans); display: grid; place-items: center; }
+.flightDeck ~ .vpnActions .vpnMiniBtn { color: var(--ink); }
+.qualityDot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; box-shadow: 0 0 0 2px var(--border); }
+:root[data-adaptive="true"] .vpnSurface:has(.flying) { background: linear-gradient(200deg, light-dark(#a9efd9a6, #1aa37c4d), transparent 62%), var(--glass); }
+:root[data-adaptive="false"] .vpnOrbit { --orbit-craft: #c1deff; }
+.routePicker::backdrop { background: light-dark(#17315a47, #02061399); }
+/* In the panel the locations fill the whole window, so they get the sky as their own background. */
+body.popup .routePicker[open] {
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background:
+    radial-gradient(60vmax 44vmax at 0% 100%, color-mix(in srgb, var(--aurora) 40%, transparent), transparent 70%),
+    radial-gradient(64vmax 46vmax at 100% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--sky-top), var(--bg) 50%, var(--sky-low));
+}
+.routePicker[open] :is(input, .routeRow) { color: var(--ink); background: var(--glass); border-color: transparent; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1.5px 1px -0.5px var(--rim-top); }
+.routePicker[open] header button { padding: 0; line-height: 1; border-radius: 50%; width: 34px; height: 34px; min-width: 34px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1px 0 var(--rim-top); }
+
+/* ---------- Dashboard ---------- */
+.dashShell { grid-template-columns: 262px minmax(0, 1fr); background: none; }
+body .dashSidebar { top: 14px; height: calc(100vh - 28px); margin: 14px 0 14px 14px; padding: 20px 12px 14px; border-radius: var(--radius-xl); }
+.dashSidebar .brand { padding: 0 8px; }
+.dashSidebar nav { gap: 2px; margin: 0 -2px; padding: 2px; }
+.dashSidebar nav button { border-radius: 14px; padding: 9px 12px; }
+.dashSidebar nav button:hover { background: var(--surface-subtle); }
+.dashSidebar nav button[aria-current="page"] { background: light-dark(#ffffffc4, #cfe1ff29); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1px 0 var(--rim-top), var(--shadow-xs); }
+:is(.layoutSwitch, .sheetSection > .segmentedRow) { display: flex; }
+:is(.layoutSwitch, .sheetSection > .segmentedRow) button { flex: 1; }
+.sidebarFooter { border: 0; padding: 0 8px; flex-wrap: wrap; gap: 4px; }
+.dashMain { padding-top: 34px; }
+.dashHeader h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.035em; }
+.settingsCard { padding: 20px 22px; }
+.settingsCard h2 { font-size: 17px; }
+.row { border-color: var(--border); }
+.powerCard { padding: 20px 26px 20px 30px; color: var(--ink); border-radius: var(--radius-xl); }
+.powerCard .statusBadge { background: var(--success-bg); color: var(--success); }
+.powerCard.idle .statusBadge { background: var(--warning-bg); color: var(--warning); }
+.powerCardLeft h1 { font-size: 34px; line-height: 1.15; }
+.powerCardLeft p { color: var(--ink-secondary); opacity: 1; }
+.kpiGrid.two { grid-template-columns: 1fr 1fr; }
+:is(.kpiCard, .quickNavCard) { color: var(--ink); transition: transform 0.3s var(--ease); }
+:is(.kpiCard, .quickNavCard):hover { transform: translateY(-2px); }
+.kpiCard strong { font-size: 25px; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.accountMetaGrid, .debugList li, .chartLock, .stepperRow button, .deviceTile, .readerToggleBtn, .unsupportedNote, .choiceTiles button { border-color: transparent; }
+.deviceTile[aria-pressed="true"], .choiceTiles button[aria-pressed="true"], .readerToggleBtn.active { border-color: var(--accent); }
+.deviceTile, .choiceTiles :is(button, input), .applyTime { border-radius: var(--radius-md); }
+:is(.deviceTile, .choiceTiles button):not([aria-pressed="true"]) { background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1.5px 1px -0.5px var(--rim-top); }
+.siteSheet .sheetFooter { background: light-dark(#f8fbff, #101b34); }
+.siteList [aria-current] { background: light-dark(#ffffffc4, #cfe1ff24); }
+
+/* ---------- Setup ---------- */
+.setup { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; padding: 22px 28px 40px; }
+.setupBar { display: flex; align-items: center; justify-content: space-between; }
+body .setupCard { place-self: center; width: min(680px, 100%); padding: 30px 38px 28px; border-radius: 34px; }
+.setupCard h1 { margin: 18px 0 6px; font-size: 32px; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
+.setupCard h1:focus { outline: none; }
+.setupLead { margin: 0; color: var(--ink-secondary); font-size: 15.5px; }
+.setupDots { display: flex; gap: 6px; }
+.setupDots i { width: 8px; height: 8px; border-radius: 8px; background: var(--border-strong); transition: width 0.35s var(--ease), background 0.35s; }
+.setupDots i[data-past="true"] { background: var(--accent); }
+.setupDots i[data-on="true"] { width: 28px; background: var(--accent); }
+.setupBody { display: grid; gap: 12px; align-content: start; min-height: 268px; padding: 24px 0; animation: stepIn 0.45s var(--ease); }
+@keyframes stepIn { from { opacity: 0; transform: translateX(16px); } }
+.setupNav { display: flex; justify-content: space-between; align-items: center; }
+.setupNav button { min-width: 112px; padding: 11px 20px; font-size: 14px; }
+.setupAccent { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 4px; font-weight: 600; }
+.setupTips { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.setupTips li { display: flex; gap: 14px; }
+.setupTips .shuttleIcon { box-sizing: content-box; padding: 9px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); }
+.setupTips span { color: var(--ink-secondary); line-height: 1.5; }
+.setupTips strong { display: block; color: var(--ink); }
+.setupBody .settingsCard { padding: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+.choiceCards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choiceCards.three { grid-template-columns: repeat(3, 1fr); }
+.choiceCard, .optionRow { border: 0; color: var(--ink); text-align: left; background: light-dark(#ffffff7a, #cfe1ff14); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1px 0 var(--rim-top); }
+.choiceCard { display: grid; align-content: start; gap: 3px; padding: 9px 9px 13px; border-radius: 22px; }
+.choiceCard strong { padding: 7px 6px 0; font-size: 14px; }
+.choiceCard small { padding: 0 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink-secondary); }
+:is(.choiceCard, .optionRow):hover:not(:disabled) { background: light-dark(#ffffffc4, #cfe1ff24); }
+:is(.choiceCard, .optionRow)[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent), 0 6px 20px color-mix(in srgb, var(--accent) 22%, transparent); }
+:root[data-theme="dark"] :is(.choiceCard, .optionRow)[aria-pressed="true"] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, #cfe4ff); }
+.optionRow { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 22px; }
+.optionRow .featureIconBox { width: 38px; height: 38px; border-radius: 50%; }
+.optionRow > span:nth-child(2) { flex: 1; }
+.optionRow strong { display: block; font-size: 15px; }
+.optionRow small { color: var(--ink-secondary); font-size: 13px; }
+.optionMark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border-strong); color: #fff; }
+[aria-pressed="true"] > .optionMark { background: var(--accent); box-shadow: none; }
+
+/* Small drawings of the panel. Their own colour scheme picks the day or night value of each token. */
+.miniSky { position: relative; display: grid; place-items: center; height: 118px; border-radius: 15px; overflow: hidden; background: radial-gradient(circle 190px at 60% 250px, var(--planet) 0 96%, var(--limb) 99%, transparent 100%), radial-gradient(90% 80% at 100% 10%, color-mix(in srgb, var(--accent) 34%, transparent), transparent), linear-gradient(var(--sky-top), var(--sky-low)); }
+.miniSky.light, .half.light { color-scheme: light; }
+.miniSky.dark, .half.dark { color-scheme: dark; }
+.miniSky.system { grid-template-columns: 1fr 1fr; background: none; }
+.half { position: relative; display: grid; place-items: center; height: 100%; width: 100%; overflow: hidden; background: radial-gradient(circle 190px at 60% 250px, var(--planet) 0 96%, var(--limb) 99%, transparent 100%), linear-gradient(var(--sky-top), var(--sky-low)); }
+.mini { display: grid; justify-items: center; align-content: center; gap: 8px; width: 66px; height: 88px; border-radius: 13px; background: light-dark(#ffffff8f, #a9cbff24); box-shadow: inset 0 0 0 1px light-dark(#fff, #ffffff40), 0 5px 14px light-dark(#1b3a6629, #0007); }
+.half .mini { width: 48px; }
+.mini b { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent)); box-shadow: inset 0 1px 1px #ffffff99; }
+.mini i { display: block; border-radius: 5px; background: light-dark(#1f4a8433, #cfe1ff47); }
+.miniTiles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.miniTiles i { width: 21px; height: 11px; }
+.half .miniTiles i { width: 15px; }
+.mini.full { grid-template-columns: 1.1fr 1fr; width: 138px; gap: 7px; padding: 0 9px; justify-items: stretch; }
+.miniCol { display: grid; gap: 5px; justify-items: stretch; }
+.miniCol i { height: 9px; }
+.miniCol.wide { align-content: center; }
+.miniCol.wide b { justify-self: center; margin-bottom: 4px; }
+
+/* ---------- Compact rows, motion, access ---------- */
+.glassSettings { display: contents; }
+:root[data-dense="true"] .popupShell :is(.vpnSurface, .protectionPanel) { gap: 4px; padding: 7px; }
+:root[data-dense="true"] .popupShell .featureRow { min-height: 33px; }
+:is(button, input, select, textarea, a, summary):focus-visible { outline: 2px solid light-dark(var(--accent), #cfe4ff); outline-offset: 2px; }
+.popupGrid > .vpnSurface { animation-name: shuttleFade; }
+@media (forced-colors: active) {
+  :is(.switch, .segmentedRow button, .controlTile, .vpnRow, .choiceCard, .optionRow, .orb, .btnPrimary, .btnSecondary) { border: 1px solid ButtonText; }
+  [aria-pressed="true"], [aria-checked="true"], [aria-current="page"] { outline: 2px solid Highlight; }
+}
+@media (max-width: 820px) {
+  .dashShell { grid-template-columns: minmax(0, 1fr); }
+  body .dashSidebar { position: static; height: auto; margin: 12px 12px 0; }
+}
+@media (max-width: 600px) {
+  .setup { padding: 16px 14px 28px; }
+  body .setupCard { padding: 24px 20px; border-radius: 26px; }
+  .choiceCards.three { grid-template-columns: 1fr; }
+  .choiceCards.three .miniSky { height: 92px; }
+  .choiceCards.three .mini { height: 74px; }
+  .powerCard { gap: 8px; }
+  .powerCard .orbWrap { zoom: 0.7; }
+  .setupBar { margin-bottom: 14px; }
+}
+
+/* The account card inside setup needs only its button */
+.setupBody .accountCard:not(.signedIn) { padding-top: 6px; gap: 14px; }
+.setupBody .accountCard .vibhavSignInBtn { background: light-dark(#fff, #f4f8ff); color: #0b1a30; padding: 14px 26px; font-size: 15px; }
+.setupBody .deviceLogin { border: 0; margin: 0; padding: 0; }
+.dashHeader .statusChip { background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1px 0 var(--rim-top); }

@@ -1,0 +1,2462 @@
+[
+  {
+    "category": "ads",
+    "host": "securepubads.g.doubleclick.net",
+    "path": "/tag/js/gpt.js",
+    "types": [
+      "script",
+      "xmlhttprequest"
+    ],
+    "source": "https://developers.google.com/publisher-ads-audits/reference/audits/loads-ad-tag-over-https"
+  },
+  {
+    "category": "ads",
+    "host": "pagead2.googlesyndication.com",
+    "path": "/pagead/js/adsbygoogle.js",
+    "types": [
+      "script",
+      "xmlhttprequest"
+    ],
+    "source": "https://developers.google.com/publisher-ads-audits/reference/audits/loads-ad-tag-over-https"
+  },
+  {
+    "category": "malvertising",
+    "host": "cdn.polyfill.io",
+    "path": "/",
+    "types": [
+      "script"
+    ],
+    "source": "https://blog.cloudflare.com/automatically-replacing-polyfill-io-links-with-cloudflares-mirror-for-a-safer-internet/"
+  },
+  {
+    "category": "compatibility",
+    "host": "js.stripe.com",
+    "path": "/",
+    "types": [
+      "script",
+      "sub_frame"
+    ],
+    "source": "https://docs.stripe.com/js/including"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "/ads/ads.js^",
+    "types": [
+      "script",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "/widget/ads.js^",
+    "types": [
+      "script",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "/pagead.js^",
+    "types": [
+      "script",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "/ads_banner.",
+    "types": [
+      "image",
+      "object",
+      "other",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "/advertising_banner.",
+    "types": [
+      "image",
+      "object",
+      "other",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "_ads_banner.",
+    "types": [
+      "image",
+      "object",
+      "other",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "-ads-banner.",
+    "types": [
+      "image",
+      "object",
+      "other",
+      "xmlhttprequest"
+    ],
+    "scope": "any",
+    "source": "Shuttle asset signatures for explicitly named ad scripts and display advertising"
+  },
+  {
+    "category": "ads",
+    "host": "an.yandex.ru",
+    "path": "/system/context.js",
+    "types": [
+      "script",
+      "xmlhttprequest"
+    ],
+    "source": "https://yandex.com/support/partner/en/"
+  },
+  {
+    "category": "ads",
+    "host": "adservice.google.com",
+    "path": "/",
+    "types": [
+      "script",
+      "image",
+      "xmlhttprequest",
+      "sub_frame",
+      "ping",
+      "media"
+    ],
+    "source": "Third-party ad delivery and measurement host"
+  },
+  {
+    "category": "ads",
+    "host": "ad.doubleclick.net",
+    "path": "/",
+    "types": [
+      "script",
+      "image",
+      "xmlhttprequest",
+      "sub_frame",
+      "ping",
+      "media"
+    ],
+    "source": "Third-party ad delivery and measurement host"
+  },
+  {
+    "category": "ads",
+    "host": "ads.pinterest.com",
+    "path": "/",
+    "types": [
+      "script",
+      "image",
+      "xmlhttprequest",
+      "sub_frame",
+      "ping",
+      "media"
+    ],
+    "source": "Third-party ad delivery and measurement host"
+  },
+  {
+    "category": "ads",
+    "host": "adfox.yandex.ru",
+    "path": "/",
+    "types": [
+      "script",
+      "image",
+      "xmlhttprequest",
+      "sub_frame",
+      "ping",
+      "media"
+    ],
+    "source": "Third-party ad delivery and measurement host"
+  },
+  {
+    "category": "trackers",
+    "host": "appmetrica.yandex.ru",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "metrika.yandex.ru",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "stats.wp.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "analytics.google.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "notify.bugsnag.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "sessions.bugsnag.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "browser.sentry-cdn.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "js.sentry-cdn.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "an.facebook.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "tracking.rus.miui.com",
+    "path": "/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping",
+      "sub_frame"
+    ],
+    "source": "Third-party analytics, measurement or error-reporting service"
+  },
+  {
+    "category": "trackers",
+    "host": "www.googletagmanager.com",
+    "path": "/gtag/js",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping"
+    ],
+    "source": "Publisher SDK or collection endpoint; shared infrastructure matched by path"
+  },
+  {
+    "category": "trackers",
+    "host": "mc.yandex.ru",
+    "path": "/metrika/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping"
+    ],
+    "source": "Publisher SDK or collection endpoint; shared infrastructure matched by path"
+  },
+  {
+    "category": "trackers",
+    "host": "mc.yandex.ru",
+    "path": "/watch/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping"
+    ],
+    "source": "Publisher SDK or collection endpoint; shared infrastructure matched by path"
+  },
+  {
+    "category": "trackers",
+    "host": "mc.yandex.com",
+    "path": "/metrika/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping"
+    ],
+    "source": "Publisher SDK or collection endpoint; shared infrastructure matched by path"
+  },
+  {
+    "category": "trackers",
+    "host": "d2wy8f7a9ursnm.cloudfront.net",
+    "path": "/*/bugsnag",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping"
+    ],
+    "source": "Publisher SDK or collection endpoint; shared infrastructure matched by path"
+  },
+  {
+    "category": "trackers",
+    "host": "d2wy8f7a9ursnm.cloudfront.net",
+    "path": "/bugsnag",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "image",
+      "ping"
+    ],
+    "source": "Publisher SDK or collection endpoint; shared infrastructure matched by path"
+  },
+  {
+    "category": "trackers",
+    "host": "geo.yahoo.com",
+    "path": "/",
+    "types": [
+      "xmlhttprequest",
+      "image",
+      "script",
+      "ping"
+    ],
+    "source": "https://github.com/hagezi/dns-blocklists/blob/65d45b0657b6f1a555f69272a385eb1b804cb527/wildcard/multi.txt"
+  },
+  {
+    "category": "strict",
+    "host": "bugsnag.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "bugsnag.smartbear.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "getsentry.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "sentry.io",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "rollbar.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "fullstory.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "logrocket.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "logrocket.io",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "clarity.ms",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "newrelic.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "nr-data.net",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "browser-intake-datadoghq.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "datadoghq-browser-agent.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "grs.hicloud.com",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "strict",
+    "host": "extmaps-api.yandex.net",
+    "path": "/",
+    "source": "Optional cross-site vendor isolation: hosted diagnostics, session replay, monitoring or device routing"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "/wp-content/plugins/interstitial-ads/js/",
+    "types": [
+      "script"
+    ],
+    "scope": "any",
+    "source": "WordPress interstitial ad plugin and embedded banner creative loader observed on Can You Block It"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "||cdn.bannersnack.com/iframe/embed.js",
+    "types": [
+      "script"
+    ],
+    "scope": "any",
+    "source": "WordPress interstitial ad plugin and embedded banner creative loader observed on Can You Block It"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "||youtube.com/pagead/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "ping",
+      "image",
+      "sub_frame"
+    ],
+    "scope": "any",
+    "source": "YouTube ad-serving, ad-break and ad-measurement routes"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "||youtube.com/get_midroll_info^",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "ping",
+      "image",
+      "sub_frame"
+    ],
+    "scope": "any",
+    "source": "YouTube ad-serving, ad-break and ad-measurement routes"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "||youtube.com/api/stats/ads^",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "ping",
+      "image",
+      "sub_frame"
+    ],
+    "scope": "any",
+    "source": "YouTube ad-serving, ad-break and ad-measurement routes"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "||youtube.com/youtubei/v1/player/ad_break^",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "ping",
+      "image",
+      "sub_frame"
+    ],
+    "scope": "any",
+    "source": "YouTube ad-serving, ad-break and ad-measurement routes"
+  },
+  {
+    "category": "ads",
+    "urlFilter": "||youtube-nocookie.com/pagead/",
+    "types": [
+      "script",
+      "xmlhttprequest",
+      "ping",
+      "image",
+      "sub_frame"
+    ],
+    "scope": "any",
+    "source": "YouTube ad-serving, ad-break and ad-measurement routes"
+  },
+  {
+    "category": "ads",
+    "host": "googleadservices.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "doubleclick.net",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "fastclick.net",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "affiliationjs.s3.amazonaws.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "advertising-api-eu.amazon.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "ads.reddit.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "yandexadexchange.net",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "adsdk.yandex.ru",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "hotjar-analytics.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "d.reddit.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "appmetrica.yandex.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "data.mistat.intl.xiaomi.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "tracking.india.miui.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "metrics-dra.dt.hicloud.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "securemetrics.apple.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "trackers",
+    "host": "supportmetrics.apple.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "strict",
+    "host": "ads.google.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "strict",
+    "host": "advertising.twitter.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "strict",
+    "host": "analytics.pinterest.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "strict",
+    "host": "widgets.pinterest.com",
+    "path": "/",
+    "source": "Reviewed third-party advertising, analytics or vendor integration endpoint from saved publisher tests"
+  },
+  {
+    "category": "ads",
+    "host": "criteo.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "criteo.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "taboola.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "outbrain.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "mgid.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "applovin.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "vungle.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "adnxs.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "pubmatic.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "openx.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "rubiconproject.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "spotxchange.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "indexexchange.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "casalemedia.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "htlbid.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "adsrvr.org",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "smartyads.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "contextweb.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "sharethrough.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "stackadapt.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "stickyadstv.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "3lift.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "go.sonobi.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "gumgum.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "teads.tv",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "kargo.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "adroll.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "adsafeprotected.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "doubleverify.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "propellerads.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "propellerclick.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "onclickads.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "supersonicads.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "fyber.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "inmobi.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "ironsource.mobi",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "chartboost.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "fwmrm.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "innovid.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "tremorhub.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "popads.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "popcash.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "trafficjunky.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "exoclick.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "juicyads.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "dai.google.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "smartclip.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "lgsmartad.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "ad.lgappstv.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "ads.vizio.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "ads.roku.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "adlog.vivo.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "ads-api.vivo.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "mads-eu.amazon.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "omtrdc.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "clarity.ms",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "heapanalytics.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "api.mixpanel.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "api-js.mixpanel.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "decide.mixpanel.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "api.amplitude.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "api2.amplitude.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "api.segment.io",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "events.segment.io",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "fullstory.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "quantserve.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "scorecardresearch.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "cloudflareinsights.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "us.i.posthog.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "eu.i.posthog.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "pippio.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "bluekai.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "id5-sync.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "mathtag.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "crwdcntrl.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "bidswitch.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "prod.uidapi.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "idsync.rlcdn.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "api.rlcdn.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "fpjs.io",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "permutive.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "onetag-sys.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "sync-tm.everesttech.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "track.linksynergy.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "d.impactradius-event.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "t.pepperjamnetwork.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "track.hubspot.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "munchkin.marketo.net",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "click.mailchimp.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "track.customer.io",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "metrics.brightcove.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "logx.optimizely.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "events.launchdarkly.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "pixel.quora.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "qevents.quora.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "tr.snapchat.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "sc-analytics.appspot.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "telemetry.microsoft.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "browser.events.data.msn.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "device-metrics-us.amazon.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "device-metrics-us-2.amazon.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "logs.roku.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "trackers",
+    "host": "tvpixel.com",
+    "path": "",
+    "source": "Dedicated third-party ad delivery or tracking service, reviewed for Beta 5"
+  },
+  {
+    "category": "ads",
+    "host": "amazon-adsystem.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "aan.amazon.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "googletagservices.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "bingads.microsoft.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "ads.microsoft.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "liftoff.io",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "advertising.yahoo.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "advertising.yandex.ru",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "ad.gt",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "pangleglobal.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "insightexpressai.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "ads.snapchat.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "ads.x.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "ad.mail.ru",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "advertising.apple.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "ads.huawei.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "yumenetworks.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "smartclip.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "tvinteractive.tv",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "ads",
+    "host": "popmyads.com",
+    "path": "",
+    "source": "Third-party advertising delivery, bidding and campaign measurement."
+  },
+  {
+    "category": "trackers",
+    "host": "bat.bing.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "fls-na.amazon.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "udc.yahoo.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "mc.yandex.ru",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "app.posthog.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "eu.posthog.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "cdn.rudderlabs.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "tracker.snowplowanalytics.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "sdk-api-v1.singular.net",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "wzrkt.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "r.lr-ingest.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "cdn.lr-ingest.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "tr.facebook.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "snap.licdn.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "analytics.twitter.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "mon.byteoversea.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "mcs-va.tiktokv.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "mon.tiktokv.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "ct.pinterest.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "px.srvcs.tumblr.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "vk.com",
+    "path": "/rtrg",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "top-fwz1.mail.ru",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "vortex.data.microsoft.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "vortex-win.data.microsoft.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "amoeba.web.roku.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "prd.jwpltx.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "trackers",
+    "host": "track.linksynergy.com",
+    "path": "",
+    "source": "Third-party attribution, event collection, retargeting or device telemetry."
+  },
+  {
+    "category": "ads",
+    "host": "coinimp.com",
+    "path": "",
+    "source": "Third-party monetization and mining services."
+  },
+  {
+    "category": "ads",
+    "host": "webminepool.com",
+    "path": "",
+    "source": "Third-party monetization and mining services."
+  },
+  {
+    "category": "ads",
+    "host": "minero.cc",
+    "path": "",
+    "source": "Third-party monetization and mining services."
+  },
+  {
+    "category": "ads",
+    "host": "mineralt.io",
+    "path": "",
+    "source": "Third-party monetization and mining services."
+  },
+  {
+    "category": "ads",
+    "host": "monerominer.rocks",
+    "path": "",
+    "source": "Third-party monetization and mining services."
+  },
+  {
+    "category": "ads",
+    "host": "statdynamic.com",
+    "path": "",
+    "source": "Third-party monetization and mining services."
+  },
+  {
+    "category": "trackers",
+    "host": "app.appsflyer.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "app.adjust.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "api2.branch.io",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "control.kochava.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "click.linksynergy.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "ad.linksynergy.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "www.anrdoezrs.net",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "www.dpbolvw.net",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "www.tkqlhce.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "www.awin1.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "zenaps.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "s.skimresources.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "t.skimresources.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "go.skimresources.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "redirector.skimresources.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "go.redirectingat.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "redirect.viglink.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "cdn.viglink.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "trackers",
+    "host": "api.viglink.com",
+    "path": "",
+    "source": "Third-party affiliate and mobile attribution. Direct navigation remains available."
+  },
+  {
+    "category": "strict",
+    "host": "c.bing.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "googletagmanager.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "tagmanager.google.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cdn.segment.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "quantcast.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "rudderstack.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "snowplowanalytics.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "fingerprintjs.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "siftscience.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "appsflyer.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "adjust.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "bnc.lt",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "kochava.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "sc-static.net",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "xp.apple.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "open.oneplus.net",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "a.lenovo.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "us.ibs.lgappstv.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "ngfts.lge.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "settings-win.data.microsoft.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "firebase-settings.crashlytics.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "shareasale.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "refersion.com",
+    "path": "",
+    "source": "Optional cross-site data access to shared measurement, attribution and device services.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "connect.facebook.net",
+    "path": "",
+    "source": "Third-party social integrations. Preserve requests initiated by the service family.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ],
+    "excludedInitiatorDomains": [
+      "facebook.com",
+      "instagram.com",
+      "messenger.com",
+      "whatsapp.com"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "graph.facebook.com",
+    "path": "",
+    "source": "Third-party social integrations. Preserve requests initiated by the service family.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ],
+    "excludedInitiatorDomains": [
+      "facebook.com",
+      "instagram.com",
+      "messenger.com",
+      "whatsapp.com"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "graph.instagram.com",
+    "path": "",
+    "source": "Third-party social integrations. Preserve requests initiated by the service family.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ],
+    "excludedInitiatorDomains": [
+      "facebook.com",
+      "instagram.com",
+      "messenger.com",
+      "whatsapp.com"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "i.instagram.com",
+    "path": "",
+    "source": "Third-party social integrations. Preserve requests initiated by the service family.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ],
+    "excludedInitiatorDomains": [
+      "facebook.com",
+      "instagram.com",
+      "messenger.com",
+      "whatsapp.com"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "s.youtube.com",
+    "path": "",
+    "source": "Third-party player data. Preserve native media transfers and requests initiated by the video service.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ],
+    "excludedInitiatorDomains": [
+      "youtube.com",
+      "youtube-nocookie.com",
+      "googlevideo.com",
+      "music.youtube.com",
+      "google.com"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "redirector.googlevideo.com",
+    "path": "",
+    "source": "Third-party player data. Preserve native media transfers and requests initiated by the video service.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ],
+    "excludedInitiatorDomains": [
+      "youtube.com",
+      "youtube-nocookie.com",
+      "googlevideo.com",
+      "music.youtube.com",
+      "google.com"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cdn.cookielaw.org",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "geolocation.onetrust.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "privacyportal.onetrust.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "consent.cookiebot.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "consentcdn.cookiebot.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cookiebot.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "consent.trustarc.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "sdk.privacy-center.org",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cdn.privacy-mgmt.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "app.usercentrics.eu",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cmp.usercentrics.eu",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "sourcepoint.mgr.consensu.org",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cmp.osano.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "fundingchoicesmessages.google.com",
+    "path": "",
+    "source": "Cross-site consent-service data transfers. Scripts and frames remain eligible to display local choices.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cdn.optimizely.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "api.optimizely.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cdn.dynamicyield.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "st.dynamicyield.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "clientstream.launchdarkly.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "list-manage.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "widget.intercom.io",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "js.driftt.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "sdk.iad-01.braze.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cdn.onesignal.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "api.onesignal.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "static.klaviyo.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "a.klaviyo.com",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "customer.io",
+    "path": "",
+    "source": "Cross-site experiment, engagement, messaging and campaign data.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "g.jwpsrv.com",
+    "path": "",
+    "source": "Cross-site video platform data and measurement. Keep native media and player scripts available.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "ssl.p.jwpcdn.com",
+    "path": "",
+    "source": "Cross-site video platform data and measurement. Keep native media and player scripts available.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "cd.connatix.com",
+    "path": "",
+    "source": "Cross-site video platform data and measurement. Keep native media and player scripts available.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "capi.connatix.com",
+    "path": "",
+    "source": "Cross-site video platform data and measurement. Keep native media and player scripts available.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  },
+  {
+    "category": "strict",
+    "host": "vid.connatix.com",
+    "path": "",
+    "source": "Cross-site video platform data and measurement. Keep native media and player scripts available.",
+    "types": [
+      "xmlhttprequest",
+      "ping",
+      "websocket"
+    ]
+  }
+]

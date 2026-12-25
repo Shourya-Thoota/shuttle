@@ -1,0 +1,150 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "128",
+  "name": "Shuttle — Free Ad Blocker",
+  "short_name": "Shuttle",
+  "description": "Free ad blocker. Block ads, trackers and harmful sites with full control over filters and site rules.",
+  "version": "2.4.0",
+  "author": "Vibhav Thoota, VibhavGPT",
+  "homepage_url": "https://shuttle.vibhavgpt.com",
+  "optional_permissions": ["nativeMessaging"],
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "proxy",
+    "webRequest",
+    "webRequestAuthProvider",
+    "privacy",
+    "contextMenus",
+    "unlimitedStorage"
+  ],
+  "commands": {
+    "hide-element": {
+      "suggested_key": { "default": "Alt+Shift+H" },
+      "description": "Hide something on this page"
+    },
+    "pause-site": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Turn protection on or off for this site"
+    }
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vpn-test.html",
+        "blocked.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    },
+    {
+      "resources": [
+        "stand-ins/*",
+        "web_accessible_resources/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Shuttle",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "options_page": "dashboard.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "geo-main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN",
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "geo-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED",
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "device-start.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "hide.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' https:"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": []
+  }
+}

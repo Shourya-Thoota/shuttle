@@ -1,0 +1,38 @@
+{
+  "free": {
+    "name": "Free",
+    "monthlyUsd": 0,
+    "highSpeedBytes": 500000000,
+    "normalKbps": 15000,
+    "afterKbps": 0,
+    "devices": 1,
+    "sessions": 1
+  },
+  "plus": {
+    "name": "Plus",
+    "monthlyUsd": 4.99,
+    "highSpeedBytes": 5000000000,
+    "normalKbps": 50000,
+    "afterKbps": 512,
+    "devices": 2,
+    "sessions": 2
+  },
+  "pro": {
+    "name": "Pro",
+    "monthlyUsd": 12.99,
+    "highSpeedBytes": 15000000000,
+    "normalKbps": 150000,
+    "afterKbps": 1000,
+    "devices": 3,
+    "sessions": 3
+  },
+  "max": {
+    "name": "Max",
+    "monthlyUsd": 49.99,
+    "highSpeedBytes": 40000000000,
+    "normalKbps": null,
+    "afterKbps": 2000,
+    "devices": 5,
+    "sessions": 5
+  }
+}

@@ -1,0 +1,283 @@
+{
+ "revision": "e501253d527ae116c495790d252485531cc6db15",
+ "verified": "2026-12-25",
+ "license": "CC BY-SA 3.0",
+ "lists": {
+  "easylist": {
+   "filters": 84888,
+   "sha256": "07e687a8f2d5e882cccb76d431d0862ef8ed1fcf902d943729b4c99966d55b8c",
+   "parts": {
+    "easylist/easylist_general_block.txt": "c261c225735950c06e80a71905a2b5fcf2381b8b6af05cfc82ec9df67bef2920",
+    "easylist/easylist_general_block_dimensions.txt": "7ace812fc0cc8ae9080816970fe5f69c22989aaec154aa510428ac08dab21ca6",
+    "easylist/easylist_general_block_popup.txt": "7fc211fe028499c385c42c52fce8ab6e26b2621f26c10ac9389534db399d6784",
+    "easylist/easylist_general_hide.txt": "9ab1ade3b782570e2e9db5ee97211b16b50c1647bbc023607d4462abec055422",
+    "easylist/easylist_allowlist_general_hide.txt": "f240ee57658d4d1d0cb05dede1414cdccc8ea051ff821e49840a76f1c6cdeae3",
+    "easylist/easylist_adservers.txt": "41c17101f22b358ee6ef0dd290b43d0b8c23d39ae91d0e3c195a5a5554e4a2cc",
+    "easylist/easylist_adservers_popup.txt": "1de44b852013503c405d28e05e549e7f9b022dc7162d04933102bdfa4ce9f255",
+    "easylist_adult/adult_adservers.txt": "a01a92883ccff848d3b945faf2b2ebd07e9dd0bd3a4c400404004173f89d1169",
+    "easylist_adult/adult_adservers_popup.txt": "a19aebae217b016aaf3456363d8014970a1ef26180e82f40fbbad947c417641d",
+    "easylist/easylist_thirdparty.txt": "af5be4522eb82f903d8dfd68c6e1a39b6d54423e0436fc055ccd59988027b23e",
+    "easylist/easylist_thirdparty_popup.txt": "2a9ebf6cceecb6e62dd9afb30ad469465fa58dc04f65cc7c37c9451e88256f3d",
+    "easylist_adult/adult_thirdparty.txt": "6b8d9d56fa22fd0668040c29afd569909683235a16d5394e521afa9000abfe84",
+    "easylist_adult/adult_thirdparty_popup.txt": "e7a619a478a3fd1a7d7fc178053aca2434b20176735e89a4d00e7753fe34904d",
+    "easylist/easylist_specific_block.txt": "ebf5d282a78e2217946c3ab33b0d6b907aefbbc984355d883578d3f893443e7b",
+    "easylist/easylist_specific_block_popup.txt": "f61a3d600785cff30b36b2b6a9e7ee967321b822f9476294cf2ca2ce4b7ffd34",
+    "easylist_adult/adult_specific_block.txt": "cd7f4d175fb63f710b5600ff012c2b9c78b3d7d15cc5341c4c7b80186e02d976",
+    "easylist_adult/adult_specific_block_popup.txt": "b9423beb5794132d68de0e4b9f59570c5d25c7952cdb91b3a9285d680f730814",
+    "easylist/easylist_specific_hide.txt": "46904d2814f8060c753382264e529de4f00eff2688d2ed8a457324dc9d124e98",
+    "easylist/easylist_specific_hide_abp.txt": "0687c16c7f181bf7e6a92694b8256fd599ceeeac9001f68a9f491ae3be86cb3c",
+    "easylist_adult/adult_specific_hide.txt": "65125e6e6e85d900cdb3377907b671eb4378c722f7378148b1408a0a2ec2e55f",
+    "easylist/easylist_allowlist.txt": "b9d84c116b47cd35e5effcfe5ffb71cc9853b04f1ff10a6f73546deee1853f2f",
+    "easylist/easylist_allowlist_dimensions.txt": "c6883a360bad74d22493cb5a644d1dafd9dff43932b9547f870b483ed63f1b2a",
+    "easylist/easylist_allowlist_popup.txt": "e8a5dc04c65be4482fd6617c724e02b4faac66fafc4a128015407d28c7c48b41",
+    "easylist_adult/adult_allowlist.txt": "79e8ea566e5a85b894a0c0fae64327bbeca7efd32532e1709dc7ce8abd5a1e84"
+   }
+  },
+  "easyprivacy": {
+   "filters": 57175,
+   "sha256": "668c6b71354cc68ab375a9cf7e5ae224612954e3bd4556af9038041d317dd81c",
+   "parts": {
+    "easyprivacy/easyprivacy_general.txt": "888e4d0a074a4f2b15e57448ca7c015102327c3ab87bc775369353817b44c889",
+    "easyprivacy/easyprivacy_general_emailtrackers.txt": "7b9b3a77b8566603f444741dc61d1098e1d866bfd2be4936c7ed80edb3c69d52",
+    "easyprivacy/easyprivacy_trackingservers_general.txt": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
+    "easyprivacy/easyprivacy_trackingservers_thirdparty.txt": "814898d8a9fc5e3d059b2b73f84e16b4774307bbe4482d5ed4bce62e5941ab59",
+    "easyprivacy/easyprivacy_trackingservers_mining.txt": "02cfebfc3b402172cc4cbb0cb8a9ecb06423b770b451207afa6b8580d21e1cef",
+    "easyprivacy/easyprivacy_trackingservers_admiral.txt": "b4acafdbde00ea02cc634fb966609dd48ffcc20613d42a602f239b25bc2db860",
+    "easyprivacy/easyprivacy_trackingservers_notifications.txt": "250d26c4fd73bd105fc8b0717be519bfd181358977de206935dbc58bfe4a66f6",
+    "easyprivacy/easyprivacy_trackingservers.txt": "df240b596ceb5833287704cfe455d047ffd2a09804ac82782e077e17c1b55fec",
+    "easyprivacy/easyprivacy_trackingservers_international.txt": "a201a6370c0c58b26f8ca1ba08927f49a01382816e7eda13aa78650cba62f9cb",
+    "easyprivacy/easyprivacy_thirdparty.txt": "439e31596283683f5dce2b74385b0056ca1bf74ca3536a3dc4dd04d06afb32be",
+    "easyprivacy/easyprivacy_thirdparty_international.txt": "ad233821901f752d588d12b2696c8ca6d3cc46e59889911e87071fd7b41f8d40",
+    "easyprivacy/easyprivacy_specific.txt": "6591ce8575cfc15fd3e6b3fbe884f0a17f9dbb38b64f267241444f5b6ff37cf0",
+    "easyprivacy/easyprivacy_specific_perimeterx.txt": "ff6ae5a0b0c572a98ac2c91ad326f2cfd56238dda0db7790dc1a9b584c40b190",
+    "easyprivacy/easyprivacy_specific_abp.txt": "1e7383786e9a29b4a13dfc39c25805c5dc010ec7dd4a6591be85bd076976f7e4",
+    "easyprivacy/easyprivacy_specific_uBO.txt": "0d94fe211b6c9e0b928d49ede3bcc3c4dbb7181179f9b638c03087b1ace20fd5",
+    "easyprivacy/easyprivacy_specific_cname_dataunlocker.txt": "488270e65eff59a4e68a79bf74e5c8c674661cbf09d7b04d9d488094cb75f638",
+    "easyprivacy/easyprivacy_specific_cname_a8net.txt": "8faabea9237b838df4f8bc07d5b715c60cb73384bc6a8cf5a38ff94ae2a27761",
+    "easyprivacy/easyprivacy_specific_cname_plausible.txt": "4018e0682bc5cc90b8c27ea8dd2c01e831bfd4abbda2bcfe8a571f6ef60266ff",
+    "easyprivacy/easyprivacy_specific_cname_tracedock.txt": "c479fe0e94c28c93ae6b3106f5138174f5273228afc6b3480d674aa3af04f880",
+    "easyprivacy/easyprivacy_specific_cname_at-internet.txt": "9f3c0f56babe4124e4292fc5a4a08ccfabb9462a927c76942771db031c0aabdb",
+    "easyprivacy/easyprivacy_specific_cname_adobe.txt": "05276dc9ba854b3c9bd5ae552ada5c9daad0fd5b516624a5dbaa4d8715fb61c7",
+    "easyprivacy/easyprivacy_specific_cname_acton.txt": "e15141304d461c8dc1a1a1cd0e2c7842ef5446128830190e654695daa2e963be",
+    "easyprivacy/easyprivacy_specific_cname_otto.txt": "58a1924d88f485425a081706d13ac0aab12f33e70fbf943f33bc603658d3b0ad",
+    "easyprivacy/easyprivacy_specific_cname_commanders-act.txt": "cc242b6112fd2ee0b0ccd5a7d64acb09f00673c737d1a6809490f4970e1fabb0",
+    "easyprivacy/easyprivacy_specific_cname_ingenious-technologies.txt": "7dc5637b8b56eae2a8f0c70d30bd23ac9df2aa34512f5c8145e6dc09680bad30",
+    "easyprivacy/easyprivacy_specific_cname_np6.txt": "ea7724d7b9e54aa68e54a883eaac622445ed31e57e591901291df8d26fa68105",
+    "easyprivacy/easyprivacy_specific_cname_criteo.txt": "5997f03d27685f9c4c65b245f617c956ed716415a8a73bb4d877f8d01e6dd8b3",
+    "easyprivacy/easyprivacy_specific_cname_oracle.txt": "4173ff398582ca07aa283ff432310a7bd82c0a24e13ace21c4218f67d4eb1146",
+    "easyprivacy/easyprivacy_specific_cname_ad-ebis.txt": "8f60dd67c0964a3327d8d42b4cadfb700d5dc771f17968c41329b95bcca4360f",
+    "easyprivacy/easyprivacy_specific_cname_eulerian.txt": "d1889b1f5b08a69d7311b22e554bef7263e608b5447ffc2059abda368e7eb46b",
+    "easyprivacy/easyprivacy_specific_cname_keyade.txt": "74333c186cd8d6da5029f89b8ebdd13d4affd38127d7ebc762f4e20095d55521",
+    "easyprivacy/easyprivacy_specific_cname_lead-forensics.txt": "8a13daf9082d29baa36b442d167d665bff254e96278d63eb061db967487be02f",
+    "easyprivacy/easyprivacy_specific_cname_webtrekk.txt": "0639705fd02fcf529f7958c9cd16885924f1bb87d95f6d09f61747601ed14302",
+    "easyprivacy/easyprivacy_specific_cname_wizaly.txt": "d714058e3fcfea6fc7ce56c4fb56fbbb5e990cf15586593932a6a01de1a72cd2",
+    "easyprivacy/easyprivacy_specific_cname_branch.txt": "20a72d1b4fc656d6090bf90608beb4c5cfeffa2f6f59424e7f5bfdfa8704615d",
+    "easyprivacy/easyprivacy_specific_international.txt": "1986a17dc47a65abc51b4c58b9d72642be4811bc7186a260aea126bf64cef735",
+    "easyprivacy/easyprivacy_allowlist.txt": "8cafadeb361c16fbc036d74447e101015a0a88761279998af40e75f96c49e82b",
+    "easyprivacy/easyprivacy_allowlist_international.txt": "b9041991d7908f770769f9a17a1b22817e9f2274b6d470cc41f78cba2aea8574"
+   }
+  },
+  "ublock": {
+   "filters": 27343,
+   "sha256": "fef3f833d5b00fa34d506ce74561e8c4a6354d39a347ff0a066f5b23439c5822",
+   "parts": {
+    "filters/filters.min.txt": "c685cb58ec16457642cdec83edac36c2f9b73e320cda6dfbf7724445c22ef8bb",
+    "filters/quick-fixes.min.txt": "7f83c4040ed58ffce82f516a51a4257a354adfdc941047b11f39d4329dba9d81",
+    "filters/unbreak.min.txt": "ad48a6b92b0d29c7261b3c10ba81d44d74bd0c26c30688078f1f797ca6fbdb8d",
+    "filters/ubol-filters.txt": "2c8812765d92a4521c6278d9e6718d2ac8ea929bf06de51f3f4fab84addf1ab2"
+   }
+  },
+  "ublock-privacy": {
+   "filters": 1892,
+   "sha256": "a0723045d1249f36ad9fca378eb312291ebabaa320087f2f79f906b4874141cf",
+   "parts": {
+    "filters/privacy.min.txt": "5b1d23e06a0de4a3c4e02dd7d02b81e315dbab17bd2053cbbd1664ba5944fa9d"
+   }
+  },
+  "badware": {
+   "filters": 4758,
+   "sha256": "abe543ad9c113385677a981a85f12310ef82671a367db5999cce8b06094905e9",
+   "parts": {
+    "filters/badware.min.txt": "dfcb8fed02101f7777b29148cb05da7e0ce6d7c843d3dc542fb5e50965fce839"
+   }
+  },
+  "ublock-cookies": {
+   "filters": 2420,
+   "sha256": "45eec427b8eea3fbce58e3e1d4edaa240e3c2c366cbdcc72324a0eb7f0acecb6",
+   "parts": {
+    "filters/annoyances-cookies.txt": "fe42d9f569d1ec2e405c2311239663b44911e9a7a924894b0659eec5ccb044e2"
+   }
+  },
+  "ublock-overlays": {
+   "filters": 3521,
+   "sha256": "1ac038429d07f7f850c4a235eeaae6fe05b320ad849d1dae9b083df9fa03a2f4",
+   "parts": {
+    "filters/annoyances-others.txt": "60d2d63c9c3f4a186486195a24b7c13b5252828bd5d0291d760f9f93fc56618d"
+   }
+  },
+  "cookies": {
+   "filters": 28291,
+   "sha256": "df67adfafdcd5dfb917dccb97e73b139f5fa5b0099374ebdc48c06b7548c1b51",
+   "parts": [
+    "easylist_cookie/easylist_cookie_general_block.txt",
+    "easylist_cookie/easylist_cookie_general_hide.txt",
+    "easylist_cookie/easylist_cookie_thirdparty.txt",
+    "easylist_cookie/easylist_cookie_specific_block.txt",
+    "easylist_cookie/easylist_cookie_specific_hide.txt",
+    "easylist_cookie/easylist_cookie_specific_uBO.txt",
+    "easylist_cookie/easylist_cookie_international_specific_hide.txt",
+    "easylist_cookie/easylist_cookie_international_specific_block.txt",
+    "easylist_cookie/easylist_cookie_allowlist_general_hide.txt",
+    "easylist_cookie/easylist_cookie_allowlist.txt"
+   ]
+  },
+  "overlays": {
+   "filters": 11774,
+   "sha256": "498979c0a6bc884f7c5e46997feec5ac5f34613ce06f9578cdbe0a588af8f666",
+   "parts": [
+    "fanboy-addon/fanboy_annoyance_general_block.txt",
+    "fanboy-addon/fanboy_annoyance_general_hide.txt",
+    "fanboy-addon/fanboy_annoyance_thirdparty.txt",
+    "fanboy-addon/fanboy_annoyance_specific_block.txt",
+    "fanboy-addon/fanboy_annoyance_specific_hide.txt",
+    "fanboy-addon/fanboy_annoyance_specific_uBO.txt",
+    "fanboy-addon/fanboy_annoyance_international.txt",
+    "fanboy-addon/fanboy_annoyance_allowlist.txt",
+    "fanboy-addon/fanboy_annoyance_allowlist_general_hide.txt",
+    "fanboy-addon/fanboy_newsletter_general_block.txt",
+    "fanboy-addon/fanboy_newsletter_general_hide.txt",
+    "fanboy-addon/fanboy_newsletter_thirdparty.txt",
+    "fanboy-addon/fanboy_newsletter_specific_block.txt",
+    "fanboy-addon/fanboy_newsletter_specific_hide.txt",
+    "fanboy-addon/fanboy_newsletter_specific_uBO.txt",
+    "fanboy-addon/fanboy_newsletter_shopping_specific_hide.txt",
+    "fanboy-addon/fanboy_newsletter_shopping_specific_uBO.txt",
+    "fanboy-addon/fanboy_newsletter_international_block.txt",
+    "fanboy-addon/fanboy_newsletter_international_hide.txt",
+    "fanboy-addon/fanboy_newsletter_allowlist.txt",
+    "fanboy-addon/fanboy_newsletter_allowlist_general_hide.txt",
+    "fanboy-addon/fanboy_notifications_general_block.txt",
+    "fanboy-addon/fanboy_notifications_general_hide.txt",
+    "fanboy-addon/fanboy_notifications_thirdparty.txt",
+    "fanboy-addon/fanboy_notifications_specific_block.txt",
+    "fanboy-addon/fanboy_notifications_specific_hide.txt",
+    "fanboy-addon/fanboy_notifications_specific_uBO.txt",
+    "fanboy-addon/fanboy_notifications_allowlist.txt",
+    "fanboy-addon/fanboy_notifications_allowlist_general_hide.txt"
+   ]
+  },
+  "social": {
+   "filters": 13976,
+   "sha256": "c3342b82410ce8ad7730b1fb7233d88877e08fe9f80d3d4a703f1e5a6e9042fa",
+   "parts": [
+    "fanboy-addon/fanboy_social_general_block.txt",
+    "fanboy-addon/fanboy_social_general_hide.txt",
+    "fanboy-addon/fanboy_social_thirdparty.txt",
+    "fanboy-addon/fanboy_social_specific_block.txt",
+    "fanboy-addon/fanboy_social_specific_hide.txt",
+    "fanboy-addon/fanboy_social_specific_uBO.txt",
+    "fanboy-addon/fanboy_social_international.txt",
+    "fanboy-addon/fanboy_social_allowlist_general_hide.txt",
+    "fanboy-addon/fanboy_social_allowlist.txt"
+   ]
+  },
+  "chat": {
+   "filters": 289,
+   "sha256": "b361c3ca58ed1a830722dff86d8a8ee8bd98770370f7b7ec55c0121084412c7a",
+   "parts": [
+    "fanboy-addon/fanboy_chatapps_third-party.txt"
+   ]
+  },
+  "ai": {
+   "filters": 301,
+   "sha256": "c06030d89d39992247493f12fa4ffee0a6cc5c920d1c0a86a647a1b2c2b6b018",
+   "parts": [
+    "fanboy-addon/fanboy_ai_suggestions.txt"
+   ]
+  },
+  "region-ar": {
+   "filters": 1604,
+   "sha256": "b149ff60ba1cd62b8a40b68ff4a3e308bb0d395320af573c00bbdb0b2c72619c",
+   "source": "https://raw.githubusercontent.com/easylist/listear/master/Liste_AR.txt"
+  },
+  "region-cs": {
+   "filters": 626,
+   "sha256": "e055fe4a4f377a5b672abe340e0eb61191a0c14052dd966db904d8d9c0c9bd71",
+   "source": "https://raw.githubusercontent.com/tomasko126/easylistczechandslovak/master/filters.txt"
+  },
+  "region-de": {
+   "filters": 6034,
+   "sha256": "5e275d93c9bc37bf82a117a496ce8ffcd29a847e88f64c10b0012413af66d6ee",
+   "source": "https://easylist.to/easylistgermany/easylistgermany.txt"
+  },
+  "region-es": {
+   "filters": 2658,
+   "sha256": "da9091ab2853bb8d0b3bae0310f3cc7dccf141f24454bceba04a053a4ea237a5",
+   "source": "https://easylist-downloads.adblockplus.org/easylistspanish.txt"
+  },
+  "region-fi": {
+   "filters": 1182,
+   "sha256": "656ec0bfcb682b1bbf15eb423d6dfb0ee54e8455783a434f327936d20a01d4ef",
+   "source": "https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/gh-pages/Finland_adb.txt"
+  },
+  "region-fr": {
+   "filters": 14650,
+   "sha256": "30dd605ccbe716b43df9869b7cee1222cbbe22b5534481a272f613391216a387",
+   "source": "https://easylist-downloads.adblockplus.org/liste_fr.txt"
+  },
+  "region-he": {
+   "filters": 1350,
+   "sha256": "42bdc9c990fc258b2c13ab0f1d708739cb347cdbb223a028620e608b51373edc",
+   "source": "https://raw.githubusercontent.com/easylist/EasyListHebrew/master/EasyListHebrew.txt"
+  },
+  "region-id": {
+   "filters": 10497,
+   "sha256": "a028b5194885a845f0b03d3840688a722fe3c583215d87852fd249a12c353d41",
+   "source": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/subscriptions/abpindo.txt"
+  },
+  "region-in": {
+   "filters": 10879,
+   "sha256": "e7a30aed2cc31cc2b06ea1c035f578e35f1292b56cb8f1aadfd24e018801de82",
+   "source": "https://easylist-downloads.adblockplus.org/indianlist.txt"
+  },
+  "region-it": {
+   "filters": 4215,
+   "sha256": "2934ce834b0c8b0c7073cea8150d3f629237141d8d57f088e98d1c1dab4b0336",
+   "source": "https://easylist-downloads.adblockplus.org/easylistitaly.txt"
+  },
+  "region-ko": {
+   "filters": 1178,
+   "sha256": "fe2425454996fa51379512954693deee36527e87851e400875875727f2aa8dbe",
+   "source": "https://easylist-downloads.adblockplus.org/koreanlist.txt"
+  },
+  "region-nl": {
+   "filters": 1533,
+   "sha256": "eaf8f8460cc54195ab282d4cca27632e80df6eeaa4424994affe0d5ac1be9c10",
+   "source": "https://easylist-downloads.adblockplus.org/easylistdutch.txt"
+  },
+  "region-pl": {
+   "filters": 3383,
+   "sha256": "6ffdab67bb2c7c170586b8db90a066ff806b6d629a475c61883a9b236bc168e6",
+   "source": "https://easylist-downloads.adblockplus.org/easylistpolish.txt"
+  },
+  "region-pt": {
+   "filters": 1687,
+   "sha256": "f114262f78a765766ca031f205b0c7810a8dc49703fc130ee7c01cdbc88a8adc",
+   "source": "https://easylist-downloads.adblockplus.org/easylistportuguese.txt"
+  },
+  "region-th": {
+   "filters": 1386,
+   "sha256": "2cc1262e11e87019bff703308f0680a0a3623df894aa4cfb0d7de8181ded32dd",
+   "source": "https://raw.githubusercontent.com/easylist-thailand/easylist-thailand/master/subscription/easylist-thailand.txt"
+  },
+  "region-zh": {
+   "filters": 17550,
+   "sha256": "475d5b0f71ccfc20705a4e1300fe02494721741bf0dc21f852f0c657b5d474eb",
+   "source": "https://easylist-downloads.adblockplus.org/easylistchina.txt"
+  }
+ },
+ "ublock": {
+  "revision": "cb12d161185afbf5a45e41b638f9f6b400b74571",
+  "license": "GPL-3.0-or-later"
+ }
+}

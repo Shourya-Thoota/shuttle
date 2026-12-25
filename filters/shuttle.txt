@@ -1,0 +1,8 @@
+! Shuttle's own filters, for ads that the other lists leave on the page.
+! Affiliate shortcuts between the reader's own ones at the top of MSN.
+msn.com##.me-stripe-tile-content:has(a[data-t*="LeadGen"])
+msn.com##.me-stripe-tile-content:has(.me-stripe-title-subtitle:has-text(/^\s*(?:ad|sponsored)\s*$/i))
+! Paid articles between the news on the front page.
+independent.co.uk##article:has(.slot-primary:has-text(/^\s*sponsored\s*$/i))
+! The space that a blocked sponsor banner leaves in the match list.
+goal.com##.fco-scoreboard-v2-ad
