@@ -163,6 +163,9 @@ await vite({
 });
 if (firefox) {
   delete manifest.minimum_chrome_version;
+  // This build has no VPN, so its name must not promise one
+  manifest.name = "Shuttle — Free Ad Blocker";
+  manifest.description = "Free ad blocker. Block ads, trackers and harmful sites with full control over filters and site rules.";
   delete manifest.optional_permissions;
   // Firefox has no VPN in this build, so it needs none of the proxy parts.
   manifest.permissions = manifest.permissions.filter((x) => x !== "proxy" && x !== "webRequestAuthProvider");

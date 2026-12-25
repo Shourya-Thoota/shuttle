@@ -1,5 +1,9 @@
 # Shuttle releases
 
+## 2.4.1 · December 25, 2026
+
+- Name the VPN in the extension's name and description. The VPN itself has not changed. The Firefox build keeps its old name, because it has no VPN.
+
 ## 2.4.0 · December 25, 2026
 
 ### Design

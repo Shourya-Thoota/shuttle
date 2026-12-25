@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "minimum_chrome_version": "128",
-  "name": "Shuttle — Free Ad Blocker",
+  "name": "Shuttle — Free Ad Blocker & VPN",
   "short_name": "Shuttle",
-  "description": "Free ad blocker. Block ads, trackers and harmful sites with full control over filters and site rules.",
-  "version": "2.4.0",
+  "description": "Free ad blocker and VPN. Block ads, trackers and harmful sites, and browse through a VPN server.",
+  "version": "2.4.1",
   "author": "Vibhav Thoota, VibhavGPT",
   "homepage_url": "https://shuttle.vibhavgpt.com",
   "optional_permissions": ["nativeMessaging"],
