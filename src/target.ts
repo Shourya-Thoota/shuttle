@@ -10,3 +10,8 @@ export const refused = (error: string) => (firefox ? /^NS_ERROR_(?:ABORT|BLOCKED
 export const ownPage = /^(?:chrome|moz)-extension:/;
 /** A blocked request got one of the harmless local answers. */
 export const isStandIn = (url: string) => /^(?:chrome|moz)-extension:\/\/[^/]+\/(?:stand-ins|web_accessible_resources)\//.test(url);
+/** Read a sorted table of numbers. Opera's store refuses .bin files, so that build has JSON. */
+export const readTable = async (name: string) => {
+  const file = await fetch(chrome.runtime.getURL("rules/" + name + (target === "opera" ? ".json" : ".bin")));
+  return new Uint32Array(target === "opera" ? await file.json() : await file.arrayBuffer());
+};

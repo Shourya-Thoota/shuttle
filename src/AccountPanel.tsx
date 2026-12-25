@@ -1,4 +1,5 @@
 import {DeviceLogin} from "./DeviceLogin";
+import {allowAccount} from "./consent";
 import {Notice} from "./Notice";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -49,6 +50,7 @@ export function AccountPanel({
     onError("");
     onNotice("");
     try {
+      await allowAccount();
       const res = await chrome.runtime.sendMessage({
         kind: "vibhav-login-start",
         serverUrl: DEFAULT_SYNC_SERVER,

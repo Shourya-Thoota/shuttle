@@ -55,6 +55,7 @@ export function Updates({s,apply}:{s:Settings;apply:(value:unknown)=>Promise<boo
         </div>
       </div>
       <ul className="whatsNew">
+        {firefox&&<li><b>The VPN is here.</b> Sign in under Account &amp; Sync to connect. Private windows join after you allow Shuttle to run there.</li>}
         <li><b>A new glass look.</b> The panel, dashboard and warning page are redrawn for light and dark.</li>
         <li><b>Simple or Full.</b> Simple shows one big button and four switches. Full keeps every control. Switch in Appearance.</li>
         <li><b>A short setup.</b> Choose your colors, layout and protection once. Run it again from About.</li>

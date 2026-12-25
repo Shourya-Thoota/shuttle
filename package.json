@@ -1,6 +1,6 @@
 {
   "name": "vibhavgpt-shuttle",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Free Chrome ad, tracker and harmful-site blocker.",
   "scripts": {
     "test": "vitest run",

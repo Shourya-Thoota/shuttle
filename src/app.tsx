@@ -92,7 +92,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
     <span className={"brand" + (compact ? " compact" : "")}>
       <img src="/icon48.png" width={compact ? 26 : 32} height={compact ? 26 : 32} alt="" />
       <span>
-        Shuttle{!compact && <small className="byLine">by <img src="/vibhavgpt-logo.webp" width="13" height="13" alt=""/> VibhavGPT</small>}
+        Shuttle{!compact && <small className="byLine">by <img src="/vibhavgpt-logo.png" width="13" height="13" alt=""/> VibhavGPT</small>}
       </span>
     </span>
   );
@@ -1107,7 +1107,7 @@ function App() {
         </div>
         <div className="sidebarFooter">
           <UpdateNotice/><small>Shuttle {chrome.runtime.getManifest().version}</small>
-          <small>by <img src="/vibhavgpt-logo.webp" width="13" height="13" alt=""/> VibhavGPT</small>
+          <small>by <img src="/vibhavgpt-logo.png" width="13" height="13" alt=""/> VibhavGPT</small>
         </div>
       </aside>
 
@@ -1798,7 +1798,7 @@ function App() {
               >
                 EasyList licensing ↗
               </a>{" "}
-              <a href="/notices/LICENSE" target="_blank" rel="noreferrer">GNU GPL ↗</a>{" "}
+              <a href="/notices/LICENSE.txt" target="_blank" rel="noreferrer">GNU GPL ↗</a>{" "}
               <a href="/notices/THIRD-PARTY.md" target="_blank" rel="noreferrer">All credits ↗</a>
               </div>
             </section>

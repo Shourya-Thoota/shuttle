@@ -981,4 +981,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
     {void discover(); void vpnCommand("startup").catch(() => {});}
 });
 chrome.permissions?.onAdded.addListener(()=>void discover());
-chrome.permissions?.onRemoved.addListener(()=>void discover());
+chrome.permissions?.onRemoved.addListener((gone)=>{
+  void discover();
+  // Firefox lets the user take back the consent for account data. That ends the VPN and the login.
+  if ((gone as { data_collection?: string[] }).data_collection?.length)
+    void serial(async () => { await vpnCommand("disconnect"); await clearPendingLogin(); await logoutVibhav(); }).catch(() => {});
+});

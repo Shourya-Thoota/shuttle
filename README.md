@@ -2,7 +2,7 @@
 
 Shuttle is a free, open-source browser extension by Vibhav Thoota, VibhavGPT. It blocks ads, trackers, pop-ups, harmful sites and intrusive page elements, and it has an optional VPN. Every filter, list and site rule is under your control. All filtering runs on your device.
 
-Version 2.4.1. Chrome 128 or newer, with builds for Edge, Opera and Firefox 153 or newer. Website and downloads: https://shuttle.vibhavgpt.com
+Version 2.5.0. Chrome 128 or newer, with builds for Edge, Opera and Firefox 153 or newer. Website and downloads: https://shuttle.vibhavgpt.com
 
 - [Install from source](#install-from-source)
 - [How the blocking works](#how-the-blocking-works)
@@ -15,10 +15,10 @@ Use Node 24, npm and Python 3.
 
 1. Run `npm ci`, then `npm run package`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the `dist` folder. To test the exact release file, extract `shuttle-2.4.1.zip` and select the extracted folder. Do not select the ZIP file itself.
+3. Choose **Load unpacked** and select the `dist` folder. To test the exact release file, extract `shuttle-2.5.0.zip` and select the extracted folder. Do not select the ZIP file itself.
 4. Pin Shuttle to open the panel on any website.
 
-`npm run package` builds `dist/`, checks the Chrome Web Store limits, and writes `shuttle-2.4.1.zip` with its SHA-256 checksum. The same source always gives the same ZIP.
+`npm run package` builds `dist/`, checks the Chrome Web Store limits, and writes `shuttle-2.5.0.zip` with its SHA-256 checksum. The same source always gives the same ZIP.
 
 ## The popup
 
@@ -157,14 +157,14 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request, and [CHA
 
 ## Optional sync and VPN
 
-A plain `npm run package` leaves `SHUTTLE_SYNC_URL` empty. It makes no account requests and hides the VPN and the **Account & Sync** page. The published builds for Chrome, Edge and Opera include the optional sign-in, settings sync and VPN. Set the public address to build them:
+A plain `npm run package` leaves `SHUTTLE_SYNC_URL` empty. It makes no account requests and hides the VPN and the **Account & Sync** page. The published builds include the optional sign-in, settings sync and VPN. Set the public address to build them:
 
 ```sh
 SHUTTLE_SYNC_URL=https://shuttle.vibhavgpt.com npm run package
 node scripts/stores.mjs   # one ZIP for each store: Chrome, Edge, Opera and Firefox
 ```
 
-The Firefox build only blocks. It has no VPN and no account.
+Firefox has another proxy API. `src/proxy.ts` picks the right one, and `src/firefoxProxy.ts` holds the Firefox part. Before the first sign-in, Firefox asks the user to allow account data (`src/consent.ts`).
 
 These features need a compatible service. The account server, VPN gateways, website and operator tools are separate systems. The address is public. Never put credentials in a build.
 

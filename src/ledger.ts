@@ -1,6 +1,6 @@
 // What Shuttle blocked in each tab. Chrome reports every refused request, so the
 // count is right at once and does not depend on the panel being open.
-import { isStandIn, refused } from "./target";
+import { isStandIn, readTable, refused } from "./target";
 import { hasMark, mark } from "./buckets";
 import { getHistory, putHistory } from "./history";
 import { readSyncState } from "./sync";
@@ -34,8 +34,7 @@ const ready = (async () => {
   for (const [key, value] of Object.entries(saved))
     if (key.startsWith("blocks:") && !tabs.has(+key.slice(7))) tabs.set(+key.slice(7), value as TabLedger);
   // The table holds a number for each tracker host, so a lookup makes no strings.
-  const file = await fetch(chrome.runtime.getURL("rules/trackers.bin"));
-  trackerMarks = new Uint32Array(await file.arrayBuffer());
+  trackerMarks = await readTable("tracker-hosts");
 })().catch(() => {});
 
 const isTracker = (host: string, table = trackerMarks) => {

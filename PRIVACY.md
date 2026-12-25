@@ -6,7 +6,7 @@ Schedules, site profiles and bypass rules stay on this browser. The session even
 
 Last updated: 25 December 2026
 
-Shuttle is a local-first browser extension. It blocks ads, trackers and harmful pages on your device. It has no account requirement, no analytics and no advertising. The builds for Chrome, Edge and Opera offer an optional VibhavGPT account for settings sync and the VPN. The Firefox build has neither, and collects no data.
+Shuttle is a local-first browser extension. It blocks ads, trackers and harmful pages on your device. It has no account requirement, no analytics and no advertising. It offers an optional VibhavGPT account for settings sync and the VPN. Firefox asks for your consent before the first sign-in, and you can take it back in the add-on settings.
 
 ## What Shuttle stores
 

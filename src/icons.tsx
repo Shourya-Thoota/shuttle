@@ -104,7 +104,7 @@ export function Icon({
 export function VibhavLogo({ size = 18 }: { size?: number }) {
   return (
     <img
-      src="/vibhavgpt-logo.webp"
+      src="/vibhavgpt-logo.png"
       width={size}
       height={size}
       alt=""

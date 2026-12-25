@@ -111,8 +111,8 @@ for (const file of scripts) {
 for (const notice of [
   "notices/PRIVACY.md",
   "notices/SECURITY.md",
-  "notices/LICENSE",
-  "notices/LICENSE-MIT",
+  "notices/LICENSE.txt",
+  "notices/LICENSE-MIT.txt",
   "notices/THIRD-PARTY.md",
 ])
   if (!fs.existsSync(path.join(dist, notice)))

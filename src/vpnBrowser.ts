@@ -1,3 +1,4 @@
+import { onProxyError, settings, tunnelRefused, webRtcPolicy } from "./proxy";
 import { hostname } from "./state";
 import { DEFAULT_SYNC_SERVER, readSyncState } from "./sync";
 import {recommended,type LocationId as NodeId} from "./vpnClient";
@@ -67,14 +68,14 @@ async function setTestRule(active: boolean) {
             id: testRuleId,
             priority: 1000000,
             action: {
-              type: chrome.declarativeNetRequest.RuleActionType.REDIRECT,
+              type: "redirect",
               redirect: { extensionPath: "/vpn-test.html" },
             },
             condition: {
               regexFilter: phishingCheck,
               isUrlFilterCaseSensitive: true,
               resourceTypes: [
-                chrome.declarativeNetRequest.ResourceType.MAIN_FRAME,
+                "main_frame",
               ],
             },
           },
@@ -105,7 +106,7 @@ async function listFor(account: string) {
 async function applyProxy(list: string[], node: NodeId) {
   const host = gatewayHost(node);
   const bypassList = [new URL(DEFAULT_SYNC_SERVER).hostname, ...list];
-  await chrome.proxy.settings.set({
+  await settings.set({
     scope: "regular",
     value: {
       mode: "fixed_servers",
@@ -115,7 +116,7 @@ async function applyProxy(list: string[], node: NodeId) {
       },
     },
   });
-  const applied = await chrome.proxy.settings.get({ incognito: false });
+  const applied = await settings.get({ incognito: false });
   const actual = applied.value.rules?.bypassList || [];
   if (
     !(await owns()) ||
@@ -249,7 +250,7 @@ async function show(state: string, detail = "", extra: Partial<Result> = {}) {
   return value;
 }
 async function owns(includeHold = false, expected?: NodeId) {
-  const s = await chrome.proxy.settings.get({ incognito: false });
+  const s = await settings.get({ incognito: false });
   const p = s.value?.rules?.singleProxy;
   return (
     s.levelOfControl === "controlled_by_this_extension" &&
@@ -310,7 +311,7 @@ async function verify(c: Credential, since: number, backup=false) {
   if(!exit)throw Error("Missing verified gateway exit.");
   if (
     (await chrome.privacy.network.webRTCIPHandlingPolicy.get({})).value !==
-    "disable_non_proxied_udp"
+    webRtcPolicy
   )
     throw Error("A browser policy prevents the WebRTC privacy setting.");
   if (!(await owns()))
@@ -376,7 +377,7 @@ async function disconnect(reason = "", remote = true, allowHold = true) {
     (await owns(true))
   ) {
     const { vpnHandle } = await chrome.storage.local.get("vpnHandle");
-    await chrome.proxy.settings.set({
+    await settings.set({
       scope: "regular",
       value: {
         mode: "fixed_servers",
@@ -420,7 +421,7 @@ async function disconnect(reason = "", remote = true, allowHold = true) {
     return show("Proxy held", detail);
   }
   const results = await Promise.allSettled([
-    chrome.proxy.settings.clear({ scope: "regular" }),
+    settings.clear({ scope: "regular" }),
     chrome.privacy.network.webRTCIPHandlingPolicy.clear({ scope: "regular" }),
     chrome.alarms.clear(alarm),
   ]);
@@ -496,7 +497,7 @@ async function reconcile() {
       true,
     );
   if (!(await owns())) {
-    const level = (await chrome.proxy.settings.get({ incognito: false }))
+    const level = (await settings.get({ incognito: false }))
       .levelOfControl;
     if (level === "controllable_by_this_extension")
       await applyProxy(await listFor(c.account), c.node);
@@ -508,7 +509,7 @@ async function reconcile() {
   }
   if (
     (await chrome.privacy.network.webRTCIPHandlingPolicy.get({})).value !==
-    "disable_non_proxied_udp"
+    webRtcPolicy
   )
     return disconnect(
       "VPN disconnected because the WebRTC privacy setting changed.",
@@ -545,7 +546,7 @@ async function status(): Promise<Result> {
   if (
     vpnView?.state === "Connected" &&
     (await chrome.privacy.network.webRTCIPHandlingPolicy.get({})).value !==
-      "disable_non_proxied_udp"
+      webRtcPolicy
   )
     return show("Privacy setting conflict", "Check the browser’s WebRTC policy.");
   if (
@@ -669,7 +670,7 @@ async function connect(requested?: NodeId|"smart",exclude?:NodeId) {
     await storage.set({vpnStage:step});
   };
   await stage("Checking account and servers");
-  const s = await chrome.proxy.settings.get({ incognito: false });
+  const s = await settings.get({ incognito: false });
   if (
     ![
       "controllable_by_this_extension",
@@ -721,7 +722,7 @@ async function connect(requested?: NodeId|"smart",exclude?:NodeId) {
     await show("Connecting");
     await chrome.privacy.network.webRTCIPHandlingPolicy.set({
       scope: "regular",
-      value: "disable_non_proxied_udp",
+      value: webRtcPolicy,
     });
     await applyProxy(await listFor(c.account), node);
     await chrome.storage.local.set({ vpnRoute:choice,vpnRouteInstance:found.instance??null,vpnRouteOwner:i.account });
@@ -938,7 +939,7 @@ chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === alarm) void vpnCommand("check");
 });
 let pending = false;
-chrome.proxy.onProxyError.addListener((error) => {
+onProxyError.addListener((error) => {
   // Chrome reports individual rejected tunnels too. One independent check per burst.
   if (probing || pending || (!error?.fatal && Date.now() - lastProbe < 3000))
     return;
@@ -966,7 +967,7 @@ chrome.proxy.onProxyError.addListener((error) => {
       pending = false;
     });
 });
-chrome.proxy.settings.onChange.addListener(() => {
+settings.onChange.addListener(() => {
   void one(async () => {
     if (
       (await chrome.storage.local.get("vpnIntent")).vpnIntent &&
@@ -980,7 +981,7 @@ chrome.webRequest.onErrorOccurred.addListener(
   (details) => {
     if (
       details.tabId < 0 ||
-      !details.error.includes("TUNNEL_CONNECTION_FAILED")
+      !tunnelRefused(details.error)
     )
       return;
     void (async () => {
@@ -1002,14 +1003,20 @@ chrome.webRequest.onErrorOccurred.addListener(
       const { reason } = await api("warning", { session: c.session, hash });
       if (!["network", "threat", "policy", "test"].includes(reason)) return;
       securityEvent("VPN block · " + reason);
-      const tab = await chrome.tabs.get(details.tabId);
-      if ((tab.pendingUrl || tab.url) === details.url)
-        await chrome.tabs.update(details.tabId, {
-          url:
-            chrome.runtime.getURL("vpn-warning.html") +
-            "#" +
-            new URLSearchParams({ reason, host }),
-        });
+      // Firefox names the failed address only once its own error page is there.
+      for (let tries = 0; tries < 20; tries++) {
+        const tab = await chrome.tabs.get(details.tabId);
+        if ((tab.pendingUrl || tab.url) === details.url) {
+          await chrome.tabs.update(details.tabId, {
+            url:
+              chrome.runtime.getURL("vpn-warning.html") +
+              "#" +
+              new URLSearchParams({ reason, host }),
+          });
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
     })().catch(() => {});
   },
   { urls: ["https://*/*"], types: ["main_frame"] },

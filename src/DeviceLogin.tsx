@@ -1,4 +1,5 @@
 import {useState,useEffect} from "react";
+import {allowAccount} from "./consent";
 
 export function DeviceLogin({signedIn}:{signedIn:boolean}){
  const [code,setCode]=useState(""),[note,say]=useState(""),[busy,wait]=useState(false);
@@ -12,6 +13,7 @@ export function DeviceLogin({signedIn}:{signedIn:boolean}){
  async function submit(){
   wait(true);say("");
   try{
+   if(!signedIn)await allowAccount();
    const r=await chrome.runtime.sendMessage({kind:"device-login",action:signedIn?(review?"approve":"review"):"start",code,review:review?.review});
    if(!r||r.error)throw Error(r?.error||"Please try again.");
    if(!signedIn){setCode(r.code);end(Date.parse(r.expires))}

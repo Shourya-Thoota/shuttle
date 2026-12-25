@@ -5,9 +5,10 @@ import { within } from "./page";
 import { siteLevel, type View } from "./page";
 import { parseFilters, type PopupRule } from "./filters";
 import { effective, migrate, type Settings } from "./state";
-import { isListOn, listIndex, liveLists, packaged, type PopupSet } from "./live";
+import { isListOn, listIndex, liveLists, type PopupSet } from "./live";
 import { hasMark, mark } from "./buckets";
 import { record } from "./ledger";
+import { readTable } from "./target";
 
 const hostOf = (url: string) => {
   try {
@@ -61,7 +62,7 @@ async function popupSets(s: Settings): Promise<PopupSet[]> {
 /** Hosts that serve only ads, as fingerprints. Read it for a new tab and not before. */
 let adHosts: Promise<Uint32Array> | undefined;
 async function servesAds(url: string) {
-  const table = await (adHosts ??= packaged("ad-hosts.bin").then(async (r) => new Uint32Array(await r.arrayBuffer())));
+  const table = await (adHosts ??= readTable("ad-hosts"));
   for (let name = hostOf(url); name.includes("."); name = name.slice(name.indexOf(".") + 1)) if (hasMark(table, mark(name))) return true;
   return false;
 }

@@ -24,7 +24,7 @@ if (!["chrome", "edge", "opera", "firefox"].includes(target)) throw Error("Unkno
 const firefox = target === "firefox", out = target === "chrome" ? "dist" : "dist-" + target;
 const minify = target !== "opera"; // Opera reviews readable code faster.
 
-const syncUrl = firefox ? "" :
+const syncUrl =
   process.env.SHUTTLE_SYNC_URL ||
   (process.env.RAILWAY_PUBLIC_DOMAIN
     ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
@@ -130,7 +130,7 @@ for (const { id, popups, scripts, pages } of all) {
 }
 files.set("index.json", JSON.stringify(index));
 // An ad network that also tracks counts as an ad.
-files.set("trackers.bin", Buffer.from(marks([...trackerHosts].filter((h) => !adHosts.has(h))).buffer));
+files.set("tracker-hosts.bin", Buffer.from(marks([...trackerHosts].filter((h) => !adHosts.has(h))).buffer));
 const filterBuild = createHash("sha256").update([...files.values(), ...pageScripts.map((x) => x.code)].join("\n")).digest("hex").slice(0, 16);
 
 const listCounts = Object.fromEntries(Object.entries(pinned.lists).map(([id, x]) => [id, x.filters]));
@@ -163,28 +163,28 @@ await vite({
 });
 if (firefox) {
   delete manifest.minimum_chrome_version;
-  // This build has no VPN, so its name must not promise one
-  manifest.name = "Shuttle — Free Ad Blocker";
-  manifest.description = "Free ad blocker. Block ads, trackers and harmful sites with full control over filters and site rules.";
+  // The helper for short links exists for the other browsers only.
   delete manifest.optional_permissions;
-  // Firefox has no VPN in this build, so it needs none of the proxy parts.
-  manifest.permissions = manifest.permissions.filter((x) => x !== "proxy" && x !== "webRequestAuthProvider");
-  manifest.content_scripts = manifest.content_scripts.filter((x) => !x.js[0].startsWith("geo-"));
-  manifest.web_accessible_resources[0].resources = ["blocked.html"];
   for (const x of manifest.web_accessible_resources) delete x.use_dynamic_url;
   manifest.background = { scripts: ["worker.js"] };
-  manifest.browser_specific_settings = { gecko: { id: "shuttle@vibhavgpt.com", strict_min_version: "153.0", data_collection_permissions: { required: ["none"] } } };
-  for (const file of ["geo-bridge.js", "geo-main.js", "us.svg", "vpn-test.html", "vpn-warning.css", "vpn-warning.html", "vpn-warning.js"]) fs.rmSync(out + "/" + file);
+  manifest.browser_specific_settings = { gecko: { id: "shuttle@vibhavgpt.com", strict_min_version: "153.0", data_collection_permissions: {
+    // Only an account sends data, and src/consent.ts asks first.
+    required: ["none"], optional: ["authenticationInfo", "browsingActivity", "personallyIdentifyingInfo"],
+  } } };
 }
 fs.writeFileSync(out + "/manifest.json", JSON.stringify(manifest, null, 2) + "\n");
-for (const [name, content] of files) fs.writeFileSync(out + "/rules/" + name, content);
+for (const [name, content] of files)
+  if (target === "opera" && name.endsWith(".bin")) {
+    // Opera's store refuses .bin files. src/target.ts reads both forms.
+    const table = new Uint32Array(content.buffer, content.byteOffset, content.length / 4);
+    fs.writeFileSync(out + "/rules/" + name.replace(".bin", ".json"), JSON.stringify([...table]));
+  } else fs.writeFileSync(out + "/rules/" + name, content);
 const script = (name, source, more = {}) =>
   build({
     entryPoints: ["src/" + source + ".ts"],
     bundle: true,
     minify,
     format: "iife",
-    plugins: firefox ? [{ name: "no-vpn", setup: (b) => b.onResolve({ filter: /\/vpnBrowser$/ }, () => ({ path: process.cwd() + "/src/noVpn.ts" })) }] : [],
     define: { ...define, ...more },
     // Chrome reads a long quoted string twice as fast as a template, and hide.js has one.
     supported: { "template-literal": false },
@@ -206,7 +206,7 @@ for (const { id, pages: p } of extra)
       "(g=>globalThis.shuttleAdd?shuttleAdd(g):(globalThis.shuttleWait??=[]).push(g))(" + JSON.stringify(p.generic) + ")\n");
 fs.mkdirSync(out + "/notices", { recursive: true });
 for (const file of ["LICENSE", "LICENSE-MIT", "THIRD-PARTY.md", "PRIVACY.md", "SECURITY.md"])
-  fs.copyFileSync(file, out + "/notices/" + file);
+  fs.copyFileSync(file, out + "/notices/" + (file.includes(".") ? file : file + ".txt"));
 for (const pkg of ["react", "react-dom", "scheduler", "tldts", "tldts-core"])
   fs.copyFileSync(
     "node_modules/" + pkg + "/LICENSE",

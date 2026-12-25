@@ -1,4 +1,4 @@
-import { browserName } from "./target";
+import { browserName, firefox } from "./target";
 import {Quality,useGlass,useTone} from "./Glass";
 import {PauseDialog,Remaining} from "./Duration";
 import {Notice} from "./Notice";
@@ -107,6 +107,12 @@ function Elapsed({since}:{since:number}){
  useEffect(()=>{const id=setInterval(()=>tick(Date.now()),1000);return()=>clearInterval(id)},[]);
  const n=Math.max(0,Math.floor((now-since)/1000));
  return <>{[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,"0")).join(":")}</>
+}
+/** Firefox keeps private windows out of the VPN until the user lets Shuttle run there. */
+function PrivateNote(){
+ const [out,set]=useState(false);
+ useEffect(()=>{if(firefox)void chrome.extension.isAllowedIncognitoAccess().then(ok=>set(!ok))},[]);
+ return out?<p className="mutedCopy"><small>Private windows do not use the VPN yet. To include them, open Add-ons and themes, choose Shuttle and allow “Run in Private Windows”.</small></p>:null
 }
 function GeoQuick(){
  const [on,set]=useState(false);
@@ -1056,6 +1062,7 @@ export function VpnPanel({
         {!moving&&(live||!!until)&&<button type="button" disabled={busy} className="vpnMiniBtn" onClick={()=>ask(true)}>{until?"Change duration":"Pause"}</button>}
       </div>
 
+      <PrivateNote/>
       {popupMode&&<GeoQuick/>}
       {/* Membership & Allowance Meter — never invents fake defaults when server status is unavailable */}
       <div className="vpnMeterCard">

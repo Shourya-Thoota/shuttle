@@ -8,6 +8,7 @@ import type { PopupRule } from "./filters";
 import { coreLists, listOrigin, ublockLists, ublockOrigin } from "./lists";
 import { tier, warning } from "./rules";
 import { effective, type Settings } from "./state";
+import { readTable } from "./target";
 declare const __FILTER_BUILD__: string;
 declare const __LIST_REVISION__: string;
 declare const __UBLOCK_REVISION__: string;
@@ -24,7 +25,6 @@ const local = chrome.storage.local;
 export const packaged = async (file: string) => fetch(chrome.runtime.getURL("rules/" + file));
 let index: Promise<ListIndex> | undefined;
 export const listIndex = () => (index ??= packaged("index.json").then((r) => r.json()));
-const table = async (file: string) => new Uint32Array(await (await packaged(file)).arrayBuffer());
 
 const revisionHeader = { Accept: "application/vnd.github.sha" };
 async function download(url: string, limit: number, headers?: Record<string, string>) {
@@ -133,8 +133,8 @@ export async function updated(s: Settings, forced = true): Promise<Settings> {
   const wanted = Object.keys(sources).filter((id) => isListOn(s, id));
   if (revision === __LIST_REVISION__ + " " + __UBLOCK_REVISION__ && !old) return { ...s, checked, error: "" };
   if (old?.revision === revision && wanted.every((id) => old.lists[id])) return { ...s, checked, error: "" };
-  const fixed = await table("fixed.bin");
-  const marksOf = new Map(await Promise.all(wanted.map(async (id) => [id, await table("known-" + id + ".bin")] as const)));
+  const fixed = await readTable("fixed");
+  const marksOf = new Map(await Promise.all(wanted.map(async (id) => [id, await readTable("known-" + id)] as const)));
   const lists: ListUpdate["lists"] = {};
   for (const id of wanted) {
     const from = sources[id], set = setOf(id);

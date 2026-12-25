@@ -1,5 +1,17 @@
 # Shuttle releases
 
+## 2.5.0 · December 25, 2026
+
+- Firefox: add the VPN, the optional account and settings sync. Blocking still needs no account.
+- Firefox: ask for consent before the first sign-in. Taking it back in the add-on settings signs out and ends the VPN.
+- Firefox: private windows use the VPN only after you allow Shuttle to run there. The panel says so.
+- The website accepts sign-ins from the Firefox version.
+
+## 2.4.2 · December 25, 2026
+
+- Opera: store the lookup tables as JSON, because the Opera store accepts no .bin files.
+- Give the license files in the package a .txt ending and use a PNG logo.
+
 ## 2.4.1 · December 25, 2026
 
 - Name the VPN in the extension's name and description. The VPN itself has not changed. The Firefox build keeps its old name, because it has no VPN.
