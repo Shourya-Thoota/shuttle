@@ -1,5 +1,11 @@
 # Shuttle releases
 
+## 2.7.1 · December 26, 2026
+
+- Store all ad-blocking fixes in plain text. A few held encoded text, which browser stores don't allow. The build now refuses such text.
+- Ship the page scripts with their full names and lines, so anyone can read them.
+- Fix two cookie-notice settings that were cut in the wrong place.
+
 ## 2.7.0 · December 26, 2026
 
 - Keep one blocked total on your VibhavGPT account. Every browser you sign in to adds to it, and it stays when you update, reinstall or load a new ZIP. What this browser counted before you signed in comes along.

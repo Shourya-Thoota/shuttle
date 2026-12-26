@@ -26,6 +26,7 @@
 import fs from "node:fs";
 import { transform } from "esbuild";
 import { bitTable } from "../src/buckets.js";
+import { literal } from "../scripts/plain.mjs";
 import { isHnRegexOrPath } from "./js/offscreen/make-utils.js";
 import { literalStrFromRegex } from "./js/offscreen/regex-analyzer.js";
 import redirectResources from "./js/redirect-resources.js";
@@ -60,7 +61,18 @@ function wideTarget(target) {
 }
 
 const template = fs.readFileSync(new URL("page-script.template.js", import.meta.url), "utf8");
-const banner = "/* Contains scriptlets of uBlock Origin, https://github.com/gorhill/uBlock\n   Copyright (C) 2014-present Raymond Hill and contributors. License: GPL-3.0-or-later.\n   Readable source: the source ZIP of this release, https://shuttle.vibhavgpt.com/support.html#source */\n";
+const banner = `/* Contains scriptlets of uBlock Origin, https://github.com/gorhill/uBlock
+   Copyright (C) 2014-present Raymond Hill and contributors. License: GPL-3.0-or-later.
+   Full source with comments: the source ZIP of this release, https://shuttle.vibhavgpt.com/support.html#source
+
+   This file runs the ad-blocking fixes that the public filter lists name for a site. On any
+   other site it stops after a few steps. The build fills in these lists:
+     bits   a table with one bit for each listed site name. It answers "not listed" without a search.
+     wide   the sites that a pattern names
+     sites  "numbers of the calls| site site ;" for each group of sites
+     calls  "scriptlet,argument,argument;" with places in the lists "scriptlets" and "args"
+     args   the arguments in plain text. A few sites keep a setting in base64, and base64Of makes it. */
+`;
 
 /**
  * Pack the scriptlet filters of one set into files. Each file belongs to one world, and
@@ -128,24 +140,20 @@ async function pack(filters, name) {
     const lines = new Map();
     for (const [host, refs] of [...hosts].sort(([a], [b]) => (a < b ? -1 : 1))) put(lines, [...refs].sort((a, b) => a - b).join(), []).push(host);
     const words = [...args.keys()];
-    // The arguments hold almost any character, so look for a separator that none of them uses.
-    const gap = ["~~", "^^", "``", "@@", "~^~", "^~^~"].find((x) => words.join(x).split(x).length === words.length && words.every((w) => !w.includes(x)));
-    if (!gap) throw Error("Add a separator that no scriptlet argument uses.");
     const values = {
       $BITS$: bitTable([...hosts.keys()].map((x) => "." + x)),
       $SITES$: ";" + [...lines].map(([refs, list]) => refs + "| " + list.join(" ") + " ;").join(""),
       $WIDE$: [...wide].map(([target, refs]) => [...wideTarget(target), [...refs]]),
       $ANCESTORS$: [...hosts.keys()].some((x) => x.endsWith(">>")),
       $CALLS$: [...calls.keys()].map((x) => x.slice(1, -1)).join(";"),
-      $ARGS$: words.join(gap),
-      $GAP$: gap,
     };
     let text = template;
     for (const [key, value] of Object.entries(values)) text = text.replaceAll(key, () => JSON.stringify(value));
-    text = text.replace("$FUNCTIONS$", () => [...code.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map((x) => x[1]).join("\n\n"))
+    text = text.replace("$ARGS$", () => "[\n" + words.map((x) => "      " + literal(x) + ",\n").join("") + "    ]").replace("$FUNCTIONS$", () => [...code.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map((x) => x[1]).join("\n\n"))
       .replace("$REFERENCES$", () => [...used.keys()].join(", "));
-    const packed = await transform(text, { minify: process.env.SHUTTLE_TARGET !== "opera", target: "chrome128", legalComments: "none" });
-    out.files.push({ world, name: "scripts-" + name + (world === "MAIN" ? "" : "-side"), code: banner + packed.code });
+    // Store reviewers read these files, so they keep their names and lines.
+    const readable = await transform(text, { target: "chrome128", legalComments: "none" });
+    out.files.push({ world, name: "scripts-" + name + (world === "MAIN" ? "" : "-side"), code: banner + readable.code });
     out.hosts += hosts.size + wide.size;
     out.calls += calls.size - 1;
   }

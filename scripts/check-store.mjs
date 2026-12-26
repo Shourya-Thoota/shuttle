@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseAst } from "vite";
+import { encoded } from "./plain.mjs";
 
 const dist = process.argv[2] || "dist", firefox = dist.endsWith("firefox");
 const fail = (message) => {
@@ -107,6 +108,19 @@ for (const file of scripts) {
   if (fs.statSync(file).size > 50 * 1024 * 1024)
     fail("A script file is larger than 50 MB.");
 }
+
+// Chrome's store counts encoded text as obfuscated code. It refused Shuttle for one error message.
+(function plainOnly(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) plainOnly(full);
+    else if (/\.(?:js|json|html|css)$/.test(entry.name)) {
+      const text = fs.readFileSync(full, "utf8");
+      const found = encoded(text)[0] || /\batob\(\s*\\?["'`][A-Za-z0-9+/_-]{4,}/.exec(text)?.[0];
+      if (found) fail("Write this in plain text in " + path.relative(dist, full) + ": " + found.slice(0, 80));
+    }
+  }
+})(dist);
 
 for (const notice of [
   "notices/PRIVACY.md",

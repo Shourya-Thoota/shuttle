@@ -44,6 +44,7 @@ Object.assign(pages, {
     ad.onclick=()=>window.last=open("http://0i0i0i0.com"+port+"/x");ok.onclick=()=>window.last=open("http://shop.test"+port+"/");third.onclick=()=>window.last=open("http://ads.co.uk"+port+"/x");
     slow.onclick=()=>{const w=open("about:blank");setTimeout(()=>w.location="http://0i0i0i0.com"+port+"/x",300)};
     under.onclick=()=>{open("http://shop.test"+port+"/");location="http://0i0i0i0.com"+port+"/x"};</script>`,
+  "/captcha": `<!doctype html><title>Captcha</title><main>Host</main><script>window.$=()=>({html:(x)=>{window.said=x},on(){}})</script><script>({});</script>`,
   "/images": `<!doctype html><title>Images</title><main>Host</main><img id="ad" width="300" height="250" src="http://ad.doubleclick.net:PORT/a.png">
     <img id="own" width="300" height="250" src="http://news.test:PORT/missing">`,
   "/closed": `<!doctype html><title>Closed</title><main>Host</main><x-box></x-box><script>
@@ -212,6 +213,12 @@ try {
     assert(got.room > 0);
     console.log("  " + got.total + " static rules in use, " + got.optional + " in optional lists");
   });
+  await check("A replacement script in plain text survives the other filters of its site", async () => {
+    await open("zefoy.com", "/captcha");
+    const said = await page.evaluate(() => { window.imgOnError?.(); return window.said; });
+    assert.match(String(said), /^<div style="color:#dc3545".*Please refresh the page/);
+  });
+
   await check("Exceptions open only the address they name", async () => {
     const got = await dash.evaluate(async () => {
       const test = (url, type = "xmlhttprequest", initiator = "https://news.test") =>

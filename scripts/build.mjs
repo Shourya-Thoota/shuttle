@@ -200,6 +200,14 @@ await Promise.all([
 for (const { name, code } of pageScripts) fs.writeFileSync(out + "/" + name + ".js", code);
 // The harmless files that answer blocked requests.
 fs.cpSync("ublock/web_accessible_resources", out + "/web_accessible_resources", { recursive: true, filter: (x) => !x.endsWith("README.txt") });
+{
+  // The stores refuse encoded text, so this stand-in gets its empty page in plain text.
+  const file = out + "/web_accessible_resources/googlesyndication_adsbygoogle.js", text = fs.readFileSync(file, "utf8");
+  const plain = text.replace(/'data:text\/html;charset=utf-8;base64,([A-Za-z0-9+/=]+)'/, (_, page) =>
+    "'data:text/html;charset=utf-8," + Buffer.from(page, "base64").toString().replace(/\r?\n */g, "") + "' /* Shuttle: was base64 */");
+  if (plain === text) throw Error("Check the frame address in googlesyndication_adsbygoogle.js.");
+  fs.writeFileSync(file, plain);
+}
 for (const { id, pages: p } of extra)
   if (index.generic.includes(id))
     fs.writeFileSync(out + "/generic-" + id + ".js",

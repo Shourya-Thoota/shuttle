@@ -22,9 +22,8 @@
 
 */
 
-// ublock/scripts.mjs fills in the names between "$" signs. The lists are long, so they
-// stay one plain text each. Chrome reads such a text much faster than thousands of
-// small ones, and the bit table answers "not listed" without any search.
+// ublock/scripts.mjs fills in the names between "$" signs. The site lists are long, so they
+// stay one plain text each. Chrome reads such a text much faster than thousands of small ones.
 (function () {
   const bits = $BITS$;
   const wide = $WIDE$;
@@ -77,7 +76,11 @@
 
   function run(refs) {
     const scriptletGlobals = {};
-    const calls = $CALLS$.split(";"), args = $ARGS$.split($GAP$);
+    // A few sites keep a setting in base64. The list below has it in plain text.
+    const base64Of = (text) => btoa(text);
+    // Each call is "scriptlet,argument,argument". The numbers are places in the two lists.
+    const calls = $CALLS$.split(";");
+    const args = $ARGS$;
 
     $FUNCTIONS$
 

@@ -1,12 +1,12 @@
-## 🚀 Shuttle 2.7.0
+## 🚀 Shuttle 2.7.1
 
-### ✨ New
-- 🏆 **One blocked total for your account.** Sign in with a free VibhavGPT account and every browser adds to the same number. It stays when you update or reinstall Shuttle.
-- 📊 See it in **Account & Sync**, in **Overview** and on the website's account page.
-- 🔒 It's only a number. No addresses or sites are sent. Without an account, the count stays in your browser.
+### 🧹 Improved
+- 📖 **Easier to check.** Every ad-blocking fix in the package is now stored in plain, readable text, as browser stores ask.
+- 🍪 Two cookie-notice settings that were cut in the wrong place work again.
+- 🛡️ Ad blocking, the VPN and your settings stay the same.
 
 ### ⬇️ Install in Chrome
-1. Download `shuttle-2.7.0.zip` below and extract it.
+1. Download `shuttle-2.7.1.zip` below and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder.
 

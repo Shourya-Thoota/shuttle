@@ -4,7 +4,7 @@
   "name": "Shuttle — Free Ad Blocker & VPN",
   "short_name": "Shuttle",
   "description": "Free ad blocker and VPN. Block ads, trackers and harmful sites, and browse through a VPN server.",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "author": "Vibhav Thoota, VibhavGPT",
   "homepage_url": "https://shuttle.vibhavgpt.com",
   "optional_permissions": ["nativeMessaging"],
