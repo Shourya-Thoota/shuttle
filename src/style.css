@@ -2257,10 +2257,6 @@ body.popup .routePicker[open]{inset:0;width:100vw;height:100dvh;max-width:100vw;
 .applyTime:disabled{opacity:.5}
 .pauseBanner button,.featureRowText small button{border:none;background:none;color: var(--accent-text);font:inherit;font-weight:600;padding:2px 0}
 @media(prefers-reduced-motion:no-preference){.pauseModal[open]{animation:pauseIn .16s ease-out}@keyframes pauseIn{from{opacity:0;transform:translateY(6px)}}}
-.shuttleNotice .noticeTimer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.noticeTimer rect{width:calc(100% - 2px);height:calc(100% - 2px)}
-@media(prefers-reduced-motion:reduce){.noticeTimer{display:none}}
-[data-reduced=true] .noticeTimer{display:none}
 .flightDeck.vpnOrbitWrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;width:100%}
 .flightDeck .vpnPlace{grid-column:1/-1;text-align:left;display:flex;gap:4px}
 .flightDeck .vpnPlace>button:first-child{flex:1;text-align:left;padding:9px 10px}

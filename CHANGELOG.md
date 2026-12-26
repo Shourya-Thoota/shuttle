@@ -1,5 +1,10 @@
 # Shuttle releases
 
+## 2.7.2 · December 26, 2026
+
+- Give the buttons in Shuttle's messages the glass look: a rounded Reload tab button and a round close button.
+- Remove the green countdown line around messages. They still close by themselves, and wait while the pointer is on them.
+
 ## 2.7.1 · December 26, 2026
 
 - Store all ad-blocking fixes in plain text. A few held encoded text, which browser stores don't allow. The build now refuses such text.

@@ -1,12 +1,12 @@
-## 🚀 Shuttle 2.7.1
+## 🚀 Shuttle 2.7.2
 
-### 🧹 Improved
-- 📖 **Easier to check.** Every ad-blocking fix in the package is now stored in plain, readable text, as browser stores ask.
-- 🍪 Two cookie-notice settings that were cut in the wrong place work again.
+### ✨ Cleaner messages
+- 🫧 **Glass buttons.** Reload tab is now a rounded glass button, and the close button is a glass circle.
+- 🧼 The green countdown line around messages is gone. They still close by themselves, and wait while your mouse is on them.
 - 🛡️ Ad blocking, the VPN and your settings stay the same.
 
 ### ⬇️ Install in Chrome
-1. Download `shuttle-2.7.1.zip` below and extract it.
+1. Download `shuttle-2.7.2.zip` below and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder.
 
