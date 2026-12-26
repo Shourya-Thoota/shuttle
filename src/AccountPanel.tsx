@@ -155,7 +155,6 @@ export function AccountPanel({
       className={"settingsCard accountCard signedIn" + (compact ? " compact" : "")}
       aria-label="Connected VibhavGPT account"
     >
-      {!compact&&<DeviceLogin key={acct.account_id} signedIn/>}
       <div className="accountProfileRow">
         <div className="accountIdentity">
           {acct.info.avatar_url ? (
@@ -202,7 +201,7 @@ export function AccountPanel({
         </div>
         <div>
           <dt>Device limit</dt>
-          <dd>{entitlement.deviceLimit} devices</dd>
+          <dd>{entitlement.deviceLimit} {entitlement.deviceLimit === 1 ? "device" : "devices"}</dd>
         </div>
       </dl>
 
@@ -219,6 +218,7 @@ export function AccountPanel({
           Sign out
         </button>
       </div>
+      {!compact&&<DeviceLogin key={acct.account_id} signedIn/>}
     </section>
   );
 }

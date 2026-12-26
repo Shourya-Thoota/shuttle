@@ -2,6 +2,7 @@ import { browserName, firefox } from "./target";
 import {Quality,useGlass,useTone} from "./Glass";
 import {PauseDialog,Remaining} from "./Duration";
 import {Notice} from "./Notice";
+import { Setting, Switch } from "./ui";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DEFAULT_SYNC_SERVER, type SyncState } from "./sync";
 import { Icon, VibhavLogo } from "./icons";
@@ -1558,19 +1559,9 @@ function FlightSettings({
   return (
     <section className="vpnSubCard flight">
       <h4>Browser location</h4>
-      <label>
-        <input
-          type="checkbox"
-          checked={geo}
-          onChange={async (e) => {
-            const value = e.target.checked;
-            await chrome.storage.local.set({ vpnGeoEnabled: value });
-            setGeo(value);
-          }}
-        />
-        Geo Spoof
-      </label>
-      <p>Match your browser location to your connected VPN location.</p>
+      <Setting name="Geo Spoof" about="Match your browser location to your VPN location">
+        <Switch label="Geo Spoof" on={geo} click={() => void chrome.storage.local.set({ vpnGeoEnabled: !geo }).then(() => setGeo(!geo))} />
+      </Setting>
       <small>
         Allow Location in the browser’s site settings. Applies to supported pages with
         permission, except bypassed sites. Reload existing pages after
@@ -1578,22 +1569,12 @@ function FlightSettings({
       </small>
       <h4>Automatic connections</h4>
       <fieldset disabled={!ready}>
-        <label>
-          <input
-            type="checkbox"
-            checked={prefs.auto}
-            onChange={(e) => save({ auto: e.target.checked })}
-          />{" "}
-          Connect when the browser starts
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={prefs.enabled}
-            onChange={(e) => save({ enabled: e.target.checked })}
-          />{" "}
-          Use a weekly schedule instead
-        </label>
+        <Setting name="Connect when the browser starts" about="Turns the VPN on by itself">
+          <Switch label="Connect when the browser starts" on={prefs.auto} disabled={!ready} click={() => save({ auto: !prefs.auto })} />
+        </Setting>
+        <Setting name="Use a weekly schedule" about="Connects and disconnects at the times you choose">
+          <Switch label="Use a weekly schedule" on={prefs.enabled} disabled={!ready} click={() => save({ enabled: !prefs.enabled })} />
+        </Setting>
         {prefs.enabled && (
           <>
             <div className="days">
@@ -1613,6 +1594,7 @@ function FlightSettings({
                 </button>
               ))}
             </div>
+            <div className="scheduleTimes">
             <label>
               From{" "}
               <input
@@ -1633,6 +1615,7 @@ function FlightSettings({
                 }
               />
             </label>
+            </div>
             <p>
               {prefs.start === prefs.end || !next
                 ? "Choose a day and two different times."
@@ -1642,14 +1625,9 @@ function FlightSettings({
             </p>
           </>
         )}
-        <label>
-          <input
-            type="checkbox"
-            checked={prefs.alerts}
-            onChange={(e) => save({ alerts: e.target.checked })}
-          />{" "}
-          Show allowance alerts
-        </label>
+        <Setting name="Show allowance alerts" about="Tells you when half, 80% or all of your data is used">
+          <Switch label="Show allowance alerts" on={prefs.alerts} disabled={!ready} click={() => save({ alerts: !prefs.alerts })} />
+        </Setting>
       </fieldset>
       {prefs.alerts && usage && usage.percent >= 50 && (
         <p role="status">

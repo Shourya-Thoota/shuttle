@@ -1,5 +1,13 @@
 # Shuttle releases
 
+## 2.6.0 · December 26, 2026
+
+- Search the dashboard. Type what you want to change, or press / first, and Shuttle opens that setting and marks it.
+- Use the same switches everywhere in place of the old checkboxes. Agreements keep a checkbox.
+- Fix the dashboard menu: every item stays in reach in low windows, Activity no longer comes and goes, and the page no longer moves sideways when you change the layout.
+- Tidy the account card, and keep messages clear of the buttons and the search bar.
+- VPN servers: open more connections at once, answer new ones without waiting, and keep the full speed of the plan. Pages that stopped with a tunnel error load again. This part arrives with the server update, not with the extension.
+
 ## 2.5.1 · December 25, 2026
 
 - YouTube: hide the “Experiencing interruptions?” message that kept coming back, in every YouTube language. Useful messages in the same place, like “Saved to playlist”, still show.

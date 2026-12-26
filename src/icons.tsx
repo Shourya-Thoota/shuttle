@@ -18,6 +18,7 @@ export type IconName =
   | "chevronDown"
   | "chevronRight"
   | "close"
+  | "search"
   | "shieldCheck"
   | "shieldAlert"
   | "overview"
@@ -55,6 +56,7 @@ const PATHS: Record<IconName, string> = {
   chevronDown: "M6 9l6 6 6-6",
   chevronRight: "M9 6l6 6-6 6",
   close: "M6 6l12 12M18 6 6 18",
+  search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M15.3 15.3 20 20",
   shieldCheck: "M12 3l7.5 3v5c0 4.8-3.4 8.2-7.5 10-4.1-1.8-7.5-5.2-7.5-10V6z M9 12l2 2 4-4",
   shieldAlert: "M12 3l7.5 3v5c0 4.8-3.4 8.2-7.5 10-4.1-1.8-7.5-5.2-7.5-10V6z M12 8v4m0 3.5h.01",
   overview: "M4 13h6v7H4z M14 4h6v16h-6z M4 4h6v6H4z",

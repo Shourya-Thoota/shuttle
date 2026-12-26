@@ -27,6 +27,8 @@ import { Setup } from "./Setup";
 import { PowerOrb, SimplePanel } from "./SimplePanel";
 import { browserName, shortcutsPage } from "./target";
 import { useView, type View } from "./view";
+import { SearchBar, pointTo } from "./SearchBar";
+import type { Found } from "./search";
 import { useLiquid } from "./liquid";
 import "./style.css";
 import "./glass.css";
@@ -48,8 +50,8 @@ const pages = [
   "Appearance",
   "About",
 ].filter((page) => SYNC_ENABLED || (page !== "Account & Sync" && page !== "VPN & Devices"));
-/** The simple layout leaves these out of the menu. Links to them still work. */
-const detailed = new Set(["Filter Lists", "My Filters", "Harmful Sites", "Activity"]);
+/** The simple layout leaves these out of the menu. Links and the search bar still open them. */
+const detailed = new Set(["Filter Lists", "My Filters", "Harmful Sites"]);
 /** Old names still work in saved links and in open tabs. */
 const renamed: Record<string, string> = { "Website Rules": "Site Rules", "Trusted Sites": "Site Rules", "Custom Rules": "My Filters" };
 
@@ -377,8 +379,14 @@ function App() {
   const [pauseOpen,setPauseOpen]=useState<false|"ads"|"all">(false);
 
   const { ready, view, setup, save: saveView } = useView();
-  const simple = view === "simple";
-  const setView = (v: View) => void saveView({ view: v });
+  // The search bar can open a setting that the simple layout hides. Then this page shows everything.
+  const [reveal, setReveal] = useState("");
+  const simple = view === "simple" && (popup || reveal !== page);
+  const setView = (v: View) => {
+    setReveal("");
+    void saveView({ view: v });
+    if (!popup && v === "simple" && detailed.has(page)) location.hash = "Overview";
+  };
   const navLens = useLiquid<HTMLElement>(16, 26);
   const [vpnOpen, setVpnOpen] = useState(false);
   const [vpnCollapsed, setVpnCollapsed] = useState(false);
@@ -450,13 +458,14 @@ function App() {
     }
   };
 
-  // On a phone the menu is one long line, so keep the open page in view.
+  // On a phone the menu is one long line, and in a low window it scrolls. Keep the open page in view.
   useEffect(() => {
     const item = document.querySelector<HTMLElement>(".dashSidebar nav [aria-current]"), line = item?.parentElement;
     if (!item || !line) return;
     const a = item.getBoundingClientRect(), b = line.getBoundingClientRect();
     line.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
-  }, [page, !s]);
+    line.scrollTop += a.top + a.height / 2 - b.top - b.height / 2;
+  }, [page, view, !s]);
   useEffect(() => {
     void send({ kind: "read" });
     void chrome.storage.local
@@ -539,7 +548,10 @@ function App() {
 
   useEffect(() => {
     const navigate = () => {
-      go(currentSection());
+      const next = currentSection();
+      go(next);
+      setReveal((x) => (x === next ? x : ""));
+      if (!popup && !location.hash.includes("~")) window.scrollTo(0, 0);
       search("");
       write("");
       edit("");
@@ -554,6 +566,12 @@ function App() {
 
   const nav = (p: string) => {
     location.hash = encodeURIComponent(p);
+  };
+  const openFound = (x: Found) => {
+    if (x.host) return void (location.hash = encodeURIComponent(x.page) + "~" + encodeURIComponent(x.host));
+    setReveal(x.page);
+    nav(x.page);
+    if (x.name !== x.page) setTimeout(() => pointTo(x.name), 80);
   };
   const dashboard = (p="Overview",focus="")=>{
  const base=chrome.runtime.getURL("dashboard.html"),url=base+"#"+encodeURIComponent(p)+(focus?"~"+encodeURIComponent(focus):"");
@@ -1090,7 +1108,7 @@ function App() {
       <aside className="dashSidebar">
         <Brand />
         <nav aria-label="Dashboard">
-          {pages.filter((p) => !simple || p === page || !detailed.has(p)).map((p) => (
+          {pages.filter((p) => view !== "simple" || !detailed.has(p)).map((p) => (
             <button
               type="button"
               aria-current={page === p ? "page" : undefined}
@@ -1112,8 +1130,10 @@ function App() {
       </aside>
 
       <main className="dashMain">
+        <SearchBar s={s} pages={pages} icons={navIconNames} open={openFound} />
         <header className="dashHeader">
           <div>
+            {view === "simple" && detailed.has(page) && <button type="button" className="backLink" onClick={() => nav("Overview")}><Icon name="chevronLeft" size={15} />Overview</button>}
             <h1>{page}</h1>
           </div>
           {page !== "Overview" && (

@@ -307,6 +307,73 @@ body .dashSidebar { top: 14px; height: calc(100vh - 28px); margin: 14px 0 14px 1
 .siteSheet .sheetFooter { background: light-dark(#f8fbff, #101b34); }
 .siteList [aria-current] { background: light-dark(#ffffffc4, #cfe1ff24); }
 
+/* A page keeps its place when the scroll bar comes or goes */
+html:has(> body.dashboard) { scrollbar-gutter: stable; overflow-x: clip; }
+.dashSidebar nav { min-height: 0; overflow-x: hidden; scrollbar-width: thin; }
+@media (min-width: 821px) and (max-height: 700px) {
+  body .dashSidebar { padding-top: 14px; gap: 10px; }
+  .dashSidebar nav button { padding-block: 6px; }
+}
+@media (min-width: 821px) and (max-height: 560px) {
+  body .dashSidebar { gap: 6px; padding-bottom: 8px; }
+  .dashSidebar nav { gap: 0; }
+  .dashSidebar nav button { padding-block: 4px; font-size: 13px; }
+}
+.backLink { display: inline-flex; align-items: center; gap: 3px; margin-left: -4px; padding: 2px 6px 2px 0; border: 0; background: none; color: var(--accent-text); font: 600 13px/1.4 var(--font-sans); }
+.backLink:hover { text-decoration: underline; }
+
+/* ---------- Search ---------- */
+.searchBar { position: relative; z-index: 20; display: flex; align-items: center; gap: 11px; height: 48px; padding: 0 9px 0 18px; border-radius: var(--radius-pill); background: var(--glass); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1.5px 1px -0.5px var(--rim-top), var(--shadow-md); transition: box-shadow 0.2s var(--ease); }
+.searchBar:focus-within { box-shadow: inset 0 0 0 2px var(--accent), 0 8px 26px color-mix(in srgb, var(--accent) 22%, transparent); }
+.searchBar > .shuttleIcon { flex-shrink: 0; color: var(--accent-text); }
+.searchBar input[type="text"] { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font: 500 15px/1 var(--font-sans); outline: none; }
+.searchBar input::placeholder { color: var(--ink-secondary); opacity: 1; }
+.searchBar kbd { display: grid; place-items: center; width: 28px; height: 28px; margin-right: 2px; border-radius: 9px; background: light-dark(#ffffffa8, #cfe1ff1c); box-shadow: inset 0 0 0 1px var(--rim-line); color: var(--ink-secondary); font: 600 13px/1 var(--font-sans); }
+.searchClear { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: light-dark(#1f4a841a, #cfe1ff1c); color: var(--ink-secondary); }
+.searchClear:hover { color: var(--ink); }
+.searchPanel { position: absolute; inset: calc(100% + 8px) 0 auto; padding: 7px; border-radius: 24px; background: light-dark(#f7fbff, #101b34); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1.5px 1px -0.5px var(--rim-top), var(--shadow-lg); }
+.searchPanel ul { list-style: none; margin: 0; padding: 0; max-height: min(430px, calc(100vh - 130px)); overflow-y: auto; }
+.searchPanel li { display: flex; align-items: center; gap: 13px; padding: 9px 12px; border-radius: 17px; cursor: pointer; }
+.searchPanel li[aria-selected="true"] { background: var(--accent-soft); }
+.searchPanel li > span:nth-child(2) { flex: 1; min-width: 0; }
+.searchPanel b { display: block; font-size: 14px; font-weight: 620; }
+.searchPanel small { display: block; overflow: hidden; color: var(--ink-secondary); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+.searchPanel em { flex-shrink: 0; padding: 3px 10px; border-radius: var(--radius-pill); background: light-dark(#1f4a8414, #cfe1ff1c); color: var(--ink-secondary); font: 600 11.5px/1.5 var(--font-sans); }
+.searchPanel p { margin: 0; padding: 14px; color: var(--ink-secondary); font-size: 14px; }
+.searchIcon { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); }
+li[aria-selected="true"] .searchIcon { background: light-dark(#fff, #cfe1ff29); }
+.found { border-radius: 14px; scroll-margin: 24px; animation: foundGlow 2.6s var(--ease); }
+@keyframes foundGlow {
+  0%, 70% { outline: 2px solid var(--accent); outline-offset: 7px; background: var(--accent-soft); box-shadow: 0 0 0 7px var(--accent-soft); }
+  100% { outline: 2px solid transparent; outline-offset: 7px; }
+}
+
+/* ---------- Checkboxes, for agreements only. Settings use switches. ---------- */
+input[type="checkbox"] { appearance: none; flex: none; min-width: 0; width: 21px; height: 21px; margin: 0; padding: 0; border: 0; border-radius: 7px; background: light-dark(#ffffffc4, #0000003d) center / 15px no-repeat; box-shadow: inset 0 0 0 1.5px var(--border-strong); cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s; }
+input[type="checkbox"]:checked { background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.6 4.6L19 7.6'/%3E%3C/svg%3E"); box-shadow: inset 0 1px 0 #ffffff66; }
+@media (forced-colors: active) { input[type="checkbox"] { appearance: auto; } }
+.accountIdentity :is(strong, small) { display: block; overflow-wrap: anywhere; }
+.accountIdentity small { color: var(--ink-secondary); }
+.flight { gap: 0; }
+.flight fieldset { gap: 0; margin: 0; }
+.flight h4 { margin: 22px 0 2px; }
+.flight h4:first-child { margin-top: 0; }
+.flight .row { padding: 11px 0; border-top: 1px solid var(--border); }
+.flight h4 + .row, .flight fieldset > .row:first-child { border-top: 0; }
+.flight .days { margin: 4px 0 12px; }
+.flight .days button { padding: 7px 13px; border: 0; border-radius: var(--radius-pill); background: light-dark(#1f4a8414, #cfe1ff1c); font-size: 13px; font-weight: 600; }
+.flight .days [aria-pressed="true"] { background: var(--accent); color: #fff; }
+.scheduleTimes { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13.5px; }
+.scheduleTimes input { margin-left: 6px; padding: 7px 11px; }
+.activityPanel fieldset > .row { margin: 0; }
+.activityPanel fieldset > .row + .row { margin-top: -12px; }
+.activityPanel fieldset > .row:first-of-type { border-top: 1px solid var(--border); padding-top: 10px; }
+.deviceLogin h3 { margin: 0; font-size: 15px; }
+
+/* Messages stay clear of the buttons in the panel's header and of the search bar on the dashboard */
+body.popup .shuttleNotice:popover-open { top: 58px; }
+body:not(.popup) .shuttleNotice:popover-open { top: auto; bottom: 22px; }
+
 /* ---------- Setup ---------- */
 .setup { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; padding: 22px 28px 40px; }
 .setupBar { display: flex; align-items: center; justify-content: space-between; }

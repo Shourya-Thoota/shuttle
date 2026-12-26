@@ -2,6 +2,7 @@ import {Notice} from "./Notice";
 import { useEffect, useState } from "react";
 import { getHistory, historyKey, type Activity } from "./history";
 import { Icon } from "./icons";
+import { Setting, Switch } from "./ui";
 
 export function ActivityPanel({ owner }: { owner?: string }) {
   const [h, set] = useState<Activity>(),
@@ -184,23 +185,12 @@ export function ActivityPanel({ owner }: { owner?: string }) {
         </p>
         {owner && (
           <>
-            <label>
-              <input
-                type="checkbox"
-                checked={!h.syncPaused}
-                onChange={(e) => act("pause", !e.target.checked)}
-              />{" "}
-              Automatically sync every five minutes and after changes
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={h.share}
-                disabled={!h.since && !h.share}
-                onChange={(e) => act("share", e.target.checked)}
-              />{" "}
-              Include saved daily counts and device name in account sync
-            </label>
+            <Setting name="Automatic sync" about="Every five minutes and after changes">
+              <Switch label="Automatic sync" on={!h.syncPaused} click={() => void act("pause", !h.syncPaused)} />
+            </Setting>
+            <Setting name="Sync daily counts" about={!h.since && !h.share ? "Turn activity history on first" : "Adds the saved daily counts and this device’s name to account sync"}>
+              <Switch label="Sync daily counts" on={h.share} disabled={!h.since && !h.share} click={() => void act("share", !h.share)} />
+            </Setting>
           </>
         )}
         <div className="chartControls">
