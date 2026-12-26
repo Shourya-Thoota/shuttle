@@ -1,0 +1,77 @@
+# Publish a GitHub release after a new version is live on the website.
+# It runs when the version or the notes change. A version that has a release is left alone.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - .github/RELEASE.md
+      - .github/workflows/release.yml
+      - scripts/release-check.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  # Builds the code and compares it with the website. This job cannot write to the repository.
+  check:
+    if: github.repository == 'Shourya-Thoota/shuttle' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      released: ${{ steps.check.outputs.released }}
+      digest: ${{ steps.check.outputs.digest }}
+      source: ${{ steps.check.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build the extension from this code
+        env:
+          SHUTTLE_SYNC_URL: https://shuttle.vibhavgpt.com
+        run: npm run package
+      - name: Compare it with the release on the website
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/release-check.mjs
+
+  # Runs no code from the repository or from npm.
+  publish:
+    needs: check
+    if: needs.check.outputs.released == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the checked files and publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+          DIGEST: ${{ needs.check.outputs.digest }}
+          SOURCE: ${{ needs.check.outputs.source }}
+        run: |
+          mkdir "$RUNNER_TEMP/files" && cd "$RUNNER_TEMP/files"
+          for name in "shuttle-$VERSION.zip" "shuttle-$VERSION-source.zip"; do
+            curl -fsS --retry 3 -o "$name" "https://shuttle.vibhavgpt.com/downloads/$name"
+          done
+          printf '%s  %s\n' "$DIGEST" "shuttle-$VERSION.zip" "$SOURCE" "shuttle-$VERSION-source.zip" | sha256sum -c -
+          gh release create "v$VERSION" "shuttle-$VERSION.zip" "shuttle-$VERSION-source.zip" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Shuttle $VERSION 🚀" --notes-file "$GITHUB_WORKSPACE/.github/RELEASE.md"
