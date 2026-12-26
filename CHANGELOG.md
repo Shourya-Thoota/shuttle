@@ -1,5 +1,9 @@
 # Shuttle releases
 
+## 2.6.1 · December 26, 2026
+
+- Include the search files in the source package. The one for 2.6.0 left them out, so nobody could build it. The extension itself works the same.
+
 ## 2.6.0 · December 26, 2026
 
 - Search the dashboard. Type what you want to change, or press / first, and Shuttle opens that setting and marks it.
