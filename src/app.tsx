@@ -17,7 +17,7 @@ import type { Settings } from "./state";
 import { covers } from "./state";
 import { ActivityPanel } from "./ActivityPanel";
 import { VpnPanel } from "./VpnPanel";
-import { AccountPanel } from "./AccountPanel";
+import { AccountPanel, useAccountTotal } from "./AccountPanel";
 import type { DebugLogEntry } from "./worker";
 import { emptySyncState, SYNC_ENABLED, type SyncState } from "./sync";
 import { MAX_FILTER_TEXT, parseFilters } from "./filters";
@@ -409,6 +409,7 @@ function App() {
   const [logQuery, setLogQuery] = useState("");
   const [lifetimeBlocks, setLifetimeBlocks] = useState(0);
   const [syncState, setSyncState] = useState<SyncState>(emptySyncState);
+  const accountBlocks = useAccountTotal(syncState.sessionId ? syncState.account?.account_id : undefined);
   const [vpnWarning, setVpnWarning] = useState("");
   const [activeTabId, setActiveTabId] = useState<number | undefined>(undefined);
   const ledger = useLedger(popup ? activeTabId : undefined);
@@ -1176,8 +1177,8 @@ function App() {
             <div className={"kpiGrid" + (simple ? " two" : "")} role="group" aria-label="Protection summary">
               <button type="button" className="kpiCard" onClick={() => nav("Activity")}>
                 <small>Blocked so far</small>
-                <strong>{lifetimeBlocks.toLocaleString()}</strong>
-                <span>Requests, counted in this browser</span>
+                <strong>{(accountBlocks ?? lifetimeBlocks).toLocaleString()}</strong>
+                <span>{accountBlocks === undefined ? "Requests, counted in this browser" : "On your account, in all your browsers"}</span>
               </button>
               {!simple && <>
               <button type="button" className="kpiCard" onClick={() => nav("Filter Lists")}>

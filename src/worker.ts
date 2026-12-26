@@ -30,6 +30,7 @@ import {
   startVibhavLogin,
   writeSyncState,
 } from "./sync";
+import { claimBlocks } from "./tally";
 const local = chrome.storage.local;
 const session = chrome.storage.session;
 const syncAlarm = "vibhav-sync";
@@ -272,6 +273,8 @@ async function checkPendingLogin() {
         cur.account?.account_id !== pending.owner)
     )
       throw Error("Verification requires the same VibhavGPT account.");
+    // What was blocked until now belongs to the account that was signed in.
+    if (cur.sessionId && cur.account) await claimBlocks(cur.account.account_id);
     await writeSyncState({
       ...cur,
       serverUrl: pending.serverUrl,

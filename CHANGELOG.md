@@ -1,5 +1,11 @@
 # Shuttle releases
 
+## 2.7.0 · December 26, 2026
+
+- Keep one blocked total on your VibhavGPT account. Every browser you sign in to adds to it, and it stays when you update, reinstall or load a new ZIP. What this browser counted before you signed in comes along.
+- See the total in Account & Sync, in Overview and on the website's account page. It is a number only, without addresses or sites. Without an account, the count stays in this browser as before.
+- Delete all synced history also sets the total back to 0.
+
 ## 2.6.1 · December 26, 2026
 
 - Include the search files in the source package. The one for 2.6.0 left them out, so nobody could build it. The extension itself works the same.

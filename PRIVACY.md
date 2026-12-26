@@ -31,7 +31,7 @@ Shuttle makes network requests only for filter maintenance and optional features
 - **Filter updates.** Daily and manual updates contact `api.github.com` and `raw.githubusercontent.com` for the public lists you turned on, such as EasyList and the uBlock filters. Some language lists come from `easylist.to` or `easylist-downloads.adblockplus.org`. A list you add by address comes from that address. These servers receive normal request data, including your IP address. Shuttle sends no credentials or referrer and keeps only the compiled filters. You can turn off **Update every day** in Filter Lists.
 - **First install.** Shuttle reads your browser languages once, on this device, to choose language lists.
 - **Release check.** The About page can contact `api.github.com` for published version numbers.
-- **Optional sync.** If a build sets `SHUTTLE_SYNC_URL`, the Account & Sync page can contact that server. The server stores the account ID, profile details, settings and totals you choose to sync. The public release points to the Shuttle website. Signing in enables sync.
+- **Optional sync.** If a build sets `SHUTTLE_SYNC_URL`, the Account & Sync page can contact that server. The server stores the account ID, profile details, settings and totals you choose to sync. The public release points to the Shuttle website. Signing in enables sync, which includes one number: how many requests Shuttle blocked.
 
 Shuttle has no analytics, telemetry, crash reporting or remote executable code. It does not sell data.
 
@@ -75,7 +75,9 @@ My Filters are stored locally and applied on your device. Shuttle does not send 
 
 ## Local count, debug log and change log
 
-The browser tells Shuttle when a request was blocked. Shuttle counts these requests on this device. **Live requests** in Activity shows what open pages load. It keeps those rows only while that page is open and does not save them. Shuttle also stores a debug log of recent page events (up to 300) and a change log of the last 40 setting changes. The debug log can include hostnames but not request URLs. The change log omits website names. All of it stays in local browser storage and can be cleared from Dashboard → Activity and Dashboard → About.
+The browser tells Shuttle when a request was blocked. Shuttle counts these requests on this device. **Live requests** in Activity shows what open pages load. It keeps those rows only while that page is open and does not save them. Shuttle also stores a debug log of recent page events (up to 300) and a change log of the last 40 setting changes. The debug log can include hostnames but not request URLs. The change log omits website names. These logs stay in local browser storage and can be cleared from Dashboard → Activity and Dashboard → About.
+
+If you sign in, sync adds the number of blocked requests to a total on your account. That includes requests this browser counted while nobody was signed in. The server keeps the total, and for each installation a random ID, its last number and the time it arrived. It receives no addresses, sites or categories with it. Pause automatic sync to stop the uploads. **Delete all synced history** in Activity sets the total back to 0, and deleting your Shuttle account data removes it.
 
 Activity history is off by default. When enabled, Shuttle keeps up to 30 UTC days of blocked requests grouped into ads, trackers and other blocks. No URLs, content or queries enter this chart. A separate switch shares saved totals, a random chart ID and device name with your signed-in account. Signing out separates that account from guest activity. Disabling collection retains existing totals until expiry. Deleting a device or all synced data requires a successful connection for cloud deletion. Other devices apply deletions on their next successful activity sync. Local cleanup runs when the browser is running.
 

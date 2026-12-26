@@ -72,7 +72,7 @@ export function ActivityPanel({ owner }: { owner?: string }) {
     if (
       confirm(
         id === "all"
-          ? "Delete activity on all devices, including synced history? This cannot be undone."
+          ? "Delete activity on all devices, including synced history? The blocked total of your account starts again at 0. This cannot be undone."
           : "Delete activity for " +
               devices[id].name +
               "? This cannot be undone.",

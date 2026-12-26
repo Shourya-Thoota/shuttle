@@ -1824,6 +1824,29 @@ button:disabled {
   font-weight: 700;
 }
 
+.accountTotal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.accountTotal strong {
+  font-size: 34px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.accountTotal span {
+  font-weight: 600;
+}
+
+.accountTotal small {
+  flex-basis: 100%;
+  color: var(--ink-muted);
+}
+
 .accountMetaGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -9,6 +9,28 @@ import {
   vpnEntitlementFor,
 } from "./sync";
 import { VibhavLogo } from "./icons";
+import { accountTotal, tallyKey } from "./tally";
+
+/** The account's blocked total. It moves while pages load, and nothing shows before it is known. */
+export function useAccountTotal(owner?: string) {
+  const [known, setKnown] = useState<{ owner: string; total: number }>();
+  useEffect(() => {
+    if (!owner) return;
+    let alive = true;
+    const load = () =>
+      void accountTotal(owner).then((total) => alive && setKnown({ owner, total })).catch(() => {});
+    const listener = (c: Record<string, unknown>, area: string) => {
+      if (area === "local" && (c.lifetimeBlocks || c.claimedBlocks || c[tallyKey(owner)])) load();
+    };
+    load();
+    chrome.storage.onChanged.addListener(listener);
+    return () => {
+      alive = false;
+      chrome.storage.onChanged.removeListener(listener);
+    };
+  }, [owner]);
+  return known && known.owner === owner ? known.total : undefined;
+}
 
 export function AccountPanel({
   syncState,
@@ -25,6 +47,8 @@ export function AccountPanel({
 }) {
   const [busy, setBusy] = useState(false);
   const pollTimer = useRef<number | null>(null);
+  const acct = syncState.account;
+  const total = useAccountTotal(syncState.sessionId ? acct?.account_id : undefined);
 
   useEffect(() => {
     return () => {
@@ -98,7 +122,6 @@ export function AccountPanel({
     }
   };
 
-  const acct = syncState.account;
   const entitlement = vpnEntitlementFor(acct);
 
   if (!syncState.sessionId || !acct) {
@@ -122,8 +145,8 @@ export function AccountPanel({
           work locally without signing in.
         </p>
         <p className="mutedCopy">
-          Sign in only if you want cross-device settings sync or optional
-          Shuttle VPN access.
+          Sign in only if you want settings sync, one blocked total for all
+          your browsers, or the optional Shuttle VPN.
         </p>
         </>)}
         {syncState.error && (
@@ -179,6 +202,14 @@ export function AccountPanel({
           {(entitlement.plan || "free").toUpperCase()}
         </span>
       </div>
+
+      {total !== undefined && (
+        <div className="accountTotal">
+          <strong>{total.toLocaleString()}</strong>
+          <span>blocked on your account</span>
+          <small>Every browser you sign in to adds to this number. It stays when you update or reinstall Shuttle.</small>
+        </div>
+      )}
 
       <dl className="accountMetaGrid">
         <div>

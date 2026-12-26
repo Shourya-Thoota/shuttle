@@ -2,6 +2,7 @@ import plans from "../vpn/plans.json" with { type: "json" };
 import { planFor } from "../vpn/tiers.mjs";
 import type { Settings } from "./state";
 import { getHistory, putHistory, acceptHistory } from "./history";
+import { claimBlocks, confirmBlocks } from "./tally";
 
 export type VibhavAccount = {
   account_id: string;
@@ -221,9 +222,28 @@ export async function pollVibhavLogin(
   return { done: false };
 }
 
+/** Send the last count before a sign-out, because this browser may not come back. */
+async function sendBlocks(cur: SyncState) {
+  const owner = cur.account?.account_id;
+  if (!owner) return;
+  const blocked = await claimBlocks(owner);
+  if (cur.serverUrl !== DEFAULT_SYNC_SERVER || blocked.n === blocked.sent || (await getHistory(owner)).syncPaused) return;
+  const res = await fetch(cur.serverUrl + "/api/sync", {
+    headers: { "X-Shuttle-Session": cur.sessionId, "Content-Type": "application/json" },
+    method: "PUT",
+    credentials: "omit",
+    redirect: "error",
+    signal: AbortSignal.timeout(4000),
+    body: JSON.stringify({ protocol: 2, blocked: { id: blocked.id, n: blocked.n, sent: blocked.sent } }),
+  });
+  const payload = res.ok ? await res.json() : null;
+  if (payload?.account?.account_id === owner) await confirmBlocks(owner, blocked, payload.blocked);
+}
+
 export async function logoutVibhav(): Promise<SyncState> {
   const cur = await readSyncState();
   if (cur.sessionId && cur.serverUrl) {
+    await sendBlocks(cur).catch(() => {});
     await fetch(`${cur.serverUrl}/api/auth/logout`, {
       method: "POST",
       headers: { "X-Shuttle-Session": cur.sessionId },
@@ -258,6 +278,7 @@ export async function pushAndPullSync(
       throw Error("Sign in again with the configured Shuttle server.");
     const owner = cur.account.account_id;
     const h = await getHistory(owner);
+    const blocked = await claimBlocks(owner);
     const key = "syncBase:" + owner;
     const base = (await chrome.storage.local.get(key))[key] as
       { revision: number; settings: Record<string, unknown> } | undefined;
@@ -290,6 +311,7 @@ export async function pushAndPullSync(
         body: JSON.stringify({
           protocol: 2,
           base: base?.revision || 0,
+          blocked: { id: blocked.id, n: blocked.n, sent: blocked.sent },
           ...(!erase && changes.length ? { patch } : {}),
           ...(erase
             ? { activity: { id: h.id, erase } }
@@ -326,6 +348,7 @@ export async function pushAndPullSync(
       !Number.isInteger(payload.revision)
     )
       throw Error("Could not verify your sync account. Sign in again.");
+    await confirmBlocks(owner, blocked, payload.blocked);
     if (h.share || erase) {
       if (!payload.activity?.epoch)
         throw Error("Activity update not confirmed.");
