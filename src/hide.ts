@@ -129,8 +129,9 @@ function watchSteps(filters: string[]) {
 }
 
 // The packaged filters that need more than CSS run on the engine of uBlock Origin.
+// Use "self", as the engine does. In Firefox it is not the same object as "globalThis".
 type Engine = { addDeclaratives(x: Task[]): void; addProcedurals(x: Task[]): void; onDOMChanged(x: MutationRecord[]): void; reset(): Promise<void> };
-const ublock = globalThis as unknown as { cssAPI: { insert: (css: string) => void }; ProceduralFiltererAPI: new () => Engine };
+const ublock = self as unknown as { cssAPI: { insert: (css: string) => void }; ProceduralFiltererAPI: new () => Engine };
 ublock.cssAPI = { insert: addStyle };
 function watchTasks(tasks: Task[]) {
   const engine = new ublock.ProceduralFiltererAPI(), rest = tasks.filter((x) => !x.cssable);

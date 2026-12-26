@@ -565,6 +565,22 @@ try {
     assert.deepEqual(got.reels, ["short", "short"]);
     for (const s of ["#feed-ad", "#masthead-ad"]) assert.equal(await shown(s), false, s);
     for (const s of ["#feed-video", "#movie_player"]) assert.equal(await shown(s), true, s);
+    // The "Experiencing interruptions?" message goes, and the other messages in the same box stay.
+    const message = (text) => page.evaluate((text) => {
+      let box = document.querySelector("snackbar-container");
+      if (!box) document.querySelector("ytd-app").append((box = document.createElement("snackbar-container")));
+      box.innerHTML = '<div class="ytSnackbarContainerSnackbarContainer ytSnackbarContainerOpened"><snackbar-view-model class="snackbarViewModelHost"><div class="snackbarViewModelTitle"><span role="text"></span></div></snackbar-view-model></div>';
+      box.querySelector("span").textContent = text;
+    }, text);
+    for (const text of ["Experiencing interruptions?", "¿El video se interrumpe?", "Problème d'interruptions?", "La lecture de votre vidéo se bloque\u00a0?", "再生が中断されていますか？"]) {
+      await message(text);
+      await until(async () => !(await shown("snackbar-view-model")), text);
+    }
+    for (const text of ["Saved to Watch later", "Link copied to clipboard"]) {
+      await message(text);
+      await page.waitForTimeout(500);
+      assert.equal(await shown("snackbar-view-model"), true, text);
+    }
     // The switch for YouTube leaves the page as it was, and so do other sites.
     await send({ kind: "preset", name: "youtube", value: false });
     await open("", tls("www.youtube.com", "/watch"));

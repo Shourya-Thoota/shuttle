@@ -1,5 +1,10 @@
 # Shuttle releases
 
+## 2.5.1 · December 25, 2026
+
+- YouTube: hide the “Experiencing interruptions?” message that kept coming back, in every YouTube language. Useful messages in the same place, like “Saved to playlist”, still show.
+- Firefox: apply the filters that check the text of a box. They had no effect there.
+
 ## 2.5.0 · December 25, 2026
 
 - Firefox: add the VPN, the optional account and settings sync. Blocking still needs no account.

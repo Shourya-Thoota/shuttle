@@ -2,7 +2,7 @@
 
 Shuttle is a free, open-source browser extension by Vibhav Thoota, VibhavGPT. It blocks ads, trackers, pop-ups, harmful sites and intrusive page elements, and it has an optional VPN. Every filter, list and site rule is under your control. All filtering runs on your device.
 
-Version 2.5.0. Chrome 128 or newer, with builds for Edge, Opera and Firefox 153 or newer. Website and downloads: https://shuttle.vibhavgpt.com
+Version 2.5.1. Chrome 128 or newer, with builds for Edge, Opera and Firefox 153 or newer. Website and downloads: https://shuttle.vibhavgpt.com
 
 - [Install from source](#install-from-source)
 - [How the blocking works](#how-the-blocking-works)
@@ -15,10 +15,10 @@ Use Node 24, npm and Python 3.
 
 1. Run `npm ci`, then `npm run package`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the `dist` folder. To test the exact release file, extract `shuttle-2.5.0.zip` and select the extracted folder. Do not select the ZIP file itself.
+3. Choose **Load unpacked** and select the `dist` folder. To test the exact release file, extract `shuttle-2.5.1.zip` and select the extracted folder. Do not select the ZIP file itself.
 4. Pin Shuttle to open the panel on any website.
 
-`npm run package` builds `dist/`, checks the Chrome Web Store limits, and writes `shuttle-2.5.0.zip` with its SHA-256 checksum. The same source always gives the same ZIP.
+`npm run package` builds `dist/`, checks the Chrome Web Store limits, and writes `shuttle-2.5.1.zip` with its SHA-256 checksum. The same source always gives the same ZIP.
 
 ## The popup
 
