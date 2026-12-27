@@ -33,6 +33,8 @@ export type IconName =
   | "globe"
   | "lock"
   | "laptop"
+  | "desktop"
+  | "browserWindow"
   | "check"
   | "chevronLeft"
   | "pin";
@@ -71,6 +73,8 @@ const PATHS: Record<IconName, string> = {
   globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3.6 9h16.8 M3.6 15h16.8 M12 3a14 14 0 0 1 0 18 M12 3a14 14 0 0 0 0 18",
   lock: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z",
   laptop: "M4 6h16v10H4z M2 19h20",
+  desktop: "M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4zM12 17v3.5M8 20.5h8",
+  browserWindow: "M5 4h14a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4zM2.5 9h19M6 6.5h.01M9 6.5h.01",
   check: "M5 12.5l4.5 4.5L19 7.5",
   chevronLeft: "M15 6l-6 6 6 6",
   pin: "M9 3h6l-1 6 4 4H6l4-4z M12 13v8",

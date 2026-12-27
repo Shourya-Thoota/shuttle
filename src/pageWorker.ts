@@ -22,8 +22,11 @@ async function install(s: Settings) {
   const stamp = await liveStamp(s);
   if ((await local.get("hideBuild")).hideBuild === stamp) return;
   const read = async (id: string): Promise<Pages> => (await fetch(chrome.runtime.getURL("rules/pages-" + id + ".json"))).json();
-  const live = await liveLists({ ...s, categories: ["ads", "trackers"] });
-  const more = s.lists.filter((id) => annoyance.has(id));
+  const live = await liveLists({ ...s, categories: ["ads", "trackers"] },"other");
+  const notices=s.lists.includes("cookies");
+  const cookie=notices ? await read("cookies") as Pages & {generic:unknown} : undefined;
+  const changes=notices ? await liveLists(s,"cookie") : [];
+  const more = s.lists.filter((id) => id!=="cookies"&&annoyance.has(id));
   const [core, ...rest] = await Promise.all(["core", ...s.lists.filter((id) => !annoyance.has(id)), ...more].map(read));
   if (!Object.keys(core?.sites || {}).length) throw Error("Invalid page filter index.");
   const last = rest.length - more.length;
@@ -32,6 +35,9 @@ async function install(s: Settings) {
     ...toBuckets(rest.slice(last).map((x) => x.sites), "more:"),
     [wideKey]: [core, ...rest].flatMap((x, i) => x.wide.map((row) => (i > last ? [...row.slice(0, 3), 1] : row))),
     [anyKey]: anyGeneric(live),
+    ...toBuckets([cookie?.sites||{},...changes.map(x=>x.sites)],"cookie:"),
+    cookieWide:cookie?.wide||[],
+    cookieGeneric:cookie?[cookie.generic,anyGeneric(changes)].filter(Boolean):[],
   });
   // Pages listen for this one key, so write it after all the records.
   await local.set({ hideBuild: stamp });
@@ -56,14 +62,14 @@ async function wantedScripts(s: Settings): Promise<Script[]> {
   const out: Script[] = [];
   // The YouTube switch covers the page scripts for YouTube as well.
   if (s.disabledPresets.includes("youtube")) calm.push("youtube.com", "youtube-nocookie.com");
-  if (s.categories.includes("ads") && s.adLevel !== "Low")
-    for (const id of ["core", ...s.lists]) {
-      const hosts = annoyance.has(id) ? [...calm, ...medium] : calm;
+  for (const id of ["core", ...s.lists]) {
+      if(id!=="cookies"&&(!s.categories.includes("ads")||s.adLevel==="Low"))continue;
+      const hosts = id==="cookies"?s.trusted:annoyance.has(id) ? [...calm, ...medium] : calm;
       // Each file finds out by itself if it has something for the page. A list of every
       // site would be slower for Chrome to check than that.
       for (const { name, world } of scripts[id] || [])
         out.push({ id: "shuttle-" + name, js: [name + ".js"], matches: everyPage, ...except(hosts), ...page, world, matchOriginAsFallback: true } as Script);
-      if (generic.includes(id))
+      if (id!=="cookies"&&generic.includes(id))
         out.push({ id: "shuttle-names-" + id, js: ["generic-" + id + ".js"], matches: everyPage, ...except(hosts), ...page, world: "ISOLATED", allFrames: false });
     }
   const quiet = rules.filter(([h, r]) => r.block?.includes("popups") && !s.trusted.includes(h)).map(([h]) => under(h)).sort();

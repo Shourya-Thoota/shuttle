@@ -108,7 +108,7 @@ export function migrate(raw?: Partial<Settings>): Settings {
     ...known,
     // Fixes for broken sites and known malware hosts have no switch of their own.
     categories: raw?.categories ? categories.filter((c) => c === "compatibility" || c === "malvertising" || raw.categories!.includes(c)) : [...defaults.categories],
-    lists: raw?.lists ? raw.lists.filter((x) => extraIds.includes(x)) : level === "High" ? [...highLists] : [],
+    lists: raw?.lists ? raw.lists.filter((x) => extraIds.includes(x)) : level === "High" ? ["cookies", ...highLists] : [],
     adLevel: level,
     analysisLevel: isAnalysisLevel(raw?.analysisLevel)
       ? raw.analysisLevel
@@ -143,7 +143,7 @@ export const covers = (parent: string, child: string) =>
   child === parent || child.endsWith("." + parent);
 export function effective(s:Settings):Settings {
  return s.adPause===-1 || (s.adPause||0)>Date.now()
- ? {...s,analysis:false,lists:[],categories:s.categories.filter(c=>!["ads","cosmetic","annoyances"].includes(c))}
+ ? {...s,analysis:false,lists:s.lists.filter(id=>id==="cookies"),categories:s.categories.filter(c=>!["ads","cosmetic","annoyances"].includes(c))}
  : s;
 }
 export function change(s: Settings, m: any): Settings {

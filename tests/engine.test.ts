@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  change,
+  change,effective,
   defaults,
   migrate,
   hostname,
@@ -243,10 +243,15 @@ describe("Filter lists and site controls", () => {
     expect(change(s, { kind: "list", name: "cookies", value: false }).lists).toEqual([]);
     expect(() => change(s, { kind: "list", name: "constructor", value: true })).toThrow();
   });
-  it("adds two lists at High and takes the same two away again", () => {
+  it("keeps Cookie Notices independent from ad intensity", () => {
     const own = change(defaults, { kind: "list", name: "social", value: true });
     const high = change(own, { kind: "adLevel", value: "High" });
-    expect(high.lists).toEqual(["cookies", "overlays", "social"]);
+    expect(high.lists).toEqual(["overlays", "social"]);
+    const notices=change(high,{kind:"list",name:"cookies",value:true});
+    for(const m of [{kind:"adLevel",value:"Low"},{kind:"group",name:"ads",value:false},{kind:"adPause",value:10}]){
+      expect(plan(effective(change(notices,m))).enabled).toContain("list-cookies");
+    }
+    expect(plan(effective(change(notices,{kind:"list",name:"cookies",value:false}))).enabled).toContain("ads");
     expect(change(high, { kind: "adLevel", value: "Medium" }).lists).toEqual(["social"]);
   });
   it("keeps regional lists after a reset and removes the rest", () =>

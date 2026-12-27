@@ -139,3 +139,11 @@ These features need a compatible service. The account server, VPN gateways, webs
 | `tests/` | Unit tests and browser checks |
 
 `npm test` runs the unit tests. `sh tests/filtering-all.sh` checks the filter engine in an installed Chrome 128+ against local servers. Install a browser with `npx playwright install --with-deps chromium`, or set `CHROMIUM_PATH`. Set `ONLY="words"` to run one check.
+
+## Location and identity in 2.7.3
+
+Enable Geo Spoof, connect to a location and allow Location for that origin in Chrome. A prompt starts a native permission request. Shuttle discards its result and checks permission before returning server coordinates. An explicit denial is final. An enabled but disconnected, bypassed or unverified route returns location unavailable. Turn the switch off for normal browser location. Existing watches follow changes. Pages that store their own previous result may need another Locate action. Reload pages open during installation or extension updates.
+
+In Dashboard → Protection, Identity Protection applies without a VPN. Standard reports common processor and memory values. Advanced also masks WebGL vendor and renderer strings and changes a subset of canvas pixels during readback. Maximum adds frequency analyser variation and restricts local font enumeration. Randomized values use a browser-session secret scoped by top-level site. Reset and reload open tabs for fresh values. For compatibility, turn off Identity Protection for a site in Site Rules. These profile choices stay local.
+
+The optional time zone setting changes default Intl.DateTimeFormat formatting for recognized connected cities at page load. It does not change Date offsets or system time. Device Control keeps authority over browser identity and headers. Screen size, touch, media devices, language, WebGPU, workers, large or offscreen canvases, early scripts and other signals can still identify you. Extensions cannot guarantee anonymity, control OS location, or cover every frame or browser context. Shuttle's disconnect and WebRTC controls apply to supported browser traffic only.

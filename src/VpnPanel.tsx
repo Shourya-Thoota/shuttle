@@ -34,7 +34,7 @@ const SUPPORT_EMAIL = "support@vibhavgpt.com";
 
 const REPORT_REASON_LABELS: Record<VpnReportReason, string> = {
   threat: "Threat list block (false positive)",
-  policy: "Operator policy rule",
+  policy: "Network policy",
   network: "Restricted network / infrastructure block",
   unknown: "Other or unknown block",
 };
@@ -408,6 +408,7 @@ export function VpnPanel({
   const [reportConsent, setReportConsent] = useState(false);
   const [reportReceipt, setReportReceipt] = useState("");
 
+  const sampleReceived = useRef(0);
   const activeAbort = useRef<AbortController | null>(null);
   const mounted = useRef(true);
 
@@ -454,6 +455,7 @@ export function VpnPanel({
   const refresh = useCallback(
     async (silent = false) => {
       if (!sync.sessionId) return;
+      if (silent && activeAbort.current && !activeAbort.current.signal.aborted) return;
       activeAbort.current?.abort();
       const controller = new AbortController();
       activeAbort.current = controller;
@@ -481,6 +483,7 @@ export function VpnPanel({
         if (locRes && typeof locRes.state === "string") {
           setLocal(locRes);
         }
+        sampleReceived.current = performance.now();
         setStatus(srvRes);
         setSessionExpired(false);
         setErr("");
@@ -497,7 +500,7 @@ export function VpnPanel({
           setErr((e as Error).message || "Could not load VPN status.");
         }
       } finally {
-        if (mounted.current) setLoading(false);
+        if (activeAbort.current === controller) { activeAbort.current = null; if (mounted.current) setLoading(false); }
       }
     },
     [callApi, sync.sessionId],
@@ -833,8 +836,10 @@ export function VpnPanel({
   const rate=(i:number)=>{
     if(!live)return "—";
     const stamp=Date.parse(currentRegistered?.sample_at||"");
-    if(!stamp||currentRegistered?.measured_node!==local.node)return local.since&&Date.now()-local.since>20000?"Delayed":"Measuring";
-    if(Date.now()-stamp>18000)return "Delayed";
+    if(!currentRegistered||!stamp||currentRegistered.measured_node!==local.node)return local.since&&Date.now()-local.since>20000?"Delayed":"Measuring";
+    const age = currentRegistered.sample_age_ms == null ? Date.now()-stamp :
+      currentRegistered.sample_age_ms + performance.now()-sampleReceived.current;
+    if(age>18000 || age < -1000)return "Delayed";
     const v=currentRegistered?.rates?.[i];
     return v==null?"Measuring":(v===0?"0":v<.01?"<0.01":v.toFixed(2))+" Mbps";
   };
@@ -856,8 +861,8 @@ export function VpnPanel({
           </div>
         </div>
         {manage && (
-          <button type="button" className="vpnMiniBtn" onClick={manage}>
-            Manage
+          <button type="button" className="expandBtn" title="VPN settings" aria-label="VPN settings" onClick={manage}>
+            <Icon name="settings" size={15}/>
           </button>
         )}
       </div>
@@ -879,11 +884,11 @@ export function VpnPanel({
         {popupMode && manage && (
           <button
             type="button"
-            className="vpnManageIconBtn"
+            className="expandBtn" aria-label="VPN settings"
             onClick={manage}
             title="Manage VPN & Devices"
           >
-            Manage
+            <Icon name="settings" size={15}/>
           </button>
         )}
       </div>
@@ -976,7 +981,6 @@ export function VpnPanel({
           </button>
         </dialog>
       )}
-      {!popupMode&&status?.usage.plan==="free"&&<small>Use an included location for free data. Premium locations use purchased data unless unlocked by an admin. <a href="https://shuttle.vibhavgpt.com/#plans" target="_blank" rel="noreferrer">View plans</a></small>}
       {status?.locations?.filter(n=>n.id===selected&&n.serviceStart).map(n=><p key={n.id} role="status">{n.city} maintenance · {new Date(n.serviceStart!).toLocaleString()} – {new Date(n.serviceEnd!).toLocaleString()} {n.serviceNote}</p>)}
       {selectedOffline&&status?.available&&!local.active&&<p role="status">{city} is unavailable. Choose another location above.</p>}
       {serviceUnavailable && !restricted && (
@@ -1428,7 +1432,7 @@ export function VpnPanel({
               <div>
                 <h4>Blocked destination review</h4>
                 <small>
-                  Submit a domain blocked by VPN safeguards for operator review,
+                  Submit a domain blocked by VPN safeguards for review,
                   or email{" "}
                   <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
                 </small>
@@ -1563,9 +1567,7 @@ function FlightSettings({
         <Switch label="Geo Spoof" on={geo} click={() => void chrome.storage.local.set({ vpnGeoEnabled: !geo }).then(() => setGeo(!geo))} />
       </Setting>
       <small>
-        Allow Location in the browser’s site settings. Applies to supported pages with
-        permission, except bypassed sites. Reload existing pages after
-        installing. System GPS and other location signals are unchanged.
+        Allow Location for each site in Chrome. Until a VPN location is verified, requests stay blocked. Reload tabs opened before installation. System GPS is unchanged.
       </small>
       <h4>Automatic connections</h4>
       <fieldset disabled={!ready}>

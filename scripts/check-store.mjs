@@ -122,6 +122,11 @@ for (const file of scripts) {
   }
 })(dist);
 
+// A missing table fails without a sound: Shuttle would keep running and just miss ads.
+for (const name of ["ad-hosts", "tracker-hosts", "fixed"])
+  if (![".bin", ".json"].some((x) => fs.existsSync(path.join(dist, "rules", name + x)))) fail("Missing lookup table rules/" + name);
+if (!JSON.parse(read("rules/pages-cookies.json")).generic?.names) fail("The cookie notice filters for every site are missing.");
+
 for (const notice of [
   "notices/PRIVACY.md",
   "notices/SECURITY.md",

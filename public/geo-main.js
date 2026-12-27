@@ -5,7 +5,9 @@
   const nativeGet = geo.getCurrentPosition.bind(geo),
     nativeWatch = geo.watchPosition.bind(geo),
     clear = geo.clearWatch.bind(geo);
-  const permission = navigator.permissions.query.bind(navigator.permissions);
+  const permission = navigator.permissions?.query?.bind(navigator.permissions);
+  let cached;
+  const expired = () => !locationFor[mode] || !(Date.now() < expires);
   const requests = new Map();
   let seq = 0,
     mode = "pending",
@@ -51,7 +53,7 @@
     }
     item.timer = setTimeout(async () => {
       if (!valid()) return;
-      if (!locationFor[mode] || Date.now() >= expires)
+      if (expired())
         return error(item, 2, "Waiting for a verified VPN location.");
       let perm;
       try {
@@ -61,19 +63,29 @@
         return;
       }
       if (!valid()) return;
-      if (item.watch) {
+      if (item.watch || perm.state === "prompt") {
         item.permission = perm;
         perm.onchange = () => {
           if (valid()) run(item);
         };
       }
-      // A native permission prompt would also start a real position lookup.
-      if (perm.state !== "granted")
-        return error(
-          item,
-          1,
-          "Allow Location in the browser’s site settings to use Geo Spoof.",
-        );
+      if (expired()) return error(item, 2, "VPN location expired.");
+      if (perm.state === "prompt" && !item.asked) {
+        // Only a native request can trigger Chrome's origin permission UI.
+        // Discard BOTH payloads. Re-query permission even after native timeout.
+        item.asked = true;
+        const resume = () => { if (valid()) run(item); };
+        try { nativeGet(resume, resume, { maximumAge: 0, timeout: 3000 }); }
+        catch { if (valid()) error(item, 1, "Check Location in site settings."); }
+        return;
+      }
+      if (perm.state !== "granted") {
+        cached = undefined;
+        return error(item, 1, "Allow Location in the browser’s site settings to use Geo Spoof.");
+      }
+      if (cached && item.opts?.maximumAge > 0 &&
+          Date.now() - cached.timestamp < item.opts.maximumAge)
+        return deliver(item, true, cached);
       if (item.opts?.timeout === 0)
         return error(item, 3, "Location request timed out.");
       const [latitude, longitude] = locationFor[mode];
@@ -88,11 +100,13 @@
       };
       Object.defineProperty(coords, "toJSON", { value: () => ({ ...coords }) });
       const timestamp = Date.now();
-      deliver(item, true, {
+      Object.freeze(coords);
+      cached = Object.freeze({
         coords,
         timestamp,
         toJSON: () => ({ coords: coords.toJSON(), timestamp }),
       });
+      deliver(item, true, cached);
     }, 0);
   }
   function request(watch, ok, bad, opts) {
@@ -103,7 +117,9 @@
     run(item);
     if (watch) return item.id;
   }
-  Object.defineProperties(geo, {
+  const target = typeof Geolocation !== "undefined" && geo instanceof Geolocation
+    ? Geolocation.prototype : geo;
+  Object.defineProperties(target, {
     getCurrentPosition: {
       configurable: true,
       value: (...args) => request(false, ...args),
@@ -123,7 +139,7 @@
       },
     },
   });
-  function update(next, until) {
+  function update(next, until, changed = false) {
     clearTimeout(expiry);
     expires = until;
     if (locationFor[next])
@@ -131,9 +147,10 @@
         () => update("hold", 0),
         Math.max(0, until - Date.now()),
       );
-    if (mode === next) return;
+    if (mode === next && !changed) return;
+    cached = undefined;
     mode = next;
-    for (const item of [...requests.values()]) run(item);
+    for (const item of [...requests.values()]) { item.asked = false; run(item); }
   }
   expiry = setTimeout(() => update("hold", 0), 3000);
   window.addEventListener(
@@ -145,9 +162,11 @@
         (e) => {
           e.stopImmediatePropagation();
           const { state, until,lat,lon } = JSON.parse(e.detail);
+          const previous = locationFor[state];
           if(/^[a-z]{2}[0-9]{1,5}$/.test(state)&&Number.isFinite(lat)&&Math.abs(lat)<=90&&Number.isFinite(lon)&&Math.abs(lon)<=180)locationFor[state]=[lat,lon];
           else if(/^[a-z]{2}[0-9]{1,5}$/.test(state))delete locationFor[state];
-          update(state, until);
+          const current = locationFor[state];
+          update(state, until, previous?.[0] !== current?.[0] || previous?.[1] !== current?.[1]);
         },
         true,
       );

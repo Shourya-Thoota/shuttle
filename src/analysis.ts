@@ -290,7 +290,7 @@ import {thresholds, type AnalysisLevel} from "./analysisLevel";
 export function observePage(
   ads: boolean,
   trackers: boolean,
-  identity: boolean,
+  cookieNotices: boolean,
   antiAdblockOn: boolean,
   known: string,
   onEvent?: (ev: DebugEvent) => void,
@@ -303,7 +303,7 @@ export function observePage(
     adSelector,
     ads || antiAdblockOn ? placements : "",
     trackers ? "a[ping],area[ping],img[width]" : "",
-    identity
+    cookieNotices
       ? `${rejectButtons},[role="dialog"],[role="alertdialog"],[aria-modal="true"],div,aside,section,form`
       : "",
   ]
@@ -408,7 +408,7 @@ export function observePage(
       }
     }
 
-    if (identity) {
+    if (cookieNotices) {
       // 1. Exact known CMP reject buttons (fast path)
       if (
         el instanceof HTMLButtonElement &&
@@ -482,7 +482,7 @@ export function observePage(
       if (el.matches(candidates)) inspect(el);
       if (ads && el.parentElement?.matches(placements))
         inspect(el.parentElement);
-      if (identity && el.matches(rejectContainers))
+      if (cookieNotices && el.matches(rejectContainers))
         el.querySelectorAll(rejectButtons).forEach(inspect);
     },
   );

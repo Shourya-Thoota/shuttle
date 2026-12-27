@@ -23,7 +23,7 @@ export type VpnDevice = {
   platform: string;
   last_seen: string | null;
   created_at: string;
-  authorized: boolean;rates?:number[];sample_at?:string;measured_node?:string;confirmed?:number;
+  authorized: boolean;rates?:number[];sample_at?:string;sample_age_ms?:number;measured_node?:string;confirmed?:number;
   bytes: string;
 };
 

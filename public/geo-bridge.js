@@ -1,44 +1,48 @@
 (() => {
-  if (!window.isSecureContext) return;
+  if (!window.isSecureContext) {
+    void chrome.storage.local.get("cosmetic").then(({cosmetic})=>{if(cosmetic?.on&&cosmetic.identity)return chrome.runtime.sendMessage({kind:"identity-document"})}).catch(()=>{});
+    return;
+  }
   const channel = "shuttle:geo:" + crypto.randomUUID();
   window.dispatchEvent(
     new CustomEvent("shuttle:geo:init", { detail: channel }),
   );
-  let revision = 0;
+  let revision = 0, requested=false;
   async function refresh() {
     const ticket = ++revision;
     const {
       vpnGeoEnabled: enabled,
       vpnGeoState: g,
-      vpnIntent,
+      vpnIntent,cosmetic,
     } = await chrome.storage.local.get([
       "vpnGeoEnabled",
       "vpnGeoState",
-      "vpnIntent",
+      "vpnIntent","cosmetic",
     ]);
     if (ticket !== revision) return;
+    if (!requested && cosmetic?.on && cosmetic.identity && chrome.runtime?.id) {
+      requested=true; void chrome.runtime.sendMessage({kind:"identity-document"}).catch(()=>{});
+    }
     const host = location.hostname.toLowerCase().replace(/\.$/, "");
     let state = "off";
-    if (
-      enabled &&
-      (vpnIntent || g) &&
-      !g?.direct?.includes(host) &&
-      host !== "shuttle.vibhavgpt.com"
-    )
-      state = g?.node && Date.now() < g.until ? g.node : "hold";
+    if (enabled)
+      state = !g?.direct?.includes(host) && host !== "shuttle.vibhavgpt.com" && vpnIntent && g?.node && Date.now() < g.until ? g.node : "hold";
     window.dispatchEvent(
       new CustomEvent(channel, {
         detail: JSON.stringify({state,until:g?.until,...(state===g?.node?{lat:g.lat,lon:g.lon}:{})}),
       }),
     );
   }
+  const sync = () => refresh().catch(() => {
+    window.dispatchEvent(new CustomEvent(channel,{detail:'{"state":"hold"}'}));
+  });
   chrome.storage.onChanged.addListener((change, area) => {
     if (
       area === "local" &&
       ["vpnGeoEnabled", "vpnGeoState", "vpnIntent"].some((k) => k in change)
     )
-      void refresh();
+      sync();
   });
-  addEventListener("pageshow", refresh);
-  void refresh();
+  addEventListener("pageshow", sync);
+  sync();
 })();

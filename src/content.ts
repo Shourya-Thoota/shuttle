@@ -100,7 +100,7 @@ function apply(s: View | undefined, site: SiteFilters) {
   const sensitive=s?.compatSkip||/(?:^|\/)(?:login|signin|checkout|payment|auth|cart)(?:\/|$)/i.test(location.pathname)
   const ads=!!on&&!!s?.analysis&&rule?.analysis!==false&&level!=="Low"&&!sensitive
   const trackers=ads&&rule?.trackers!==false&&trackersOn;
-  const identity = enabled && !!s?.identity && rule?.identity !== false;
+  const cookieNotices = enabled && !!s?.cookies && !sensitive;
   const antiAdblockOn = !!on&&level==="High"&&!sensitive;
   configurePicker(enabled, !!s?.reduced);
   const known = knownList.join(", ");
@@ -111,7 +111,7 @@ function apply(s: View | undefined, site: SiteFilters) {
     s?.analysisLevel,
     ads,
     trackers,
-    identity,
+    cookieNotices,
     antiAdblockOn,
   ]);
   if (key !== analysisKey) {
@@ -146,11 +146,11 @@ function apply(s: View | undefined, site: SiteFilters) {
         `[${gap}]{display:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}`,
       );
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-      if (known || ads || trackers || identity || antiAdblockOn)
+      if (known || ads || trackers || cookieNotices || antiAdblockOn)
         stopAnalysis = observePage(
           ads,
           trackers,
-          identity,
+          cookieNotices,
           antiAdblockOn,
           known,
           reportDebug,

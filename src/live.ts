@@ -24,7 +24,7 @@ type ListIndex = { scripts: Record<string, { name: string; world: "MAIN" | "ISOL
 const local = chrome.storage.local;
 export const packaged = async (file: string) => fetch(chrome.runtime.getURL("rules/" + file));
 let index: Promise<ListIndex> | undefined;
-export const listIndex = () => (index ??= packaged("index.json").then((r) => r.json()));
+export const listIndex = ():Promise<ListIndex> => (index ??= packaged("index.json").then((r) => r.json()));
 
 const revisionHeader = { Accept: "application/vnd.github.sha" };
 async function download(url: string, limit: number, headers?: Record<string, string>) {
@@ -104,11 +104,11 @@ const readUpdate = async () => {
 const sourceKey = (url: string) => "source:" + url;
 
 /** Everything on top of the packaged lists that is on now. */
-export async function liveLists(s: Settings): Promise<Compiled[]> {
+export async function liveLists(s: Settings, group:"all"|"cookie"|"other"="all"): Promise<Compiled[]> {
   const update = await readUpdate();
-  const keys = s.sources.filter((x) => x.on).map((x) => sourceKey(x.url));
+  const keys = group==="cookie"?[]:s.sources.filter((x) => x.on).map((x) => sourceKey(x.url));
   const sources = keys.length ? await local.get(keys) : {};
-  return [...Object.entries(update?.lists || {}).filter(([id]) => isListOn(s, id)).map(([, x]) => x),
+  return [...Object.entries(update?.lists || {}).filter(([id]) => isListOn(s, id)&&(group==="all"||(group==="cookie")===(setOf(id)==="cookies"))).map(([, x]) => x),
     ...keys.map((x) => sources[x] as Compiled | undefined).filter((x) => !!x)];
 }
 /** Changes when any of that changes. */

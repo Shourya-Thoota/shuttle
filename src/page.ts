@@ -12,6 +12,7 @@ export type View = {automatic?:boolean;compatSkip?:boolean} & Partial<Pick<impor
   trusted: string[];
   reduced?: boolean;
   identity?: boolean;
+  cookies?:boolean;
   analysis?: boolean;
   analysisLevel?: import("./analysisLevel").AnalysisLevel;
   linkCleaner?: boolean;
@@ -75,12 +76,12 @@ export type Wide = [host: string, path: string, lines: string, more?: 1][];
 export const wideKey = "hide:wide";
 export const siteStorageKeys = (host: string) => [
   anyKey,
-  wideKey,
-  ...new Set(hostKeys(host).flatMap((name) => [bucketKey(name), bucketKey(name, "more:")])),
+  wideKey, "cookieWide", "cookieGeneric",
+  ...new Set(hostKeys(host).flatMap((name) => [bucketKey(name), bucketKey(name, "more:"),bucketKey(name,"cookie:")])),
 ];
 
 /** Read this host's entries out of the storage records. */
-export function siteFilters(data: Record<string, unknown>, host: string, extra = true, path = ""): SiteFilters {
+export function siteFilters(data: Record<string, unknown>, host: string, extra = true, path = "", cookies=false, ads=true): SiteFilters {
   const out: SiteFilters = { hide: [], style: [], steps: [], tasks: [], except: new Set(), generic: true, specific: true };
   const found = new Set<string>();
   let keep = false;
@@ -95,11 +96,11 @@ export function siteFilters(data: Record<string, unknown>, host: string, extra =
     }
   };
   for (const name of hostKeys(host))
-    for (const prefix of extra ? ["hide:", "more:"] : ["hide:"]) {
+    for (const prefix of [...(ads?(extra?["hide:","more:"]:["hide:"]):[]),...(cookies?["cookie:"]:[])]) {
       const record = data[bucketKey(name, prefix)] as Record<string, string> | undefined;
       if (record && Object.hasOwn(record, name)) read(record[name]);
     }
-  for (const [forHost, forPath, lines, more] of (data[wideKey] as Wide | undefined) || [])
+  for (const [forHost, forPath, lines, more] of [...(ads?(data[wideKey] as Wide||[]):[]),...(cookies?(data.cookieWide as Wide||[]):[])])
     if ((extra || !more) && new RegExp(forHost).test(host) && new RegExp(forPath).test(path)) read(lines);
   if (keep) out.generic = true;
   if (!out.specific) return out;

@@ -47,7 +47,7 @@ The vendor domain collection is adapted from HaGeZi’s DNS Blocklists, Multi NO
 
 Mozilla Readability 0.6.0 (Apache-2.0) extracts articles for Reader Mode. Source https://github.com/mozilla/readability. The extension includes the license in notices/readability.txt.
 
-Device Control uses Chrome, Firefox, Edge and Safari marks from Browser Logos (https://github.com/alrra/browser-logos), and Apple, Android and Linux paths from Simple Icons (https://simpleicons.org). The marks identify available profiles and belong to their respective owners.
+Device Control uses Android and Linux paths from Simple Icons (https://simpleicons.org). The marks identify available profiles and belong to their respective owners. Other systems and all browsers use plain outline icons. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
 
 ### US-1 threat intelligence
 

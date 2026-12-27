@@ -27,6 +27,10 @@ const blockedUrls = new Map<number, Set<string>>();
 const changed = new Set<number>();
 let gained: Record<Kind, number> = { ads: 0, trackers: 0, other: 0 };
 let timer = 0;
+// DNR does not expose matched rules in production. Attribute only dedicated
+// notice hosts to Other, separately from ads. Count confirmed declines apart.
+let notices=false;
+const noticeHosts=new Set<string>();
 let trackerMarks: Uint32Array | undefined;
 
 const ready = (async () => {
@@ -35,6 +39,8 @@ const ready = (async () => {
     if (key.startsWith("blocks:") && !tabs.has(+key.slice(7))) tabs.set(+key.slice(7), value as TabLedger);
   // The table holds a number for each tracker host, so a lookup makes no strings.
   trackerMarks = await readTable("tracker-hosts");
+  const hosts=await (await fetch(chrome.runtime.getURL("rules/notice-domains.json"))).json();
+  for(const name of hosts)noticeHosts.add(name);
 })().catch(() => {});
 
 const isTracker = (host: string, table = trackerMarks) => {
@@ -44,6 +50,7 @@ const isTracker = (host: string, table = trackerMarks) => {
   return false;
 };
 function kindOf(host: string, type: string): Kind {
+  if(notices)for(let h=host;h.includes(".");h=h.slice(h.indexOf(".")+1))if(noticeHosts.has(h))return "other";
   if (type === "font" || type === "stylesheet") return "other";
   return type === "ping" || type === "csp_report" || isTracker(host) ? "trackers" : "ads";
 }
@@ -135,6 +142,11 @@ export async function listedPage(tabId: number) {
 const parts = ["sub_frame", "stylesheet", "script", "image", "font", "object", "xmlhttprequest", "ping", "media", "websocket", "other"] as `${chrome.webRequest.ResourceType}`[];
 const everywhere = ["http://*/*", "https://*/*", "ws://*/*", "wss://*/*"];
 export function watchRequests() {
+local.get("cosmetic").then(x=>{notices=!!(x.cosmetic as {cookies?:boolean}|undefined)?.cookies;}).catch(()=>{});
+chrome.storage.onChanged.addListener((changes,area)=>{
+  if(area==="local"&&changes.cosmetic)notices=!!(changes.cosmetic.newValue as {cookies?:boolean}|undefined)?.cookies;
+});
+
   chrome.webRequest.onBeforeRequest.addListener(
     (d) => {
       // A page that Chrome loads early in the background is not on screen yet.

@@ -13,37 +13,14 @@ import { Icon } from "./icons";
 
 const DEVICE_KINDS: readonly Kind[] = ["Computer", "Mobile"];
 
+// Only Android and Linux show their own marks. Other systems get a plain outline.
 function OsLogo({ os }: { os: OS }) {
-  if (os === "Windows") {
-    return (
-      <svg className="osSvgLogo" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M2 3.8 11 2.5v8.8H2V3.8zm10.2-1.4L22 1v10.3h-9.8V2.4zM2 12.6h9v8.9L2 20.2v-7.6zm10.2 0H22V23l-9.8-1.4v-9z"
-        />
-      </svg>
-    );
-  }
-  if (os === "Chrome OS") {
-    return (
-      <img
-        src={logos.Chrome}
-        width="16"
-        height="16"
-        alt=""
-        aria-hidden="true"
-      />
-    );
-  }
-  const pathKey =
-    os === "macOS" || os === "iOS"
-      ? "apple"
-      : os === "Android"
-        ? "android"
-        : "linux";
+  if (os === "Windows") return <Icon name="desktop" size={16} />;
+  if (os === "macOS" || os === "Chrome OS") return <KindLogo kind="Computer" />;
+  if (os === "iOS") return <KindLogo kind="Mobile" />;
   return (
     <svg className="osSvgLogo" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="currentColor" d={logos[pathKey]} />
+      <path fill="currentColor" d={logos[os === "Android" ? "android" : "linux"]} />
     </svg>
   );
 }
@@ -296,13 +273,7 @@ export function DeviceControl({
                       setBrowser(item);
                     }}
                   >
-                    <img
-                      src={logos[item]}
-                      width="16"
-                      height="16"
-                      alt=""
-                      aria-hidden="true"
-                    />
+                    <Icon name="browserWindow" size={16} />
                     <span>{item}</span>
                   </button>
                 ))}

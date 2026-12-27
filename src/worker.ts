@@ -1,3 +1,4 @@
+import {protect} from "./identity";
 import { browserName } from "./target";
 import { getHistory, putHistory } from "./history";
 import { securityEvent,editVpnBypass, vpnCommand } from "./vpnBrowser";
@@ -54,6 +55,8 @@ async function addLifetimeBlocks(delta: number) {
 }
 
 async function appendDebugLogs(entries: DebugLogEntry[]) {
+  const declined=entries.filter(e=>e.kind==="cookie").length;
+  if(declined)await local.set({cookieDeclines:(Number((await local.get("cookieDeclines")).cookieDeclines)||0)+declined});
   if (!entries.length) return;
   const data = await local.get("debugLogs");
   const prev = Array.isArray(data.debugLogs)
@@ -137,8 +140,28 @@ function serial<T>(work: () => Promise<T>): Promise<T> {
   queue = p.catch(() => {});
   return p;
 }
-async function publish(s: Settings) {
+/** The settings that every page reads. */
+function pageView(s: Settings) {
   const mine = parseFilters(s.myFilters);
+  return {
+    automatic:s.automatic,websiteRules:s.websiteRules,disabledPresets:s.disabledPresets,relaxed:s.relaxed,adLevel:s.adLevel,
+    on: s.on,
+    trusted: s.trusted,
+    categories: effective(s).categories,
+    reduced: s.reduced,
+    identity: s.identity,
+    cookies:s.lists.includes("cookies"),
+    analysis: effective(s).analysis && effective(s).categories.includes("ads"),
+    analysisLevel:s.analysisLevel,
+    linkCleaner: s.linkCleaner,
+    harmful: s.harmful,
+    blockedSites: s.blockedSites,
+    unblockedSites: s.unblockedSites,
+    myCosmetic: mine.cosmetic,
+    myCosmeticExceptions: mine.cosmeticExceptions,
+  };
+}
+async function publish(s: Settings) {
   const vpn=(await chrome.storage.session.get("vpnView")).vpnView as {active:boolean}|undefined;
  if(!vpn?.active){
  await chrome.action.setBadgeBackgroundColor({color:s.on?"#2455c7":"#515c63"});
@@ -147,22 +170,7 @@ async function publish(s: Settings) {
  }
   await local.set({
     state: s,
-    cosmetic: {
-      automatic:s.automatic,websiteRules:s.websiteRules,disabledPresets:s.disabledPresets,relaxed:s.relaxed,adLevel:s.adLevel,
-      on: s.on,
-      trusted: s.trusted,
-      categories: effective(s).categories,
-      reduced: s.reduced,
-      identity: s.identity,
-      analysis: effective(s).analysis && effective(s).categories.includes("ads"),
-      analysisLevel:s.analysisLevel,
-      linkCleaner: s.linkCleaner,
-      harmful: s.harmful,
-      blockedSites: s.blockedSites,
-      unblockedSites: s.unblockedSites,
-      myCosmetic: mine.cosmetic,
-      myCosmeticExceptions: mine.cosmeticExceptions,
-    },
+    cosmetic: pageView(s),
   });
   await showCounts();
   const until=Object.values(s.relaxed||{});
@@ -428,20 +436,21 @@ async function webControl(m:any){
  }else if(command==="sync")await runCloudSync(false,undefined,true);
  else if(key==="syncPaused"&&["on","off"].includes(value)){
   const h=await getHistory(owner);h.syncPaused=value==="on";await putHistory(h,owner);if(!h.syncPaused)scheduleCloudPush();
- }else if(["ads","trackers","linkCleaner","analysis","identity","harmful","power"].includes(key)&&["on","off"].includes(value)){
-  await handle({kind:["ads","trackers"].includes(key)?"group":key,name:key,value:value==="on"});
+ }else if(["cookies","ads","trackers","linkCleaner","analysis","identity","harmful","power"].includes(key)&&["on","off"].includes(value)){
+  await handle({kind:key==="cookies"?"list":["ads","trackers"].includes(key)?"group":key,name:key,value:value==="on"});
  }else if(command!=="status")throw Error();
  const s=await recover(),vpn=await vpnCommand("status"),sync=await readSyncState();
  const pref=await local.get(["vpnRouteOwner","vpnRoute"]);
  if(sync.sessionId!==cur.sessionId)throw Error();
- return {version:chrome.runtime.getManifest().version,blocked:Number((await local.get("lifetimeBlocks")).lifetimeBlocks)||0,
+ return {version:chrome.runtime.getManifest().version,cookieDeclines:Number((await local.get("cookieDeclines")).cookieDeclines)||0,blocked:Number((await local.get("lifetimeBlocks")).lifetimeBlocks)||0,
  active:vpn.active,route:pref.vpnRouteOwner===owner?pref.vpnRoute:undefined,vpn:vpn.state,server:vpn.node,lastSync:sync.lastSync,syncFailed:sync.status==="error",syncPaused:!!(await getHistory(owner)).syncPaused,
- controls:{power:s.on,ads:s.categories.includes("ads"),trackers:s.categories.includes("trackers"),linkCleaner:s.linkCleaner,analysis:s.analysis,identity:s.identity,harmful:s.harmful}};
+ controls:{power:s.on,cookies:s.lists.includes("cookies"),ads:s.categories.includes("ads"),trackers:s.categories.includes("trackers"),linkCleaner:s.linkCleaner,analysis:s.analysis,identity:s.identity,harmful:s.harmful}};
 }
 
 watchDevices(serial);
 let linkQueue=Promise.resolve();
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
+  if(m?.kind==="identity-document"&&sender.id===chrome.runtime.id){void protect(sender).then(()=>respond(true),()=>respond(false));return true}
   if(m?.kind==="device-login"){
     if(sender.id!==chrome.runtime.id||sender.url?.split(/[?#]/)[0]!==chrome.runtime.getURL("dashboard.html"))return;
     serial(()=>deviceLogin(m)).then(respond,e=>respond({error:e.message}));return true;
@@ -929,7 +938,8 @@ async function boot() {
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   void addMenus().catch(() => {});
   void serial(async () => {
-    if (reason === "update") await joinProfiles(await recover());
+    // A new version can read a value that the old one never saved.
+    if (reason === "update") await local.set({ cosmetic: pageView(await joinProfiles(await recover())) });
     if (reason === "install") {
       // The browser already tells every website these languages. Use them once here.
       const lists = regionsFor(await chrome.i18n.getAcceptLanguages().catch(() => []));

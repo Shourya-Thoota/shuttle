@@ -1,3 +1,4 @@
+import {IdentityOptions} from "./IdentityOptions";
 import {GlassSettings,useGlass} from "./Glass";
 import {LinkTools} from "./LinkTools";
 import {Notice} from "./Notice";
@@ -656,7 +657,7 @@ function App() {
   const levelText = {
     Low: "Low blocks ad requests only.",
     Medium: "Medium also hides ads in the page and closes pop-ups.",
-    High: "High also removes cookie notices, sign-up boxes and ad-blocker warnings.",
+    High: "High also removes sign-up boxes and ad-blocker warnings.",
   };
   const annoyancesOn = s.lists.filter((x) => !x.startsWith("region-")).length;
   const packagedLists = [...["ads", "trackers", "malvertising"].filter((x) => s.categories.includes(x)), ...s.lists].flatMap(listsOf);
@@ -744,8 +745,8 @@ function App() {
         icon: "cookie",
         name: "Cookie Notices",
         hint: "Hides or declines consent boxes",
-        checked: adBlockOn && !s.adPause && s.lists.includes("cookies"),
-        disabled: busy || !s.on || !adBlockOn || !!s.adPause,
+        checked: s.lists.includes("cookies"),
+        disabled: busy || !s.on,
         onToggle: () => void run("list", !s.lists.includes("cookies"), { name: "cookies" }),
       },
       {
@@ -808,7 +809,7 @@ function App() {
             setPauseOpen(false);note(minutes?"Paused for "+minutes+" minutes.":"Paused indefinitely");
           }
         }}/>}
-        {!s.on&&<div className="pauseBanner"><Remaining end={s.pauseUntil}/> <button onClick={()=>setPauseOpen("all")}>Change duration</button></div>}
+        {!s.on&&<div className="pauseBanner"><Remaining end={s.pauseUntil}/> <button onClick={()=>setPauseOpen("all")}>Edit</button></div>}
 
         <Notice title="VPN status" message={vpnWarning} warning/>
         {simple && (vpnOpen ? (
@@ -898,9 +899,10 @@ function App() {
                       </span>
                       <div className="featureRowText">
                         <span className="featureRowName">{item.name}</span>
-                        {item.id==="adBlock"&&s.adPause?<small><Remaining end={s.adPause}/> <button onClick={()=>setPauseOpen("ads")}>Change duration</button> <button disabled={busy} onClick={()=>void run("adPause",null)}>Resume</button></small>:<small>{item.hint}</small>}
+                        {item.id==="adBlock"&&s.adPause?<small><Remaining end={s.adPause}/> <button onClick={()=>setPauseOpen("ads")}>Edit</button> <button disabled={busy} onClick={()=>void run("adPause",null)}>Resume</button></small>:<small>{item.hint}</small>}
                       </div>
-                      <button type="button" className="expandBtn" aria-label={item.name+" settings"} onClick={()=>dashboard(item.id==="harmful"?"Harmful Sites":item.id==="cookies"?"Filter Lists":"Protection",item.id==="cookies"?"Cookie notices":item.name)}><Icon name="settings" size={15}/></button>
+                      {(item.id==="identity" || item.id==="harmful") &&
+                        <button type="button" className="expandBtn" title={item.name+" settings"} aria-label={item.name+" settings"} onClick={()=>dashboard(item.id==="harmful"?"Harmful Sites":"Protection",item.name)}><Icon name="settings" size={15}/></button>}
                       <Switch
                         label={item.name}
                         on={item.checked}
@@ -1199,11 +1201,27 @@ function App() {
               </button>
             </div>
 
+            <div className="quickNavGrid">
+              {SYNC_ENABLED && <button type="button" className="quickNavCard" onClick={() => nav("VPN & Devices")}>
+                <div>
+                  <b>VPN &amp; Devices</b>
+                  <small>Connect, check data or manage devices</small>
+                </div>
+                <Icon name="chevronRight" size={16} />
+              </button>}
+              <button type="button" className="quickNavCard" onClick={() => nav("Site Rules")}>
+                <div>
+                  <b>Site rules</b>
+                  <small>Change protection for one website</small>
+                </div>
+                <Icon name="chevronRight" size={16} />
+              </button>
+            </div>
             <section className="settingsCard">
               <h2>Quick controls</h2>
               <Setting name="Ad Block" about={levelText[s.adLevel]}>{adModes}</Setting>
               <Setting name="Cookie Notices" about="Hides consent boxes, or answers them with the least tracking.">
-                <Switch label="Cookie Notices" on={s.lists.includes("cookies")} disabled={busy || !s.on || !adBlockOn} click={() => void run("list", !s.lists.includes("cookies"), { name: "cookies" })} />
+                <Switch label="Cookie Notices" on={s.lists.includes("cookies")} disabled={busy || !s.on} click={() => void run("list", !s.lists.includes("cookies"), { name: "cookies" })} />
               </Setting>
               <Setting name="Harmful Site Blocker" about="Warns you before scam and lookalike pages.">
                 <Switch label="Harmful Site Blocker" on={s.harmful} disabled={busy || !s.on} click={() => void run("harmful", !s.harmful)} />
@@ -1213,22 +1231,6 @@ function App() {
             {!simple && <>
             <ActivityPanel key={syncState.account?.account_id||"guest"} owner={syncState.account?.account_id}/>
 
-            <div className="quickNavGrid">
-              {SYNC_ENABLED && <button type="button" className="quickNavCard" onClick={() => nav("VPN & Devices")}>
-                <div>
-                  <b>Shuttle VPN &amp; Devices</b>
-                  <small>VPN locations, devices, and monthly allowance</small>
-                </div>
-                <Icon name="chevronRight" size={16} />
-              </button>}
-              <button type="button" className="quickNavCard" onClick={() => nav("Site Rules")}>
-                <div>
-                  <b>Fix or tune a website</b>
-                  <small>Allow ads, turn protection off or block more on one site</small>
-                </div>
-                <Icon name="chevronRight" size={16} />
-              </button>
-            </div>
             </>}
           </div>
         )}
@@ -1259,9 +1261,10 @@ function App() {
               <Setting name="Tracker Block" about="Stops analytics scripts, hidden pixels and link pings">
                 <Switch label="Tracker Block" on={trackerOn} disabled={busy || !s.on} click={() => void run("group", !trackerOn, { name: "trackers" })} />
               </Setting>
-              <Setting name="Identity Protection" about="Removes cookies and referrers from requests to other sites, and declines optional cookies. Some embedded sign-ins need it off.">
+              <Setting name="Identity Protection" about="Limits fingerprinting and strips third-party cookies and referrers.">
                 <Switch label="Identity Protection" on={s.identity} disabled={busy || !s.on} click={() => void run("identity", !s.identity)} />
               </Setting>
+              <IdentityOptions exceptions={()=>nav("Site Rules")} />
               {!simple && <Setting name="Do-not-sell signal" about="Tells every site not to sell or share your data, and turns off ad topics in the browser">
                 <Switch label="Do-not-sell signal" on={s.signals} disabled={busy || !s.on} click={() => void run("signals", !s.signals)} />
               </Setting>}

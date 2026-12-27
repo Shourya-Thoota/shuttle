@@ -480,3 +480,37 @@ body .setupCard { place-self: center; width: min(680px, 100%); padding: 30px 38p
 .setupBody .accountCard .vibhavSignInBtn { background: light-dark(#fff, #f4f8ff); color: #0b1a30; padding: 14px 26px; font-size: 15px; }
 .setupBody .deviceLogin { border: 0; margin: 0; padding: 0; }
 .dashHeader .statusChip { background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim-line), inset 0 1px 0 var(--rim-top); }
+/* Keep the last row and navigation inside Chrome's 600px popup. */
+.popupShell:not(.simple) .popupHeader{padding:8px 14px 6px}
+.popupShell:not(.simple) .popupBottomNav{margin:7px 10px;padding:4px}
+.popupShell:not(.simple) .featureList{
+  gap:0;border:1px solid var(--border);border-radius:16px;
+  background:var(--surface-subtle);padding:1px 9px
+}
+.popupShell .featureList .featureRow{
+  background:none;box-shadow:none;border:0;border-radius:0;backdrop-filter:none
+}
+.popupShell .featureList .featureRow+.featureRow{border-top:1px solid var(--border)}
+.popupShell .featureRowMain{
+  display:grid;grid-template-columns:28px minmax(0,1fr) 28px 40px;
+  gap:8px;align-items:center;padding:5px 0;min-height:40px
+}
+.popupShell .featureRowText{min-width:0}
+.popupShell .featureRowText small{line-height:1.25;color:var(--ink-muted)}
+.popupShell .featureRowMain .expandBtn{width:28px;height:28px;display:grid;place-items:center}
+.popupShell .featureRow .adModes{margin:0 0 5px}
+.popupShell .featureRow .switch{margin:0;justify-self:end}
+.popupShell .featureRowText small button{min-height:20px}
+.popupShell .featureRowText:has(button) small{display:flex;align-items:center;gap:4px}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){
+ .popupShell .featureList{background:var(--surface);border-color:currentColor}
+ .popupShell .featureRowText small{color:var(--ink)}
+}
+.popupShell .featureRowMain>.switch{grid-column:4}
+.popupShell .vpnCompactBar .expandBtn,.popupShell .vpnPanel .expandBtn{display:grid;place-items:center;width:30px;height:30px;flex:none}
+.identityChoices{margin:12px 0 20px;border:none;padding:0;min-width:0}
+.identityChoices legend{font-weight:650;padding:0}
+.identityChoices label{display:flex;gap:10px;padding:9px 0;align-items:baseline;cursor:pointer}
+.identityChoices small{display:block;font-size:13px;line-height:1.45;color:var(--ink-muted);margin-top:3px}
+.identityChoices div{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+@media(prefers-contrast:more){.identityChoices small{color:inherit}}

@@ -1,12 +1,14 @@
-## 🚀 Shuttle 2.7.2
+## 🚀 Shuttle 2.7.3
 
-### ✨ Cleaner messages
-- 🫧 **Glass buttons.** Reload tab is now a rounded glass button, and the close button is a glass circle.
-- 🧼 The green countdown line around messages is gone. They still close by themselves, and wait while your mouse is on them.
-- 🛡️ Ad blocking, the VPN and your settings stay the same.
+### ✨ What's new
+- 🎭 **Identity Protection levels.** Choose Standard, Advanced or Maximum to give sites less to recognize your browser by. It can't stop every kind of tracking.
+- 🍪 **Cookie Notices on its own.** It now works even when Ad Block is off.
+- 📍 **Geo Spoof is stricter.** While it's on, sites get no location until your VPN location is verified. That includes sites on your bypass list.
+- 📶 VPN speed readings are steadier.
+- 🧼 **A tidier popup.** The switches sit in one list, and Device Control uses plain outline icons.
 
 ### ⬇️ Install in Chrome
-1. Download `shuttle-2.7.2.zip` below and extract it.
+1. Download `shuttle-2.7.3.zip` below and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder.
 

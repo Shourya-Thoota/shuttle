@@ -169,16 +169,18 @@ async function load() {
   const data = await chrome.storage.local.get(["cosmetic", ...siteStorageKeys(host)]);
   const view = data.cosmetic as View | undefined;
   const { on, level, enabled, extra } = siteLevel(view, top);
-  const hiding = on && level !== "Low";
-  const site = siteFilters(data, host, extra, location.pathname);
+  const ads = on && level !== "Low";
+  const cookies=enabled&&!!view?.cookies;
+  const hiding=ads||cookies;
+  const site = siteFilters(data, host, extra, location.pathname,cookies,ads);
   const own = ownSelectors(view, host, top, site);
-  const key = JSON.stringify([enabled, hiding, extra, more.length, own.known, own.mine, own.mineSteps]);
+  const key = JSON.stringify([enabled, ads,cookies, extra, more.length, own.known, own.mine, own.mineSteps]);
   if (key === applied) return;
   applied = key;
   stop();
   if (!enabled || (!hiding && !own.mine.length && !own.mineSteps.length)) return;
   sheet = new CSSStyleSheet();
-  const generics = [__GENERIC__, ...(data[anyKey] ? [data[anyKey] as Generic] : []), ...(extra ? more : [])];
+  const generics = [...(cookies?(data.cookieGeneric as Generic[]||[]):[]),...(ads?[__GENERIC__, ...(data[anyKey] ? [data[anyKey] as Generic] : []), ...(extra ? more : [])]:[])];
   const allowed = (list: string[]) => list.filter((x) => x && !site.except.has(x) && !own.mineOff.has(x));
   const listedHere = hiding ? [...site.hide, ...(site.generic ? generics.flatMap((x) => x.loose.split("\n")) : [])] : [];
   start([

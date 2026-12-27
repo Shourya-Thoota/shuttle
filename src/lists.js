@@ -84,7 +84,7 @@ export const extras = [
 export const listOrigin = "https://raw.githubusercontent.com/easylist/easylist/";
 export const extraIds = extras.map((x) => x.id);
 /** The High level adds these two. */
-export const highLists = ["cookies", "overlays"];
+export const highLists = ["overlays"];
 /** Regional lists for the languages that the browser asks websites for. */
 export const regionsFor = (languages) => {
   const codes = new Set(languages.map((x) => String(x).toLowerCase().split("-")[0]));

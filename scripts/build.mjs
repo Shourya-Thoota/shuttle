@@ -103,6 +103,10 @@ resourcesOf.push({ id: "harmful", enabled: true, path: "rules/harmful.json" });
 for (const { id } of extra) {
   const rules = mergeRules(built.rules[id]);
   if (!rules.length) continue;
+  if(id==="cookies"){
+    const hosts=rules.flatMap(r=>r.action.type==="block"&&!r.condition.regexFilter&&!r.condition.urlFilter&&!r.condition.initiatorDomains?r.condition.requestDomains||[]:[]);
+    files.set("notice-domains.json",JSON.stringify([...new Set(hosts)].sort()));
+  }
   files.set("list-" + id + ".json", JSON.stringify(rules));
   resourcesOf.push({ id: "list-" + id, enabled: false, path: "rules/list-" + id + ".json" });
 }
@@ -117,11 +121,12 @@ for (const { id, text } of lists) {
   index.sources[id] = source || (Array.isArray(parts) ? parts : Object.keys(parts));
 }
 files.set("fixed.bin", Buffer.from(marks(fixed.flatMap((e) => e.domains || (e.host ? [e.host] : []))).buffer));
+// Sites that serve only ads. src/popups.ts closes a new tab that opens one.
 files.set("ad-hosts.bin", Buffer.from(marks(built.adHosts).buffer));
 files.set("firm.json", JSON.stringify(firm));
 const pageScripts = [];
 for (const { id, popups, scripts, pages } of all) {
-  files.set("pages-" + id + ".json", JSON.stringify({ sites: pages.sites, wide: pages.wide }));
+  files.set("pages-" + id + ".json", JSON.stringify({ sites: pages.sites, wide: pages.wide, ...(id === "cookies" && { generic: pages.generic }) }));
   if (scripts.unknown.length) console.warn("Page scripts without a match in " + id + ":", scripts.unknown.slice(0, 5));
   if (scripts.files.length) index.scripts[id] = scripts.files.map(({ name, world }) => ({ name, world }));
   pageScripts.push(...scripts.files);

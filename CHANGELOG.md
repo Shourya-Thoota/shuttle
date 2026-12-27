@@ -1,5 +1,13 @@
 # Shuttle releases
 
+## 2.7.3 · December 26, 2026
+
+- Geo Spoof handles Chrome permission prompts, watches, cache expiry and server changes. When enabled it withholds location until a verified VPN location is available, including on bypassed sites. Turn it off to restore normal location access.
+- VPN speed readings use gateway traffic samples and are less sensitive to clock differences and slow requests.
+- Identity Protection offers Standard, Advanced and Maximum profiles. Open Protection for site exceptions, session reset and optional Intl time formatting.
+- Cookie Notices works independently of Ad Block. The popup has fewer shortcuts and the dashboard puts VPN and site rules up front.
+- Device Control shows plain outline icons for systems and browsers. Android and Linux keep their marks.
+
 ## 2.7.2 · December 26, 2026
 
 - Give the buttons in Shuttle's messages the glass look: a rounded Reload tab button and a round close button.

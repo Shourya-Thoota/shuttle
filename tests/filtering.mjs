@@ -409,6 +409,17 @@ try {
     // Chrome names the active tab as the opener, so this one must be gone before the next step.
     await until(() => tabs().some((u) => /shop\.test/.test(u)), "the normal tab on top");
     for (const p of ctx.pages()) if (/shop\.test/.test(p.url())) await p.close();
+    // Most ad sites are in the table of ad hosts only, and not in the pop-up filters.
+    const { core } = JSON.parse(fs.readFileSync(path.join(ext, "rules/index.json"), "utf8")).popups;
+    const named = JSON.stringify(core);
+    const adHost = JSON.parse(fs.readFileSync(path.join(ext, "rules/ads.json"), "utf8"))
+      .filter((r) => r.action.type === "block" && Object.keys(r.condition).join() === "requestDomains")
+      .flatMap((r) => r.condition.requestDomains).find((x) => /^[a-z]{12,}\.(?:com|site|online)$/.test(x) && !named.includes(x));
+    await page.evaluate((href) => { document.querySelector("#ok").onclick = () => window.open(href); }, at(adHost));
+    const listedOpened = ctx.waitForEvent("page");
+    await page.click("#ok");
+    const listed = await listedOpened;
+    await until(() => listed.isClosed(), "a tab with a listed ad site to close: " + adHost);
     // A $third-party pop-up filter counts public suffixes: news.co.uk and ads.co.uk differ.
     await send({ kind: "myFilters", value: "||ads.co.uk^$popup,third-party" });
     await open("news.co.uk", "/opener");
