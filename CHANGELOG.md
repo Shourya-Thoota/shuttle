@@ -1,5 +1,10 @@
 # Shuttle releases
 
+## 2.7.4 · December 26, 2026
+
+- Helpers for big websites, in Dashboard → Protection, shows one plain outline icon next to each site's name. The helpers work the same.
+- The pictures of Shuttle show only Shuttle and demo pages that we made ourselves.
+
 ## 2.7.3 · December 26, 2026
 
 - Geo Spoof handles Chrome permission prompts, watches, cache expiry and server changes. When enabled it withholds location until a verified VPN location is available, including on bypassed sites. Turn it off to restore normal location access.

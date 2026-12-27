@@ -1,14 +1,12 @@
-## 🚀 Shuttle 2.7.3
+## 🚀 Shuttle 2.7.4
 
-### ✨ What's new
-- 🎭 **Identity Protection levels.** Choose Standard, Advanced or Maximum to give sites less to recognize your browser by. It can't stop every kind of tracking.
-- 🍪 **Cookie Notices on its own.** It now works even when Ad Block is off.
-- 📍 **Geo Spoof is stricter.** While it's on, sites get no location until your VPN location is verified. That includes sites on your bypass list.
-- 📶 VPN speed readings are steadier.
-- 🧼 **A tidier popup.** The switches sit in one list, and Device Control uses plain outline icons.
+### ✨ Plainer icons
+- 🔲 **Helpers for big websites.** In Dashboard → Protection, they now share one plain outline icon next to each site's name. The helpers work the same.
+- 🖼️ The pictures of Shuttle show only Shuttle and demo pages that we made ourselves.
+- 🛡️ Ad blocking, the VPN and your settings stay the same.
 
 ### ⬇️ Install in Chrome
-1. Download `shuttle-2.7.3.zip` below and extract it.
+1. Download `shuttle-2.7.4.zip` below and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder.
 

@@ -53,8 +53,6 @@ Device Control uses Android and Linux paths from Simple Icons (https://simpleico
 
 The separate Azure deployment archive includes an unmodified snapshot of HaGeZi's Threat Intelligence Feeds (mini, domain names) and its upstream license. The gateway treats the file as runtime data. See https://github.com/hagezi/dns-blocklists and the feed header for version, provenance and license. The optional Linux binary archive includes the Node.js runtime license and bundled third-party notices.
 
-Brand glyphs in siteIcons.json are from Simple Icons 13 (CC0, https://simpleicons.org). Trademarks belong to their owners.
-
 ## VPN map
 
 Self-hosted boundaries simplified from Natural Earth (world-atlas) and US Census Bureau (us-atlas). Public domain data. Country codes from ISO 3166.

@@ -25,7 +25,7 @@ You open a page to read one thing. You get three banners, a cookie box, a newsle
 
 Shuttle takes all that away. Install it and you're done.
 
-<img src=".github/images/before-after.jpg" width="100%" alt="The same page without Shuttle, full of ads, and with Shuttle, without them">
+<img src=".github/images/before-after.jpg" width="100%" alt="A demo page without Shuttle, full of ads, and with Shuttle, without them">
 
 ## ✨ What it does
 

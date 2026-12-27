@@ -5,7 +5,6 @@ import { Icon } from "./icons";
 import { plainRule, ruleFor, switchText } from "./SitePanel";
 import { covers, hostFromEntry, siteSwitches, type Settings, type WebRule } from "./state";
 import { presetFor, sites } from "./presets";
-import logos from "./siteIcons.json";
 import type { SyncState } from "./sync";
 import { Setting, Switch, type Run } from "./ui";
 import { vpnApiRequest } from "./vpnClient";
@@ -193,7 +192,7 @@ export function SiteHelpers({ s, busy, run }: { s: Settings; busy: boolean; run:
       <summary>Helpers for big websites</summary>
       {sites.map(([id, , name, about]) => (
         <div className="row" key={id}>
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill={id === "x" ? "currentColor" : "#" + logos[id].hex} d={logos[id].path} /></svg>
+          <Icon name="browserWindow" size={20} />
           <span><b>{name}</b><small>{about}</small></span>
           <Switch label={name} on={!s.disabledPresets.includes(id)} disabled={busy} click={() => void run("preset", s.disabledPresets.includes(id), { name: id })} />
         </div>
