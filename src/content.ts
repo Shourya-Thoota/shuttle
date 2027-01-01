@@ -16,6 +16,13 @@ let stopPlayer: (() => void) | undefined;
 let harmfulCheckedDom = false;
 let harmfulBlocked = false;
 
+// The page that ends a sign-in takes the theme chosen in Shuttle.
+if (window === window.top && location.pathname === "/api/auth/callback" && /^shuttle\.vibhav(?:gpt\.com|\.app)$/.test(location.hostname))
+  void chrome.storage.local.get("state").then(({ state }) => {
+    const theme = (state as { theme?: string } | undefined)?.theme;
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  });
+
 // Batch debug log events so rapid DOM changes don't spam the service worker.
 const logQueue: (DebugEvent & { host: string; time: string })[] = [];
 let logTimer = 0;
@@ -206,7 +213,7 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
 if(window===window.top)window.addEventListener("online",()=>{if(chrome.runtime?.id)void chrome.runtime.sendMessage({kind:"online"}).catch(()=>{})});
 
 // Only the top-level account page can relay single-use server-authorized commands.
-if(window===window.top&&location.origin==="https://shuttle.vibhavgpt.com"&&/^\/dashboard(?:\.html)?$/.test(location.pathname)){
+if(window===window.top&&/^https:\/\/shuttle\.vibhav(?:gpt\.com|\.app)$/.test(location.origin)&&/^\/dashboard(?:\.html)?$/.test(location.pathname)){
  window.addEventListener("message",async e=>{
   if(e.source!==window||e.origin!==location.origin||e.data?.type!=="shuttle-control"||typeof e.data.id!=="string")return;
   const {id,command,ticket}=e.data;

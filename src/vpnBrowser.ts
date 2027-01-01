@@ -1,6 +1,6 @@
 import { onProxyError, settings, tunnelRefused, webRtcPolicy } from "./proxy";
 import { hostname } from "./state";
-import { DEFAULT_SYNC_SERVER, readSyncState } from "./sync";
+import { DEFAULT_SYNC_SERVER, SYNC_HOSTS, readSyncState } from "./sync";
 import {recommended,type LocationId as NodeId} from "./vpnClient";
 const nodeId=(id:string)=>/^[a-z]{2}[0-9]{1,5}$/.test(id);
 const gatewayHost = (node: NodeId) => {
@@ -89,7 +89,7 @@ function directHost(input: string) {
     [
       "api.ipify.org","checkip.amazonaws.com",
 
-      new URL(DEFAULT_SYNC_SERVER).hostname,
+      ...SYNC_HOSTS,
       "www.amtso.org",
       "amtso.org",
     ].includes(name) ||
@@ -105,7 +105,7 @@ async function listFor(account: string) {
 }
 async function applyProxy(list: string[], node: NodeId) {
   const host = gatewayHost(node);
-  const bypassList = [new URL(DEFAULT_SYNC_SERVER).hostname, ...list];
+  const bypassList = [...SYNC_HOSTS, ...list];
   await settings.set({
     scope: "regular",
     value: {
@@ -388,7 +388,7 @@ async function disconnect(reason = "", remote = true, allowHold = true) {
             port: 443,
           },
           bypassList: [
-            new URL(DEFAULT_SYNC_SERVER).hostname,
+            ...SYNC_HOSTS,
             ...(c
               ? await listFor(c.account)
               : await listFor((vpnHandle as Credential)?.account || "")),

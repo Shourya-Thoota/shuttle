@@ -26,7 +26,7 @@
     const host = location.hostname.toLowerCase().replace(/\.$/, "");
     let state = "off";
     if (enabled)
-      state = !g?.direct?.includes(host) && host !== "shuttle.vibhavgpt.com" && vpnIntent && g?.node && Date.now() < g.until ? g.node : "hold";
+      state = !g?.direct?.includes(host) && !["shuttle.vibhav.app","shuttle.vibhavgpt.com"].includes(host) && vpnIntent && g?.node && Date.now() < g.until ? g.node : "hold";
     window.dispatchEvent(
       new CustomEvent(channel, {
         detail: JSON.stringify({state,until:g?.until,...(state===g?.node?{lat:g.lat,lon:g.lon}:{})}),

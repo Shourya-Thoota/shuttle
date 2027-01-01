@@ -15,7 +15,7 @@ const heading: Record<Step, [string, string]> = {
   layout: ["How much do you want to see?", "Both layouts block the same things. Switch whenever you like."],
   strength: ["How much should Shuttle remove?", "Stronger choices clear more of the page. A site that breaks can be paused with one click."],
   vpn: ["Do you want the VPN?", "It hides your address from websites. Ad blocking never needs it."],
-  account: ["Sign in with VibhavGPT", "Only the VPN and settings sync use an account."],
+  account: ["Sign in with Vibhav", "Only the VPN and settings sync use an account."],
   done: ["You’re ready", "Three things worth knowing."],
 };
 

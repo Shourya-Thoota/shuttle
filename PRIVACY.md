@@ -6,7 +6,7 @@ Schedules, site profiles and bypass rules stay on this browser. The session even
 
 Last updated: 25 December 2026
 
-Shuttle is a local-first browser extension. It blocks ads, trackers and harmful pages on your device. It has no account requirement, no analytics and no advertising. It offers an optional VibhavGPT account for settings sync and the VPN. Firefox asks for your consent before the first sign-in, and you can take it back in the add-on settings.
+Shuttle is a local-first browser extension. It blocks ads, trackers and harmful pages on your device. It has no account requirement, no analytics and no advertising. It offers an optional Vibhav account for settings sync and the VPN. Firefox asks for your consent before the first sign-in, and you can take it back in the add-on settings.
 
 ## What Shuttle stores
 
@@ -93,12 +93,12 @@ Shuttle is a general-purpose browser tool. It does not collect personal informat
 
 ## Changes
 
-This policy changes with the extension. The repository history shows each change. See https://shuttle.vibhavgpt.com/policies.html#privacy for the website policy.
+This policy changes with the extension. The repository history shows each change. See https://shuttle.vibhav.app/policies.html#privacy for the website policy.
 
 ## Contact
 
-Contact support@vibhavgpt.com for help.
+Contact support@vibhav.app for help.
 
-The optional VPN routes supported browser traffic through an available gateway in the United States or Canada. Geo Spoof is optional. On supported secure pages already granted location permission, it supplies approximate city coordinates during verified sessions. While Geo Spoof is on, bypassed sites and pages without a verified VPN location get no location. The feature does not change system GPS. Permission prompts require manual approval in site settings. The location selection, bypass rules and option are stored locally. The gateway authenticates the browser, resolves destinations, applies threat rules and records device/account byte totals. It does not decrypt HTTPS or store a browsing-history log. The latest denied destination may be held as a session-specific hash for 20 seconds. Security events expire after 30 days. When signed in, the VPN view uses api.ipify.org to display your disconnected IP. Exit checks use api.ipify.org or checkip.amazonaws.com. Gateways periodically report per-session byte samples to display speeds. Account traffic, browser-local addresses and other applications can use different routes. [Policies and data deletion](https://shuttle.vibhavgpt.com/policies.html).
+The optional VPN routes supported browser traffic through an available gateway in the United States or Canada. Geo Spoof is optional. On supported secure pages already granted location permission, it supplies approximate city coordinates during verified sessions. While Geo Spoof is on, bypassed sites and pages without a verified VPN location get no location. The feature does not change system GPS. Permission prompts require manual approval in site settings. The location selection, bypass rules and option are stored locally. The gateway authenticates the browser, resolves destinations, applies threat rules and records device/account byte totals. It does not decrypt HTTPS or store a browsing-history log. The latest denied destination may be held as a session-specific hash for 20 seconds. Security events expire after 30 days. When signed in, the VPN view uses api.ipify.org to display your disconnected IP. Exit checks use api.ipify.org or checkip.amazonaws.com. Gateways periodically report per-session byte samples to display speeds. Account traffic, browser-local addresses and other applications can use different routes. [Policies and data deletion](https://shuttle.vibhav.app/policies.html).
 
-An incorrect-block report includes only the domain, reason and note the user explicitly submits, account ID and review state. Reports and account security events are purged after 30 days on gateway heartbeat. The separate VM egress meter stores interface counters, month and boot ID. See [the VPN policies](https://shuttle.vibhavgpt.com/policies.html#vpn-review).
+An incorrect-block report includes only the domain, reason and note the user explicitly submits, account ID and review state. Reports and account security events are purged after 30 days on gateway heartbeat. The separate VM egress meter stores interface counters, month and boot ID. See [the VPN policies](https://shuttle.vibhav.app/policies.html#vpn-review).

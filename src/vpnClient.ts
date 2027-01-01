@@ -188,7 +188,7 @@ export async function vpnApiRequest<T>(
   },
 ): Promise<T> {
   if (!options.sessionId) {
-    throw new VpnApiError("Sign in with VibhavGPT to use Shuttle VPN.", 401);
+    throw new VpnApiError("Sign in with Vibhav to use Shuttle VPN.", 401);
   }
   const base = assertTrustedVpnServer(
     options.serverUrl,

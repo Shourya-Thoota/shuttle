@@ -168,7 +168,7 @@ function SiteEditor({ s, busy, run, sync, host, say }: { s: Settings; busy: bool
               </select>
               <button type="button" className="btnSecondary" onClick={report}>Send report</button>
             </>
-          ) : <a href={"mailto:support@vibhavgpt.com?subject=" + encodeURIComponent("Shuttle on " + host)}>Email support</a>}
+          ) : <a href={"mailto:support@vibhav.app?subject=" + encodeURIComponent("Shuttle on " + host)}>Email support</a>}
         </Setting>
         {(s.websiteRules[host] || s.trusted.includes(host) || relaxed) && (
           <Setting name="Back to normal" about="Removes every rule for this site. What you hid stays hidden.">

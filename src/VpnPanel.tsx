@@ -29,8 +29,8 @@ import {
   type VpnStatus,
 } from "./vpnClient";
 
-const DOCS_URL = "https://shuttle.vibhavgpt.com/policies.html";
-const SUPPORT_EMAIL = "support@vibhavgpt.com";
+const DOCS_URL = "https://shuttle.vibhav.app/policies.html";
+const SUPPORT_EMAIL = "support@vibhav.app";
 
 const REPORT_REASON_LABELS: Record<VpnReportReason, string> = {
   threat: "Threat list block (false positive)",
@@ -45,7 +45,7 @@ const SECURITY_ALERT_LABELS: Record<string, string> = {
   "replacement-rate": "30-day device replacement limit reached",
   "session-rate": "High connection attempt rate",
   "identity-mismatch": "Installation identity mismatch",
-  "verification-required": "Fresh VibhavGPT sign-in required",
+  "verification-required": "Fresh Vibhav sign-in required",
 };
 
 import {readSyncState} from "./sync";
@@ -350,6 +350,7 @@ export function VpnPanel({
     city = status?.locations?.find(n=>n.id===selected)?.city||(selected==="smart"?"Auto":"Choose location");
   const [identity, setIdentity] = useState<VpnDeviceIdentity | null>(null);
   const [loading, setLoading] = useState(false);
+  const primaryPending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const verifyDialog = useRef<HTMLDialogElement>(null);
@@ -366,7 +367,7 @@ export function VpnPanel({
         verify: true,
       });
       if (!result?.sync)
-        throw Error(result?.error || "Could not open VibhavGPT.");
+        throw Error(result?.error || "Could not open Vibhav.");
     } catch (e) {
       setErr((e as Error).message);
     }
@@ -494,7 +495,7 @@ export function VpnPanel({
           setSessionExpired(true);
           setStatus(null);
           setErr(
-            "Your VibhavGPT session expired. Sign in again to use Shuttle VPN.",
+            "Your Vibhav session expired. Sign in again to use Shuttle VPN.",
           );
         } else {
           setErr((e as Error).message || "Could not load VPN status.");
@@ -559,7 +560,7 @@ export function VpnPanel({
       if (e instanceof VpnApiError && e.status === 401) {
         setSessionExpired(true);
         setStatus(null);
-        setErr("Your VibhavGPT session expired. Sign in again to continue.");
+        setErr("Your Vibhav session expired. Sign in again to continue.");
       } else {
         setErr((e as Error).message || "Action failed.");
       }
@@ -631,7 +632,7 @@ export function VpnPanel({
             onClick={openAccount}
           >
             <VibhavLogo size={17} />
-            <span>Sign in with VibhavGPT</span>
+            <span>Sign in with Vibhav</span>
           </button>
           {popupMode && onDismiss && (
             <button type="button" className="vpnGhostBtn" onClick={onDismiss}>
@@ -707,8 +708,10 @@ export function VpnPanel({
       );
   }
 
-  const handlePrimaryToggle = () =>
-    runAction(async () => {
+  const handlePrimaryToggle = () => {
+    if (busy || moving || primaryPending.current) return;
+    primaryPending.current = true;
+    return runAction(async () => {
       if (presentation.canDisconnect) {
         await disconnectLocal();
         setNote(`Disconnected from ${city}.`);
@@ -728,7 +731,8 @@ export function VpnPanel({
           setNote("Connected · Exit IP verified");
         }
       }
-    });
+    }).finally(()=>{ primaryPending.current=false; });
+  };
 
   const handleAcceptAgreements = () =>
     runAction(async () => {
@@ -957,7 +961,7 @@ export function VpnPanel({
           <h2>Verification required</h2>
           <p>
             Sign in again with{" "}
-            {sync.account?.info?.email || "the same VibhavGPT account"} to
+            {sync.account?.info?.email || "the same Vibhav account"} to
             resume VPN access.
           </p>
           {(err || sync.error) && <p role="alert">{err || sync.error}</p>}
@@ -970,7 +974,7 @@ export function VpnPanel({
             <VibhavLogo size={19} />
             {sync.status === "signing-in"
               ? "Waiting for sign-in…"
-              : "Sign in with VibhavGPT"}
+              : "Sign in with Vibhav"}
           </button>
           <button
             type="button"
@@ -1023,14 +1027,14 @@ export function VpnPanel({
 
       {/* Primary Action — Disconnect ALWAYS works when active, even if server status is unavailable */}
       <div className="vpnActions">
-        {moving?<button className="vpnPrimaryBtn disconnect" onClick={()=>void chrome.runtime.sendMessage({kind:"vpn-command",action:"cancel"}).then(res=>{if(res.state)setLocal(res)})}>Cancel</button>:presentation.canDisconnect ? (
+        {moving?<button className="vpnPrimaryBtn disconnect" onClick={()=>void chrome.runtime.sendMessage({kind:"vpn-command",action:"cancel"}).then(res=>{if(res.state)setLocal(res)})}>{popupMode?"Cancel":"Connecting… · Cancel"}</button>:presentation.canDisconnect ? (
           <button
             type="button"
             className="vpnPrimaryBtn disconnect"
             disabled={busy}
             onClick={handlePrimaryToggle}
           >
-            {busy ? "Working…" : "Disconnect"}
+            {busy && primaryPending.current ? "Disconnecting…" : "Disconnect"}
           </button>
         ) : canConnect ? (
           <button
@@ -1039,7 +1043,7 @@ export function VpnPanel({
             disabled={busy}
             onClick={handlePrimaryToggle}
           >
-            {busy ? "Connecting…" : until?"Resume":local.detail?.startsWith("Connection failed")?"Retry":popupMode?"Quick Connect":"Connect"}
+            {busy && primaryPending.current ? "Connecting…" : until?"Resume":local.detail?.startsWith("Connection failed")?"Retry":popupMode?"Quick Connect":"Connect"}
           </button>
         ) : popupMode || verificationRequired ? (
           <button
@@ -1207,10 +1211,7 @@ export function VpnPanel({
             !enrollmentClosed && (
               <div className="vpnSubCard">
                 <h4>Register this browser</h4>
-                <p>
-                  Each browser profile uses one slot. To recover a slot after reinstalling, replace your old browser below. Its session ends immediately and your account keeps its usage.
-                </p>
-                {devices.map(d=><button type="button" className="vpnMiniBtn" key={d.id} disabled={busy} onClick={()=>{if(confirm("Replace "+d.label+"? Its VPN will disconnect immediately. This counts toward your 30-day replacement limit."))void handleRegister(d.id)}}>Replace {d.label} · {d.platform}</button>)}
+                <p>Each browser profile uses one slot.</p>
                 <div className="vpnInlineForm">
                   <input
                     value={label}
@@ -1228,6 +1229,15 @@ export function VpnPanel({
                     Register browser
                   </button>
                 </div>
+                {devices.length>0 && (
+                  <div className="vpnReplace">
+                    <p>Reinstalled Shuttle? Replace your old entry instead. Its VPN ends at once, and you can do this 3 times in 30 days.</p>
+                    {devices.map(d=><div className="vpnReplaceRow" key={d.id}>
+                      <span><strong>{d.label}</strong><small>{d.platform}</small></span>
+                      <button type="button" className="vpnMiniBtn" aria-label={"Replace "+d.label} disabled={busy} onClick={()=>{if(confirm("Replace "+d.label+"? Its VPN will disconnect immediately. This counts toward your 30-day replacement limit."))void handleRegister(d.id)}}>Replace</button>
+                    </div>)}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1644,7 +1654,7 @@ function FlightSettings({
       )}
       <p>
         <a
-          href="https://shuttle.vibhavgpt.com/dashboard#billing"
+          href="https://shuttle.vibhav.app/dashboard#billing"
           target="_blank"
           rel="noreferrer"
         >

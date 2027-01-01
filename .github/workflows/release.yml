@@ -40,7 +40,7 @@ jobs:
       - run: npm ci
       - name: Build the extension from this code
         env:
-          SHUTTLE_SYNC_URL: https://shuttle.vibhavgpt.com
+          SHUTTLE_SYNC_URL: https://shuttle.vibhav.app
         run: npm run package
       - name: Compare it with the release on the website
         id: check
@@ -69,7 +69,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/files" && cd "$RUNNER_TEMP/files"
           for name in "shuttle-$VERSION.zip" "shuttle-$VERSION-source.zip"; do
-            curl -fsS --retry 3 -o "$name" "https://shuttle.vibhavgpt.com/downloads/$name"
+            curl -fsS --retry 3 -o "$name" "https://shuttle.vibhav.app/downloads/$name"
           done
           printf '%s  %s\n' "$DIGEST" "shuttle-$VERSION.zip" "$SOURCE" "shuttle-$VERSION-source.zip" | sha256sum -c -
           gh release create "v$VERSION" "shuttle-$VERSION.zip" "shuttle-$VERSION-source.zip" \

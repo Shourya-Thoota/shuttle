@@ -81,9 +81,9 @@ export function AccountPanel({
       });
       if (res?.error) throw new Error(res.error);
       if (res?.sync) setSyncState(res.sync);
-      onNotice("Complete sign-in in the VibhavGPT tab that opened.");
+      onNotice("Complete sign-in in the Vibhav tab that opened.");
     } catch (e) {
-      onError((e as Error).message || "Could not start VibhavGPT sign-in.");
+      onError((e as Error).message || "Could not start Vibhav sign-in.");
     } finally {
       setBusy(false);
     }
@@ -114,7 +114,7 @@ export function AccountPanel({
       const res = await chrome.runtime.sendMessage({ kind: "vibhav-logout" });
       if (res?.error) throw new Error(res.error);
       if (res?.sync) setSyncState(res.sync);
-      onNotice("Signed out of VibhavGPT.");
+      onNotice("Signed out of Vibhav.");
     } catch (e) {
       onError((e as Error).message || "Sign-out failed.");
     } finally {
@@ -128,7 +128,7 @@ export function AccountPanel({
     return (
       <section
         className={"settingsCard accountCard" + (compact ? " compact" : "")}
-        aria-label="VibhavGPT Account"
+        aria-label="Vibhav Account"
       >
         {compact ? (
           <p className="mutedCopy">The same settings and filters in every browser, and a monthly VPN allowance. Everything else works without it.</p>
@@ -136,7 +136,7 @@ export function AccountPanel({
         <div className="accountHeadRow">
           <div>
             <span className="pillBadge">100% Optional</span>
-            <h2>VibhavGPT Account</h2>
+            <h2>Vibhav Account</h2>
           </div>
         </div>
         <p>
@@ -163,8 +163,8 @@ export function AccountPanel({
             <VibhavLogo size={18} />
             <span>
               {syncState.status === "signing-in"
-                ? "Waiting for VibhavGPT…"
-                : "Sign in with VibhavGPT"}
+                ? "Waiting for Vibhav…"
+                : "Sign in with Vibhav"}
             </span>
           </button>
         </div>
@@ -176,7 +176,7 @@ export function AccountPanel({
   return (
     <section
       className={"settingsCard accountCard signedIn" + (compact ? " compact" : "")}
-      aria-label="Connected VibhavGPT account"
+      aria-label="Connected Vibhav account"
     >
       <div className="accountProfileRow">
         <div className="accountIdentity">
@@ -194,7 +194,7 @@ export function AccountPanel({
             </div>
           )}
           <div>
-            <strong>{acct.info.name || acct.info.email || "VibhavGPT Member"}</strong>
+            <strong>{acct.info.name || acct.info.email || "Vibhav Member"}</strong>
             <small>{acct.info.email || acct.account_id}</small>
           </div>
         </div>

@@ -1,7 +1,7 @@
 // Page hiding for every document, including ad frames. It is separate from the
 // main content script so a frame loads only this small file.
 import "../ublock/js/scripting/css-procedural-api.js";
-import { anyKey, ownSelectors, pageHosts, siteFilters, siteLevel, siteStorageKeys, type Task, type View } from "./page";
+import { searchRoom, searchUI, anyKey, ownSelectors, pageHosts, siteFilters, siteLevel, siteStorageKeys, type Task, type View } from "./page";
 import { find, needsAttributes, parseProcedural } from "./procedural";
 import { survey, type Generic } from "./survey";
 declare const __GENERIC__: Generic;
@@ -79,6 +79,33 @@ function send() {
   waiting = [];
   sent.push(...add);
   void chrome.runtime?.sendMessage({ kind: "page-css", add }).catch(() => {});
+}
+
+/** A hidden AI answer can leave its box behind, with its padding. Close the boxes that show nothing else. */
+function closeEmpty(selectors: string[]) {
+  const attr = mark + "-empty", answers = selectors.join(",");
+  hide([`[${attr}]`]);
+  const unseen = (el: Element) => el.matches("script,style,template,noscript") || el.hasAttribute(attr) || getComputedStyle(el).display === "none";
+  let timer = 0;
+  const check = () => {
+    timer = 0;
+    // Open them all first, so a box that has something to show again comes back.
+    for (const el of document.querySelectorAll(`[${attr}]`)) el.removeAttribute(attr);
+    for (const answer of document.querySelectorAll(answers)) {
+      for (let box = answer.parentElement; box && !box.matches("body,main,form,#search,#rcnt,#center_col"); box = box.parentElement) {
+        if ([...box.childNodes].some((x) => x.nodeType === Node.TEXT_NODE && x.textContent!.trim()) || ![...box.children].every(unseen)) break;
+        box.setAttribute(attr, "");
+      }
+    }
+  };
+  const observer = new MutationObserver(() => (timer ||= window.setTimeout(check, 150)));
+  observer.observe(document, { childList: true, subtree: true });
+  timer = window.setTimeout(check, 50);
+  return () => {
+    observer.disconnect();
+    clearTimeout(timer);
+    for (const el of document.querySelectorAll(`[${attr}]`)) el.removeAttribute(attr);
+  };
 }
 
 /** Run the filters that need more than CSS, now and after the page changes. */
@@ -171,22 +198,25 @@ async function load() {
   const { on, level, enabled, extra } = siteLevel(view, top);
   const ads = on && level !== "Low";
   const cookies=enabled&&!!view?.cookies;
-  const hiding=ads||cookies;
-  const site = siteFilters(data, host, extra, location.pathname,cookies,ads);
+  const ai=enabled&&!!view?.ai&&level!=="Off";
+  const hiding=ads||cookies||ai;
+  const site = siteFilters(data, host, extra, location.pathname,cookies,ads,ai);
   const own = ownSelectors(view, host, top, site);
-  const key = JSON.stringify([enabled, ads,cookies, extra, more.length, own.known, own.mine, own.mineSteps]);
+  const key = JSON.stringify([enabled, ads,cookies, ai, extra, more.length, own.known, own.mine, own.mineSteps]);
   if (key === applied) return;
   applied = key;
   stop();
   if (!enabled || (!hiding && !own.mine.length && !own.mineSteps.length)) return;
   sheet = new CSSStyleSheet();
-  const generics = [...(cookies?(data.cookieGeneric as Generic[]||[]):[]),...(ads?[__GENERIC__, ...(data[anyKey] ? [data[anyKey] as Generic] : []), ...(extra ? more : [])]:[])];
+  const generics = [...(ai?(data.aiGeneric as Generic[]||[]):[]),...(cookies?(data.cookieGeneric as Generic[]||[]):[]),...(ads?[__GENERIC__, ...(data[anyKey] ? [data[anyKey] as Generic] : []), ...(extra ? more : [])]:[])];
   const allowed = (list: string[]) => list.filter((x) => x && !site.except.has(x) && !own.mineOff.has(x));
   const listedHere = hiding ? [...site.hide, ...(site.generic ? generics.flatMap((x) => x.loose.split("\n")) : [])] : [];
   start([
-    ...[`[${mark}]`, ...own.known, ...allowed(listedHere)].map((x) => x + rule),
+    ...[`[${mark}]`, ...own.known, ...allowed(ai?[...listedHere,...searchUI(host)]:listedHere)].map((x) => x + rule),
     ...(hiding ? site.style.map(([selector, style]) => selector + "{" + style + "}") : []),
+    ...(ai ? searchRoom(host) : []),
   ]);
+  if (ai && searchUI(host).length) stops.push(closeEmpty(searchUI(host).filter((x) => !site.except.has(x) && !own.mineOff.has(x))));
   // The user's own selectors stay apart, so a mistake in one affects only that one.
   hide(own.mine);
   const steps = [...(hiding ? site.steps : []), ...own.mineSteps];

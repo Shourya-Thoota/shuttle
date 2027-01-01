@@ -19,7 +19,7 @@ Click the Shuttle icon on any website. Shuttle has two layouts that block the sa
 - **Full** shows every control:
 
 - **Browsing protection** — the current site, the number of requests blocked on it, **Site controls**, **Pause on this site**, and 7 switches (**Ad Block**, **Intelligent Analysis**, **Tracker Block**, **Identity Protection**, **Harmful Site Blocker**, **Cookie Notices** and **Link Cleaner**) with Low, Medium and High Ad Block levels. Choose the number to see each blocked host and allow or block it. Intelligent Analysis requires Ad Block.
-- **Shuttle VPN** — the power dial, the location, the exit IP and the monthly allowance. It needs a VibhavGPT account. You can hide this part.
+- **Shuttle VPN** — the power dial, the location, the exit IP and the monthly allowance. It needs a Vibhav account. You can hide this part.
 - **Header** — **Pause** for browsing protection (5, 15, 30 or 60 minutes, 24 hours, custom minutes or hours, or indefinitely) and **Resume**, without disconnecting Shuttle VPN. The Ad Block card has its own pause timer and **Change duration**.
 - **5-item bottom bar** — **Hide Element**, **Device Control**, **Appearance** (webpage theme, font, text size, Reader Mode), **Dashboard**, and **Settings** (layout, theme, accent color, glass and motion).
 
@@ -119,7 +119,7 @@ Pass one of the two commits to refresh only that side. `scripts/regex.mjs` asks 
 A plain `npm run package` leaves `SHUTTLE_SYNC_URL` empty. It makes no account requests and hides the VPN and the **Account & Sync** page. The published builds include the optional sign-in, settings sync and VPN. Set the public address to build them:
 
 ```sh
-SHUTTLE_SYNC_URL=https://shuttle.vibhavgpt.com npm run package
+SHUTTLE_SYNC_URL=https://shuttle.vibhav.app npm run package
 node scripts/stores.mjs   # one ZIP for each store: Chrome, Edge, Opera and Firefox
 ```
 

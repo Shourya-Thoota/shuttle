@@ -5,7 +5,7 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 
-const site = "https://shuttle.vibhavgpt.com", repo = "Shourya-Thoota/shuttle";
+const site = "https://shuttle.vibhav.app", repo = "Shourya-Thoota/shuttle";
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 const minutes = Number(process.env.WAIT_MINUTES ?? 25);
 assert.match(version, /^\d+\.\d+\.\d+$/);

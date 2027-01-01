@@ -75,7 +75,7 @@ const settings: Found[] = [
     ["Connection check", "Tests the VPN and shows your IP", "ip test latency ping vpn"],
     ["Blocked destination review", "Report a site that the VPN blocks", "report unblock vpn"],
   ]),
-  ...at("Account & Sync", [["Account & Sync", "Sign in, sync now or sign out", "login log in logout account vibhavgpt email plan profile cloud backup"], ["Sign in another device", "Approve a device with a code", "login code pair"]]),
+  ...at("Account & Sync", [["Account & Sync", "Sign in, sync now or sign out", "login log in logout account vibhav vibhavos vibhavgpt email plan profile cloud backup"], ["Sign in another device", "Approve a device with a code", "login code pair"]]),
   ...at("Appearance", [
     ["Layout", "Simple or Full", "simple full view mode advanced beginner"],
     ["Color theme", "Light, dark or the same as your system", "dark light night mode theme"],

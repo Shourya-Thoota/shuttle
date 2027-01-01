@@ -1,7 +1,7 @@
 /*******************************************************************************
 
     Part of Shuttle. Packs the scriptlets of uBlock Origin into page scripts.
-    Copyright (C) 2026 Vibhav Thoota, VibhavGPT
+    Copyright (C) 2026 Vibhav Thoota
 
     Adapted from platform/mv3/extension/js/offscreen/make-scriptlets.js and
     scriptlet.template.js of uBlock Origin
@@ -63,7 +63,7 @@ function wideTarget(target) {
 const template = fs.readFileSync(new URL("page-script.template.js", import.meta.url), "utf8");
 const banner = `/* Contains scriptlets of uBlock Origin, https://github.com/gorhill/uBlock
    Copyright (C) 2014-present Raymond Hill and contributors. License: GPL-3.0-or-later.
-   Full source with comments: the source ZIP of this release, https://shuttle.vibhavgpt.com/support.html#source
+   Full source with comments: the source ZIP of this release, https://shuttle.vibhav.app/support.html#source
 
    This file runs the ad-blocking fixes that the public filter lists name for a site. On any
    other site it stops after a few steps. The build fills in these lists:

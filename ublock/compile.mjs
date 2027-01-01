@@ -1,7 +1,7 @@
 /*******************************************************************************
 
     Part of Shuttle. Runs the filter list compiler of uBlock Origin at build time.
-    Copyright (C) 2026 Vibhav Thoota, VibhavGPT
+    Copyright (C) 2026 Vibhav Thoota
 
     Adapted from platform/mv3/make-rulesets.js of uBlock Origin
     Copyright (C) 2022-present Raymond Hill

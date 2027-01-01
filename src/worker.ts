@@ -64,9 +64,9 @@ async function appendDebugLogs(entries: DebugLogEntry[]) {
     : [];
   const next = [...entries.reverse(), ...prev].slice(0, 300);
   await local.set({ debugLogs: next });
-  const blockCount = entries.filter((e) =>
-    ["ad", "anti-adblock", "youtube", "harmful"].includes(e.kind),
-  ).length;
+  // The total counts blocked requests, which ledger.ts sees. A box hidden or a wall
+  // closed on the page is not one, so only a harmful site warning adds to it here.
+  const blockCount = entries.filter((e) => e.kind === "harmful").length;
   if (blockCount > 0) await addLifetimeBlocks(blockCount);
 }
 
@@ -150,7 +150,7 @@ function pageView(s: Settings) {
     categories: effective(s).categories,
     reduced: s.reduced,
     identity: s.identity,
-    cookies:s.lists.includes("cookies"),
+    cookies:s.lists.includes("cookies"),ai:s.lists.includes("ai"),
     analysis: effective(s).analysis && effective(s).categories.includes("ads"),
     analysisLevel:s.analysisLevel,
     linkCleaner: s.linkCleaner,
@@ -280,7 +280,7 @@ async function checkPendingLogin() {
       (result.account.account_id !== pending.owner ||
         cur.account?.account_id !== pending.owner)
     )
-      throw Error("Verification requires the same VibhavGPT account.");
+      throw Error("Verification requires the same Vibhav account.");
     // What was blocked until now belongs to the account that was signed in.
     if (cur.sessionId && cur.account) await claimBlocks(cur.account.account_id);
     await writeSyncState({
@@ -305,7 +305,7 @@ async function checkPendingLogin() {
       ...(await readSyncState()),
       status: "error",
       error: pending.owner
-        ? "Verification failed. Sign in again with the same VibhavGPT account."
+        ? "Verification failed. Sign in again with the same Vibhav account."
         : (err as Error).message,
     });
   }
@@ -456,7 +456,7 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
     serial(()=>deviceLogin(m)).then(respond,e=>respond({error:e.message}));return true;
   }
   if(m?.kind==="web-control"){
-    if(sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab||!/^https:\/\/shuttle\.vibhavgpt\.com\/dashboard(?:\.html)?(?:[?#]|$)/.test(sender.url||""))return;
+    if(sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab||!/^https:\/\/shuttle\.vibhav(?:gpt\.com|\.app)\/dashboard(?:\.html)?(?:[?#]|$)/.test(sender.url||""))return;
     serial(()=>webControl(m)).then(respond,()=>respond({error:"Sign in to the same account in Shuttle and reload this page."}));return true;
   }
   if (m?.kind === "page-css") {

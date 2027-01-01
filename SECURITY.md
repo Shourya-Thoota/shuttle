@@ -6,7 +6,7 @@ Only server-side Stripe price mappings authorize purchases. Checkout links carry
 
 ## Report an issue
 
-Contact support@vibhavgpt.com privately.
+Contact support@vibhav.app privately.
 
 Include the version, the browser version and reproduction steps. Do not put private browsing data, account data or filter lists in a public issue.
 

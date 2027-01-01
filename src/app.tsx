@@ -20,7 +20,7 @@ import { ActivityPanel } from "./ActivityPanel";
 import { VpnPanel } from "./VpnPanel";
 import { AccountPanel, useAccountTotal } from "./AccountPanel";
 import type { DebugLogEntry } from "./worker";
-import { emptySyncState, SYNC_ENABLED, type SyncState } from "./sync";
+import { emptySyncState, SYNC_ENABLED, toSyncState, type SyncState } from "./sync";
 import { MAX_FILTER_TEXT, parseFilters } from "./filters";
 import { Icon, type IconName } from "./icons";
 import { AccentChoice, LayoutChoice, ThemeChoice } from "./choices";
@@ -95,7 +95,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
     <span className={"brand" + (compact ? " compact" : "")}>
       <img src="/icon48.png" width={compact ? 26 : 32} height={compact ? 26 : 32} alt="" />
       <span>
-        Shuttle{!compact && <small className="byLine">by <img src="/vibhavgpt-logo.png" width="13" height="13" alt=""/> VibhavGPT</small>}
+        Shuttle{!compact && <small className="byLine">by <img src="/vibhavgpt-logo.png" width="13" height="13" alt=""/> Vibhav</small>}
       </span>
     </span>
   );
@@ -485,7 +485,7 @@ function App() {
         if (typeof d.lifetimeBlocks === "number")
           setLifetimeBlocks(d.lifetimeBlocks);
         if (d.vibhavSync) {
-          setSyncState({ ...emptySyncState, ...d.vibhavSync });
+          setSyncState(toSyncState(d.vibhavSync));
         }
         if (!popup && Array.isArray(d.debugLogs)) setDebugLogs(d.debugLogs);
       });
@@ -502,7 +502,7 @@ function App() {
       if (typeof c.lifetimeBlocks?.newValue === "number")
         setLifetimeBlocks(c.lifetimeBlocks.newValue);
       if (c.vibhavSync?.newValue) {
-        setSyncState({ ...emptySyncState, ...c.vibhavSync.newValue });
+        setSyncState(toSyncState(c.vibhavSync.newValue));
       }
       if (!popup && Array.isArray(c.debugLogs?.newValue))
         setDebugLogs(c.debugLogs.newValue as DebugLogEntry[]);
@@ -1128,7 +1128,7 @@ function App() {
         </div>
         <div className="sidebarFooter">
           <UpdateNotice/><small>Shuttle {chrome.runtime.getManifest().version}</small>
-          <small>by <img src="/vibhavgpt-logo.png" width="13" height="13" alt=""/> VibhavGPT</small>
+          <small>by <img src="/vibhavgpt-logo.png" width="13" height="13" alt=""/> Vibhav</small>
         </div>
       </aside>
 
@@ -1730,7 +1730,7 @@ function App() {
                   <h2>Shuttle {chrome.runtime.getManifest().version}</h2>
                   <small>
                     For {browserName} ·
-                    By Vibhav Thoota, VibhavGPT
+                    By Vibhav Thoota
                   </small>
                 </div>
                 <button
@@ -1751,12 +1751,12 @@ function App() {
                 from the public list servers, and the request carries nothing about you.
                 Shuttle sends no browsing history and no analytics.{" "}
                 {SYNC_ENABLED
-                  ? "If you sign in, VibhavGPT sync stores your settings. Daily activity needs a separate permission."
+                  ? "If you sign in, Vibhav sync stores your settings. Daily activity needs a separate permission."
                   : "This build has no account server."}
               </p>
               <div className="aboutLinks">
                 <a
-                  href="https://shuttle.vibhavgpt.com/policies.html#privacy"
+                  href="https://shuttle.vibhav.app/policies.html#privacy"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -1770,13 +1770,13 @@ function App() {
                   Security policy ↗
                 </a>
                 <a
-                  href="https://shuttle.vibhavgpt.com/download.html"
+                  href="https://shuttle.vibhav.app/download.html"
                   target="_blank"
                   rel="noreferrer"
                 >
                   Downloads ↗
                 </a>
-                <a href="mailto:support@vibhavgpt.com">support@vibhavgpt.com</a>
+                <a href="mailto:support@vibhav.app">support@vibhav.app</a>
               </div>
             </section>
 
@@ -1807,7 +1807,7 @@ function App() {
             <section className="settingsCard">
               <h2>Credits &amp; licensing</h2>
               <p className="mutedCopy">
-                Copyright © 2026 Vibhav Thoota, VibhavGPT. Shuttle is free software under the GNU
+                Copyright © 2026 Vibhav Thoota. Shuttle is free software under the GNU
                 GPL, version 3. You may share and change it under that licence. It comes with no
                 warranty. The filter engine and its page scripts include code from uBlock Origin by
                 Raymond Hill and contributors. Filters come from uBlock Origin, EasyList,

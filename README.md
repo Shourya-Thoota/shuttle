@@ -13,7 +13,7 @@
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-0c9376)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Shourya-Thoota/shuttle?style=flat&color=f5b700)](https://github.com/Shourya-Thoota/shuttle/stargazers)
 
-[**🌐 Website**](https://shuttle.vibhavgpt.com) · [**⬇️ Download**](https://shuttle.vibhavgpt.com/download) · [**📖 Guide**](docs/GUIDE.md) · [**🐛 Report a bug**](https://github.com/Shourya-Thoota/shuttle/issues/new/choose)
+[**🌐 Website**](https://shuttle.vibhav.app) · [**⬇️ Download**](https://shuttle.vibhav.app/download) · [**📖 Guide**](docs/GUIDE.md) · [**🐛 Report a bug**](https://github.com/Shourya-Thoota/shuttle/issues/new/choose)
 
 <img src=".github/images/hero.jpg" width="100%" alt="The Shuttle panel, with browsing protection on the left and the VPN on the right">
 
@@ -59,7 +59,7 @@ One big button and four switches, or every control there is. Both block the same
 
 | Browser | How |
 | --- | --- |
-| 🟢 **Chrome** 128 or newer | [Download it from the website](https://shuttle.vibhavgpt.com/download), or get it in the [Chrome Web Store](https://chromewebstore.google.com/detail/efhiokigdlfmicjfmjiljdjjkodbjnmf). The website always has the newest version first |
+| 🟢 **Chrome** 128 or newer | [Download it from the website](https://shuttle.vibhav.app/download), or get it in the [Chrome Web Store](https://chromewebstore.google.com/detail/efhiokigdlfmicjfmjiljdjjkodbjnmf). The website always has the newest version first |
 | 🔵 **Edge** | On its way to the store 🛫 |
 | 🔴 **Opera** | On its way to the store 🛫 |
 | 🦊 **Firefox** 153 or newer | On its way to the store 🛫 |

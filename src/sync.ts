@@ -34,7 +34,7 @@ type VpnEntitlement = {
 };
 
 /**
- * Classify the account from VibhavGPT billing data. The account is never
+ * Classify the account from Vibhav billing data. The account is never
  * trusted to send its own class. Unknown sources and statuses fail closed.
  */
 export function accessClassFor(
@@ -95,6 +95,13 @@ export const DEFAULT_SYNC_SERVER =
   typeof __SYNC_URL__ === "string" ? __SYNC_URL__ : "";
 export const SYNC_ENABLED = Boolean(DEFAULT_SYNC_SERVER);
 
+/** Shuttle's server before 2.7.6. It is the same server, so a saved sign-in carries over. */
+const FORMER_SYNC_SERVER = "https://shuttle.vibhavgpt.com";
+/** Shuttle's own addresses. They always load outside the VPN. */
+export const SYNC_HOSTS = DEFAULT_SYNC_SERVER
+  ? [...new Set([new URL(DEFAULT_SYNC_SERVER).hostname, new URL(FORMER_SYNC_SERVER).hostname])]
+  : [];
+
 export const emptySyncState: SyncState = {
   serverUrl: DEFAULT_SYNC_SERVER,
   sessionId: "",
@@ -106,7 +113,7 @@ export const emptySyncState: SyncState = {
 
 export function normalizeServerUrl(url?: string): string {
   const clean = (url || DEFAULT_SYNC_SERVER).trim().replace(/\/+$/, "");
-  if (!/^https?:\/\//i.test(clean)) return DEFAULT_SYNC_SERVER;
+  if (!/^https?:\/\//i.test(clean) || clean === FORMER_SYNC_SERVER) return DEFAULT_SYNC_SERVER;
   return clean;
 }
 
@@ -136,14 +143,17 @@ export function extractSyncableSettings(s: Settings) {
   };
 }
 
-export async function readSyncState(): Promise<SyncState> {
-  const data = await chrome.storage.local.get("vibhavSync");
-  const cur = (data.vibhavSync || {}) as Partial<SyncState>;
+export function toSyncState(saved: unknown): SyncState {
+  const cur = (saved || {}) as Partial<SyncState>;
   return {
     ...emptySyncState,
     ...cur,
     serverUrl: normalizeServerUrl(cur.serverUrl),
   };
+}
+
+export async function readSyncState(): Promise<SyncState> {
+  return toSyncState((await chrome.storage.local.get("vibhavSync")).vibhavSync);
 }
 
 export async function writeSyncState(next: SyncState): Promise<SyncState> {

@@ -4,7 +4,7 @@ import {backup,readBackup} from "./backup";
 import type {Settings} from "./state";
 import {firefox} from "./target";
 
-const releases="https://shuttle.vibhavgpt.com/download.html";
+const releases="https://shuttle.vibhav.app/download.html";
 type Published={version:string;notes?:string;store?:boolean};
 const installed=()=>chrome.runtime.getManifest().version;
 const isNew=(v:string)=>v.localeCompare(installed(),"en",{numeric:true})>0;
@@ -20,7 +20,7 @@ async function latest(manual=false):Promise<Published|null>{
    if(info.status==="throttled")throw Error();
    result={version:info.version||installed(),store:true};
  }else{
-   const res=await fetch("https://shuttle.vibhavgpt.com/api/release",{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(6500)});
+   const res=await fetch("https://shuttle.vibhav.app/api/release",{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(6500)});
    if(!res.ok)throw Error();
    const data=await res.json();
    if(/^\d+\.\d+\.\d+$/.test(data.version)&&data.download==="/downloads/shuttle-"+data.version+".zip")result={version:data.version,notes:data.notes};

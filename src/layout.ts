@@ -10,6 +10,9 @@ export const antiAdblock = "data-shuttle-aab-" + suffix;
 const wrapper = "div,aside,section,figure,span,li,article";
 const protectedContainer =
   'body,html,main,header,footer,nav,[role="main"],[role="navigation"],[contenteditable]';
+// An answer region can be present before it receives text. An adjacent
+// ad is still hidden, but must not collapse the region's parent.
+const answerRegion = '#Odp5De,[data-attrid="AIOverview"],[data-attrid="AI Overview"],[data-ai-overview],[data-ai-mode],#b_copilot_search,[data-testid="ai-answer"],[data-testid="duckassist"]';
 const adLabel =
   /^(?:advertisement|advertising|sponsored|sponsored content|sponsored by.*|promoted|paid post|paid placement|partner content|ad choices|adchoices|ads? by.*|about this ad|why this ad|close ad|ad|continue reading below)$/i;
 const adWrapperHint =
@@ -23,6 +26,7 @@ function isIgnorableChild(child: Node, adSelector: string, depth = 0): boolean {
   }
   if (!(child instanceof Element)) return false;
   if (child.matches(adSelector)) return true;
+  if (child.matches(answerRegion) || child.matches('[aria-busy="true"][role="region"],[aria-busy="true"][aria-live]')) return false;
   if (child.matches("script,style,template,noscript,link,meta,br,hr")) return true;
   if (child.hasAttribute("hidden") || child.getAttribute("aria-hidden") === "true") {
     const cs = getComputedStyle(child);
@@ -115,7 +119,7 @@ export function collapseAround(
         }
       }
     }
-    const shouldCollapse = empty && hasAd;
+    const shouldCollapse = empty && hasAd && !el.matches(answerRegion);
     const was = el.hasAttribute(gap);
     el.toggleAttribute(gap, shouldCollapse);
     if (shouldCollapse && !was) onCollapse?.(el);

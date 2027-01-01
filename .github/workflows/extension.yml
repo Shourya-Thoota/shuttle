@@ -23,7 +23,7 @@ jobs:
       - run: npm test
       - name: Build the extension ZIP
         env:
-          SHUTTLE_SYNC_URL: https://shuttle.vibhavgpt.com
+          SHUTTLE_SYNC_URL: https://shuttle.vibhav.app
         run: npm run package
       - name: Check the ZIP checksum
         run: sha256sum -c shuttle-*.zip.sha256

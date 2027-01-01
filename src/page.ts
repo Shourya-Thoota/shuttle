@@ -13,6 +13,7 @@ export type View = {automatic?:boolean;compatSkip?:boolean} & Partial<Pick<impor
   reduced?: boolean;
   identity?: boolean;
   cookies?:boolean;
+  ai?:boolean;
   analysis?: boolean;
   analysisLevel?: import("./analysisLevel").AnalysisLevel;
   linkCleaner?: boolean;
@@ -76,12 +77,12 @@ export type Wide = [host: string, path: string, lines: string, more?: 1][];
 export const wideKey = "hide:wide";
 export const siteStorageKeys = (host: string) => [
   anyKey,
-  wideKey, "cookieWide", "cookieGeneric",
-  ...new Set(hostKeys(host).flatMap((name) => [bucketKey(name), bucketKey(name, "more:"),bucketKey(name,"cookie:")])),
+  wideKey, "aiWide", "aiGeneric", "cookieWide", "cookieGeneric",
+  ...new Set(hostKeys(host).flatMap((name) => [bucketKey(name), bucketKey(name, "more:"),bucketKey(name,"ai:"),bucketKey(name,"cookie:")])),
 ];
 
 /** Read this host's entries out of the storage records. */
-export function siteFilters(data: Record<string, unknown>, host: string, extra = true, path = "", cookies=false, ads=true): SiteFilters {
+export function siteFilters(data: Record<string, unknown>, host: string, extra = true, path = "", cookies=false, ads=true, ai=false): SiteFilters {
   const out: SiteFilters = { hide: [], style: [], steps: [], tasks: [], except: new Set(), generic: true, specific: true };
   const found = new Set<string>();
   let keep = false;
@@ -96,11 +97,11 @@ export function siteFilters(data: Record<string, unknown>, host: string, extra =
     }
   };
   for (const name of hostKeys(host))
-    for (const prefix of [...(ads?(extra?["hide:","more:"]:["hide:"]):[]),...(cookies?["cookie:"]:[])]) {
+    for (const prefix of [...(ads?(extra?["hide:","more:"]:["hide:"]):[]),...(cookies?["cookie:"]:[]),...(ai?["ai:"]:[])]) {
       const record = data[bucketKey(name, prefix)] as Record<string, string> | undefined;
       if (record && Object.hasOwn(record, name)) read(record[name]);
     }
-  for (const [forHost, forPath, lines, more] of [...(ads?(data[wideKey] as Wide||[]):[]),...(cookies?(data.cookieWide as Wide||[]):[])])
+  for (const [forHost, forPath, lines, more] of [...(ads?(data[wideKey] as Wide||[]):[]),...(ai?(data.aiWide as Wide||[]):[]),...(cookies?(data.cookieWide as Wide||[]):[])])
     if ((extra || !more) && new RegExp(forHost).test(host) && new RegExp(forPath).test(path)) read(lines);
   if (keep) out.generic = true;
   if (!out.specific) return out;
@@ -146,4 +147,31 @@ export function ownSelectors(s: View | undefined, host: string, top: string, sit
     mineSteps: all.filter((x) => /^[?$]/.test(x)).map((x) => (x[0] === "?" ? x.slice(1) : x.slice(1).replace("\t", ":style(") + ")")),
     mineOff,
   };
+}
+
+// Keep CSS active across hydration and same-document search navigation.
+// Only target provider UI or navigation, never titles or ordinary result links.
+/** Give back the room that Google keeps beside the page for the sidebar that searchUI hides. */
+export function searchRoom(host:string):string[] {
+  if (!searchUI(host).includes('[data-lhsb]')) return [];
+  return ['body > div:has(.aim-lhs-panel-container,[data-lhsb])','.plsC5e[jsname="dtlGSb"]','#gsr.K9MSg']
+    .map((x) => x + "{margin-inline-start:0!important;padding-inline-start:0!important}");
+}
+export function searchUI(host:string):string[] {
+  if (/^(?:www\.|m\.)?google\.(?:[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(host))
+    return ["#Odp5De",'[data-attrid="AIOverview"]','[data-attrid="AI Overview"]',
+      '[data-attrid="wa:/description/ai_overview"]','[data-ai-overview]','[data-ai-mode]',
+      ':is(nav,[role="navigation"],[role="tablist"],form[role="search"],header) a:is([href*="?udm=50"],[href*="&udm=50"])',
+      'a[role="tab"][href*="udm=50"]','button[aria-label="AI Mode"]','[role="button"][aria-label="AI Mode"]',
+      '[role="option"]:has([aria-description="AI Mode"])',
+      // The sidebar with "New thread" and the AI chat history, open or folded to its icons.
+      '[data-xid="m3fCN"]','[jsname="lz2xLb"]','[data-lhsb]',
+      'body > div > div > div:has(.aim-lhs-panel-container,[data-lhsb]):not(:has(form))'];
+  if (/^(?:www\.|cn\.|m\.)?bing\.com$/.test(host))
+    return ["#b_copilot_search","#b-scopeListItem-conv","#b_sydConvCont","cib-serp",
+      'nav a[href^="/copilotsearch"]','[data-testid="copilot-answer"]'];
+  if (/^(?:www\.|html\.)?duckduckgo\.com$/.test(host))
+    return ['[data-testid="duckassist"]','[data-testid="ai-answer"]','nav a[href*="ia=chat"]'];
+  if (host==="search.brave.com")return ["#summarizer","[data-testid=answer-with-ai]","nav a[href^='/ask']"];
+  return [];
 }

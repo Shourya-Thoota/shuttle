@@ -21,7 +21,7 @@ function readDotEnvSyncUrl() {
 // Every store gets its own build. They differ only where a browser or its store rules differ.
 const target = process.env.SHUTTLE_TARGET || "chrome";
 if (!["chrome", "edge", "opera", "firefox"].includes(target)) throw Error("Unknown SHUTTLE_TARGET " + target);
-const firefox = target === "firefox", out = target === "chrome" ? "dist" : "dist-" + target;
+const firefox = target === "firefox", out = "dist" + (target === "chrome" ? "" : "-" + target);
 const minify = target !== "opera"; // Opera reviews readable code faster.
 
 const syncUrl =
@@ -126,7 +126,7 @@ files.set("ad-hosts.bin", Buffer.from(marks(built.adHosts).buffer));
 files.set("firm.json", JSON.stringify(firm));
 const pageScripts = [];
 for (const { id, popups, scripts, pages } of all) {
-  files.set("pages-" + id + ".json", JSON.stringify({ sites: pages.sites, wide: pages.wide, ...(id === "cookies" && { generic: pages.generic }) }));
+  files.set("pages-" + id + ".json", JSON.stringify({ sites: pages.sites, wide: pages.wide, ...((id === "cookies" || id === "ai") && { generic: pages.generic }) }));
   if (scripts.unknown.length) console.warn("Page scripts without a match in " + id + ":", scripts.unknown.slice(0, 5));
   if (scripts.files.length) index.scripts[id] = scripts.files.map(({ name, world }) => ({ name, world }));
   pageScripts.push(...scripts.files);

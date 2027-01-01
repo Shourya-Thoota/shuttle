@@ -1,13 +1,16 @@
-## 🚀 Shuttle 2.7.4
+## 🚀 Shuttle 2.7.6
 
-### ✨ Plainer icons
-- 🔲 **Helpers for big websites.** In Dashboard → Protection, they now share one plain outline icon next to each site's name. The helpers work the same.
-- 🖼️ The pictures of Shuttle show only Shuttle and demo pages that we made ourselves.
-- 🛡️ Ad blocking, the VPN and your settings stay the same.
+### ✨ Improvements
+- 🏠 **A new home.** Shuttle is now at [shuttle.vibhav.app](https://shuttle.vibhav.app), and VibhavGPT is now called Vibhav. You stay signed in.
+- 🤖 **The AI answers filter works on its own**, even when Ad Block is off or low, and hides Google's AI sidebar.
+- 🔘 **Better VPN buttons.** One click counts once, and Connect is easier to read in the dashboard.
+- ✨ **A cleaner look** for the sign-in page, dropdowns and VPN browser setup.
+- 🔢 **A more honest blocked total.** Hidden boxes and closed pop-ups no longer add to it.
+- 🛡️ Your settings stay the same.
 
 ### ⬇️ Install in Chrome
-1. Download `shuttle-2.7.4.zip` below and extract it.
+1. Download `shuttle-2.7.6.zip` below and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder.
 
-Need help? See the [installation guide](https://shuttle.vibhavgpt.com/download). Every change is in the [changelog](https://github.com/Shourya-Thoota/shuttle/blob/main/CHANGELOG.md).
+Need help? See the [installation guide](https://shuttle.vibhav.app/download). Every change is in the [changelog](https://github.com/Shourya-Thoota/shuttle/blob/main/CHANGELOG.md).

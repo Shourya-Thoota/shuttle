@@ -1,5 +1,13 @@
 # Shuttle releases
 
+## 2.7.6 · January 1, 2027
+
+- Shuttle's website moved to [shuttle.vibhav.app](https://shuttle.vibhav.app), and VibhavGPT is now called Vibhav. You stay signed in, your settings and VPN allowance stay the same, and the former address keeps working.
+- The AI answers filter works on its own, even when Ad Block is off or low. Other parts of the search page stay in place next to a hidden ad. It now hides Google's AI sidebar too, and closes the empty space an AI answer leaves behind.
+- The sign-in page follows your light or dark theme, dropdowns have a new glass look, and registering a browser for the VPN is simpler.
+- The blocked total no longer adds hidden ad boxes or closed anti-ad-blocker pop-ups. It counts blocked requests and harmful site warnings.
+- One click on Connect or Disconnect counts once, and the VPN buttons in the dashboard are easier to read.
+
 ## 2.7.4 · December 26, 2026
 
 - Helpers for big websites, in Dashboard → Protection, shows one plain outline icon next to each site's name. The helpers work the same.

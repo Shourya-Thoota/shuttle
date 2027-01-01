@@ -104,11 +104,13 @@ const readUpdate = async () => {
 const sourceKey = (url: string) => "source:" + url;
 
 /** Everything on top of the packaged lists that is on now. */
-export async function liveLists(s: Settings, group:"all"|"cookie"|"other"="all"): Promise<Compiled[]> {
+export async function liveLists(s: Settings, group:"all"|"cookie"|"ai"|"other"="all"): Promise<Compiled[]> {
   const update = await readUpdate();
-  const keys = group==="cookie"?[]:s.sources.filter((x) => x.on).map((x) => sourceKey(x.url));
+  const keys = group==="cookie"||group==="ai"?[]:s.sources.filter((x) => x.on).map((x) => sourceKey(x.url));
   const sources = keys.length ? await local.get(keys) : {};
-  return [...Object.entries(update?.lists || {}).filter(([id]) => isListOn(s, id)&&(group==="all"||(group==="cookie")===(setOf(id)==="cookies"))).map(([, x]) => x),
+  return [...Object.entries(update?.lists || {}).filter(([id]) => isListOn(s, id)&&(group==="all"||(group==="other"
+      ? !["cookies","ai"].includes(setOf(id))
+      : setOf(id)===(group==="cookie"?"cookies":"ai")))).map(([, x]) => x),
     ...keys.map((x) => sources[x] as Compiled | undefined).filter((x) => !!x)];
 }
 /** Changes when any of that changes. */

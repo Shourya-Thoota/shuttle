@@ -1,7 +1,7 @@
 /*******************************************************************************
 
     Part of Shuttle. Chooses and runs the scriptlets of uBlock Origin for one page.
-    Copyright (C) 2026 Vibhav Thoota, VibhavGPT
+    Copyright (C) 2026 Vibhav Thoota
 
     Adapted from scriptlet-begin.template.js and scriptlet.template.js of uBlock Origin
     Copyright (C) 2014-present Raymond Hill

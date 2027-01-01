@@ -143,7 +143,7 @@ export const covers = (parent: string, child: string) =>
   child === parent || child.endsWith("." + parent);
 export function effective(s:Settings):Settings {
  return s.adPause===-1 || (s.adPause||0)>Date.now()
- ? {...s,analysis:false,lists:s.lists.filter(id=>id==="cookies"),categories:s.categories.filter(c=>!["ads","cosmetic","annoyances"].includes(c))}
+ ? {...s,analysis:false,lists:s.lists.filter(id=>id==="cookies"||id==="ai"),categories:s.categories.filter(c=>!["ads","cosmetic","annoyances"].includes(c))}
  : s;
 }
 export function change(s: Settings, m: any): Settings {

@@ -27,7 +27,7 @@ npm run package
 The build has no account server unless you name one. To test the optional sync client and the VPN, set the public URL:
 
 ```sh
-SHUTTLE_SYNC_URL=https://shuttle.vibhavgpt.com npm run package
+SHUTTLE_SYNC_URL=https://shuttle.vibhav.app npm run package
 ```
 
 ## Tests

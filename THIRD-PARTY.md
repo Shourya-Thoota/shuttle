@@ -37,7 +37,7 @@ Shuttle includes code and filter lists of **uBlock Origin** by **Raymond Hill an
 
 ublock/README.md says which files in that folder are Shuttle's own. Changes to the lists are the ones named above for EasyList. The build packs the page scripts for the sites that use them.
 
-Because the extension contains this code, the extension as a whole is distributed under the GNU GPL, version 3. The source files that Shuttle's authors wrote outside the ublock folder are also available under the MIT License in LICENSE-MIT. The complete source of each release is the source ZIP next to the download on https://shuttle.vibhavgpt.com. uBlock Origin and its authors are not connected to Shuttle and do not endorse it.
+Because the extension contains this code, the extension as a whole is distributed under the GNU GPL, version 3. The source files that Shuttle's authors wrote outside the ublock folder are also available under the MIT License in LICENSE-MIT. The complete source of each release is the source ZIP next to the download on https://shuttle.vibhav.app. uBlock Origin and its authors are not connected to Shuttle and do not endorse it.
 
 Bundled React, React DOM, Scheduler and tldts licenses appear in the extension's notices directory. tldts uses public suffix data from https://publicsuffix.org/list/ under MPL 2.0 (https://mozilla.org/MPL/2.0/).
 
@@ -55,7 +55,7 @@ The separate Azure deployment archive includes an unmodified snapshot of HaGeZi'
 
 ## VPN map
 
-Self-hosted boundaries simplified from Natural Earth (world-atlas) and US Census Bureau (us-atlas). Public domain data. Country codes from ISO 3166.
+Self-hosted boundaries simplified from Natural Earth (world-atlas, plus 1:50m and 1:10m admin-0 countries and map units for missing ISO codes) and US Census Bureau (us-atlas). Public domain data. Country codes from ISO 3166.
 
 world-atlas
 
