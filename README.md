@@ -115,7 +115,7 @@ The build turns the lists into fast browser rules, so Shuttle never reads a full
 
 ## ⚖️ License
 
-Copyright (c) 2026 Vibhav Thoota, VibhavGPT. **Shuttle as a whole is under the [GNU General Public License, version 3](LICENSE).** You can use, change and share it. If you share a changed version, share its source under the same license and keep the notices. It comes with no warranty.
+Copyright (c) 2026 Vibhav Thoota. **Shuttle as a whole is under the [GNU General Public License, version 3](LICENSE).** You can use, change and share it. If you share a changed version, share its source under the same license and keep the notices. It comes with no warranty.
 
 The license follows from the filter engine: `ublock/` and the lists in `filters/ublock/` come from uBlock Origin by Raymond Hill and contributors, under the GPL, version 3 or later. They are not connected to Shuttle and do not endorse it. The files that Shuttle's authors wrote outside `ublock/` are also available under the [MIT License](LICENSE-MIT) if you use them without that code.
 
@@ -123,6 +123,6 @@ The other filter lists have their own attribution and share-alike terms. See [TH
 
 <div align="center">
 
-**Made with 💙 by [Vibhav Thoota](https://github.com/Shourya-Thoota) · [VibhavGPT](https://vibhavgpt.com)**
+**Made with 💙 by [Vibhav Thoota](https://github.com/Shourya-Thoota) · [Vibhav](https://vibhav.app)**
 
 </div>
